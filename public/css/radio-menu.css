@@ -1,0 +1,242 @@
+/* BOARDWALK SKATE RADIO - MENU */
+
+#radioMenuBtn {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    width: 110px;
+    height: 110px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    z-index: 5001;
+    transition: transform .3s ease;
+}
+
+#radioMenuBtn:hover {
+    transform: scale(1.1);
+}
+
+#radioMenuBtn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    box-shadow: 0 0 35px #ff4dc4;
+}
+
+.radio-menu-indicator {
+    display: none;
+}
+
+/* BACKDROP */
+
+#radioMenuBackdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.7);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: .35s ease;
+    z-index: 4400;
+}
+
+body.radio-menu-open #radioMenuBackdrop {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* DRAWER */
+
+#radioDrawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: min(400px, 100vw);
+    height: 100vh;
+    height: 100dvh;
+    background: rgba(10,15,26,.97);
+    backdrop-filter: blur(25px);
+    border-left: 2px solid rgba(255,77,196,.3);
+    box-shadow: -15px 0 45px rgba(0,0,0,.7);
+    transform: translateX(100%);
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform .35s ease, visibility .35s ease;
+    overflow-y: auto;
+    z-index: 4500;
+}
+
+body.radio-menu-open #radioDrawer {
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* CONTENT */
+
+.radio-menu-content {
+    min-height: 100%;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+}
+
+.radio-menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 35px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+.radio-menu-brand {
+    display: flex;
+    flex-direction: column;
+}
+
+.radio-menu-brand-title {
+    color: white;
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.radio-menu-brand-subtitle {
+    color: #ff4dc4;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+.radio-menu-close {
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 50%;
+    background: rgba(255,255,255,.05);
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.radio-menu-close:hover {
+    border-color: #ff4dc4;
+}
+
+/* NAVIGATION */
+
+.radio-menu-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.radio-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    padding: 17px;
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 14px;
+    color: white;
+    font: inherit;
+    font-size: 16px;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.radio-menu-item:hover,
+.radio-menu-item.active {
+    background: rgba(255,77,196,.15);
+    border-color: #ff4dc4;
+    box-shadow: 0 0 20px rgba(255,77,196,.2);
+}
+
+.radio-menu-icon {
+    font-size: 24px;
+}
+
+.radio-menu-label {
+    flex: 1;
+}
+
+.radio-menu-arrow {
+    color: #ff4dc4;
+    font-size: 24px;
+}
+
+.radio-menu-external {
+    margin-top: 15px;
+    border-color: rgba(0,180,216,.3);
+}
+
+.radio-menu-external:hover {
+    border-color: #00b4d8;
+}
+
+/* FOOTER */
+
+.radio-menu-footer {
+    margin-top: auto;
+    padding-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+}
+
+.radio-menu-footer-title {
+    color: white;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.radio-menu-footer-subtitle {
+    color: #00b4d8;
+    font-size: 12px;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+    #radioMenuBtn {
+        width: 90px;
+        height: 90px;
+        right: 20px;
+        bottom: 20px;
+    }
+
+    .radio-menu-content {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 480px) {
+    #radioMenuBtn {
+        width: 80px;
+        height: 80px;
+        right: 15px;
+        bottom: 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #radioMenuBtn,
+    #radioDrawer,
+    #radioMenuBackdrop,
+    .radio-menu-item {
+        transition: none;
+    }
+}
