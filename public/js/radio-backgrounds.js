@@ -6,12 +6,16 @@ class RadioBackgrounds {
         this.index = 0;
         this.timer = null;
 
-        this.interval = 10000;
-        this.fadeDuration = 2000;
-        this.shuffle = true;
+        // 30 seconds between image changes
+        this.interval = 30000;
 
+        // 10-second fade transition
+        this.fadeDuration = 10000;
+
+        this.shuffle = true;
         this.activeImage = null;
         this.transitioning = false;
+        this.destroyed = false;
 
         this.init();
     }
@@ -41,20 +45,9 @@ class RadioBackgrounds {
 
             if (!this.images.length) return;
 
-            this.interval = Math.max(
-                3000,
-                Number(config.interval) || 10000
-            );
-
-            this.fadeDuration = Math.max(
-                0,
-                Number(config.fadeDuration) || 2000
-            );
-
-            this.fadeDuration = Math.min(
-                this.fadeDuration,
-                this.interval - 500
-            );
+            // Fixed timing: 30-second display, 10-second fade
+            this.interval = 30000;
+            this.fadeDuration = 10000;
 
             this.shuffle = config.shuffle !== false;
 
@@ -63,9 +56,12 @@ class RadioBackgrounds {
             }
 
             this.setupContainer();
-            this.showFirstImage();
 
-            console.log("Boardwalk Skate Radio Backgrounds Ready");
+            await this.showFirstImage();
+
+            console.log(
+                "Boardwalk Skate Radio Backgrounds Ready"
+            );
 
         } catch (error) {
             console.error("RadioBackgrounds:", error);
@@ -99,7 +95,6 @@ class RadioBackgrounds {
     createImage(src) {
         const image = document.createElement("img");
 
-        image.src = src;
         image.alt = "";
         image.decoding = "async";
 
@@ -115,107 +110,167 @@ class RadioBackgrounds {
             pointerEvents: "none"
         });
 
+        image.src = src;
+
         return image;
     }
 
-    showFirstImage() {
-        const image = this.createImage(this.images[this.index]);
+    loadImage(src) {
+        return new Promise((resolve, reject) => {
+            const image = this.createImage(src);
 
-        image.onload = () => {
-            image.style.opacity = "1";
-            this.activeImage = image;
-            this.startTimer();
-        };
+            image.onload = () => resolve(image);
 
-        image.onerror = () => {
-            console.warn("Background failed:", image.src);
-            image.remove();
-            this.skipFirstImage();
-        };
+            image.onerror = () => {
+                reject(new Error(`Background failed: ${src}`));
+            };
 
-        this.container.appendChild(image);
+            if (image.complete) {
+                if (image.naturalWidth > 0) {
+                    resolve(image);
+                } else {
+                    reject(new Error(`Background failed: ${src}`));
+                }
+            }
+        });
     }
 
-    skipFirstImage() {
-        this.index++;
+    async showFirstImage() {
+        for (let attempts = 0; attempts < this.images.length; attempts++) {
+            try {
+                const image = await this.loadImage(
+                    this.images[this.index]
+                );
 
-        if (this.index >= this.images.length) {
-            console.error("No background images could be loaded.");
-            return;
+                if (this.destroyed) return;
+
+                image.style.transition = "none";
+                image.style.opacity = "1";
+
+                this.container.appendChild(image);
+
+                this.activeImage = image;
+
+                this.startTimer();
+
+                return;
+
+            } catch (error) {
+                console.warn(error.message);
+
+                this.index = (this.index + 1) % this.images.length;
+            }
         }
 
-        this.showFirstImage();
+        console.error("No background images could be loaded.");
     }
 
     startTimer() {
         this.stopTimer();
 
-        if (this.images.length < 2) return;
+        if (this.destroyed || this.images.length < 2) return;
 
-        this.timer = setInterval(() => {
+        this.timer = setTimeout(() => {
             this.next();
         }, this.interval);
     }
 
     stopTimer() {
-        if (this.timer) {
-            clearInterval(this.timer);
+        if (this.timer !== null) {
+            clearTimeout(this.timer);
             this.timer = null;
         }
     }
 
-    next() {
-        if (this.transitioning || this.images.length < 2) return;
+    async next() {
+        if (
+            this.destroyed ||
+            this.transitioning ||
+            this.images.length < 2
+        ) {
+            return;
+        }
 
+        this.stopTimer();
         this.transitioning = true;
 
-        this.index++;
+        let nextIndex = this.index;
+        let nextImage = null;
 
-        if (this.index >= this.images.length) {
-            this.index = 0;
+        // Try each remaining image until one loads.
+        for (let attempts = 0; attempts < this.images.length - 1; attempts++) {
+            nextIndex = (nextIndex + 1) % this.images.length;
 
-            if (this.shuffle) {
-                this.shuffleImages();
+            try {
+                nextImage = await this.loadImage(
+                    this.images[nextIndex]
+                );
+
+                break;
+
+            } catch (error) {
+                console.warn(error.message);
             }
         }
 
-        this.fadeTo(this.images[this.index]);
-    }
+        if (this.destroyed) return;
 
-    fadeTo(src) {
-        const nextImage = this.createImage(src);
+        if (!nextImage) {
+            this.transitioning = false;
+            this.startTimer();
+            return;
+        }
+
         const previousImage = this.activeImage;
 
-        nextImage.onload = () => {
-            this.container.appendChild(nextImage);
+        // Put the new image above the previous image.
+        nextImage.style.zIndex = "1";
 
+        if (previousImage) {
+            previousImage.style.zIndex = "0";
+        }
+
+        this.container.appendChild(nextImage);
+
+        // Begin the 10-second crossfade.
+        requestAnimationFrame(() => {
             requestAnimationFrame(() => {
-                requestAnimationFrame(() => {
-                    nextImage.style.opacity = "1";
+                if (this.destroyed) return;
 
-                    if (previousImage) {
-                        previousImage.style.opacity = "0";
-                    }
-                });
+                nextImage.style.opacity = "1";
             });
+        });
 
-            setTimeout(() => {
-                if (previousImage) {
-                    previousImage.remove();
-                }
+        await new Promise(resolve => {
+            setTimeout(resolve, this.fadeDuration);
+        });
 
-                this.activeImage = nextImage;
-                this.transitioning = false;
+        if (this.destroyed) return;
 
-            }, this.fadeDuration);
-        };
+        if (previousImage) {
+            previousImage.remove();
+        }
 
-        nextImage.onerror = () => {
-            console.warn("Background failed:", src);
+        nextImage.style.zIndex = "0";
 
-            nextImage.remove();
-            this.transitioning = false;
-        };
+        this.activeImage = nextImage;
+        this.index = nextIndex;
+        this.transitioning = false;
+
+        // Shuffle after completing the full playlist.
+        if (
+            this.shuffle &&
+            this.index === this.images.length - 1
+        ) {
+            const current = this.images[this.index];
+
+            this.shuffleImages();
+
+            this.index = this.images.indexOf(current);
+        }
+
+        // Hold the new image for 30 seconds.
+        this.startTimer();
     }
 
     pause() {
@@ -223,10 +278,14 @@ class RadioBackgrounds {
     }
 
     resume() {
-        this.startTimer();
+        if (!this.transitioning) {
+            this.startTimer();
+        }
     }
 
     destroy() {
+        this.destroyed = true;
+
         this.stopTimer();
 
         this.container?.replaceChildren();
