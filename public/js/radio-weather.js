@@ -1,42 +1,149 @@
 class RadioWeather {
     constructor() {
-        if (window.radioWeather) {
-            return window.radioWeather;
-        }
+        if (window.radioWeather) return window.radioWeather;
 
+        this.storageKey = "bsr_weather_permission";
+        this.duration = 30 * 24 * 60 * 60 * 1000;
         this.loading = false;
-        this.bindEvents();
+        this.lastUpdate = 0;
+        this.refreshInterval = 30 * 60 * 1000;
 
+        this.init();
         window.radioWeather = this;
     }
 
-    bindEvents() {
+    init() {
         document.addEventListener("click", event => {
-            const button = event.target.closest("#getRadioWeather");
+            if (event.target.closest("#getRadioWeather")) {
+                this.showPermissionRequest();
+            }
 
-            if (!button) return;
+            if (event.target.closest("#weatherAllow")) {
+                this.enableWeather();
+            }
 
-            this.getWeather();
+            if (event.target.closest("#weatherDecline")) {
+                this.showMessage("Weather personalization is off.");
+            }
+
+            if (event.target.closest("#weatherDisable")) {
+                this.disableWeather();
+            }
+
+            if (event.target.closest("#weatherRefresh")) {
+                this.refreshWeather();
+            }
         });
+
+        // Detect when the SPA loads the weather page.
+        const observer = new MutationObserver(() => {
+            this.checkWeatherPage();
+        });
+
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true
+        });
+
+        this.observer = observer;
+
+        this.checkWeatherPage();
     }
 
-    async getWeather() {
-        if (this.loading) return;
+    getSavedPermission() {
+        try {
+            const saved = localStorage.getItem(this.storageKey);
 
-        const button = document.getElementById("getRadioWeather");
+            if (!saved) return null;
+
+            const data = JSON.parse(saved);
+
+            if (
+                !Number.isFinite(data.expires) ||
+                Date.now() >= data.expires ||
+                !Number.isFinite(data.latitude) ||
+                !Number.isFinite(data.longitude)
+            ) {
+                localStorage.removeItem(this.storageKey);
+                return null;
+            }
+
+            return data;
+
+        } catch {
+            return null;
+        }
+    }
+
+    checkWeatherPage() {
         const result = document.getElementById("radioWeatherResult");
 
-        if (!button || !result) return;
+        if (!result || result.dataset.weatherInitialized) return;
+
+        result.dataset.weatherInitialized = "true";
+
+        const saved = this.getSavedPermission();
+
+        if (saved) {
+            this.loadWeather(saved.latitude, saved.longitude);
+        }
+    }
+
+    showPermissionRequest() {
+        const result = document.getElementById("radioWeatherResult");
+
+        if (!result) return;
+
+        result.innerHTML = `
+            <div class="weather-outfit">
+
+                <h3>🌤️ YOUR PERSONAL WEATHER</h3>
+
+                <p>
+                    Would you like Boardwalk Skate Radio
+                    to remember your local weather preferences
+                    for the next 30 days?
+                </p>
+
+                <p>
+                    We'll show current conditions, available
+                    forecasts, and suggestions for what to wear.
+                </p>
+
+                <p>
+                    Your approximate location will be stored
+                    only in this browser and sent to the
+                    weather provider when checking conditions.
+                </p>
+
+                <button
+                    type="button"
+                    id="weatherAllow"
+                    class="weather-button">
+                    YES, ENABLE FOR 30 DAYS
+                </button>
+
+                <button
+                    type="button"
+                    id="weatherDecline"
+                    class="weather-button">
+                    NOT NOW
+                </button>
+
+            </div>
+        `;
+    }
+
+    async enableWeather() {
+        if (this.loading) return;
 
         if (!navigator.geolocation) {
-            result.textContent = "Location is not supported by this browser.";
+            this.showMessage("Location is unavailable in this browser.");
             return;
         }
 
         this.loading = true;
-        button.disabled = true;
-        button.textContent = "CHECKING WEATHER...";
-        result.textContent = "Requesting your location...";
+        this.showMessage("Waiting for location permission...");
 
         try {
             const position = await new Promise((resolve, reject) => {
@@ -51,9 +158,59 @@ class RadioWeather {
                 );
             });
 
-            const latitude = position.coords.latitude;
-            const longitude = position.coords.longitude;
+            // Store approximate coordinates locally.
+            const latitude = Number(
+                position.coords.latitude.toFixed(2)
+            );
 
+            const longitude = Number(
+                position.coords.longitude.toFixed(2)
+            );
+
+            const saved = {
+                latitude,
+                longitude,
+                expires: Date.now() + this.duration
+            };
+
+            localStorage.setItem(
+                this.storageKey,
+                JSON.stringify(saved)
+            );
+
+            await this.loadWeather(latitude, longitude);
+
+        } catch (error) {
+            this.showMessage(
+                error.code === 1
+                    ? "Location permission denied. Weather remains off."
+                    : "Unable to get your location. Please try again."
+            );
+
+        } finally {
+            this.loading = false;
+        }
+    }
+
+    async refreshWeather() {
+        const saved = this.getSavedPermission();
+
+        if (!saved) {
+            this.showPermissionRequest();
+            return;
+        }
+
+        await this.loadWeather(saved.latitude, saved.longitude);
+    }
+
+    async loadWeather(latitude, longitude) {
+        const result = document.getElementById("radioWeatherResult");
+
+        if (!result) return;
+
+        result.textContent = "Loading your local weather...";
+
+        try {
             const params = new URLSearchParams({
                 latitude: String(latitude),
                 longitude: String(longitude),
@@ -65,6 +222,13 @@ class RadioWeather {
                     "weather_code",
                     "wind_speed_10m"
                 ].join(","),
+                daily: [
+                    "temperature_2m_max",
+                    "temperature_2m_min",
+                    "weather_code",
+                    "precipitation_probability_max"
+                ].join(","),
+                forecast_days: "16",
                 temperature_unit: "fahrenheit",
                 wind_speed_unit: "mph",
                 timezone: "auto"
@@ -79,174 +243,168 @@ class RadioWeather {
             }
 
             const data = await response.json();
-            const weather = data.current;
 
-            if (!weather || !Number.isFinite(weather.temperature_2m)) {
-                throw new Error("Weather information unavailable.");
+            if (!data.current) {
+                throw new Error("Current weather unavailable.");
             }
 
-            this.displayWeather(weather);
+            this.lastUpdate = Date.now();
+
+            this.displayWeather(data);
 
         } catch (error) {
-            result.textContent =
-                error.code === 1
-                    ? "Location permission was denied. No location was saved."
-                    : "Unable to retrieve your local weather. Please try again.";
-
-            console.warn("RadioWeather:", error.message);
-
-        } finally {
-            this.loading = false;
-
-            const currentButton = document.getElementById("getRadioWeather");
-
-            if (currentButton) {
-                currentButton.disabled = false;
-                currentButton.textContent = "↻ REFRESH WEATHER";
-            }
+            console.warn("RadioWeather:", error);
+            this.showMessage(
+                "Weather is temporarily unavailable. Please try again."
+            );
         }
     }
 
     getConditions(code) {
         if (code === 0) return "Clear skies";
-        if ([1, 2, 3].includes(code)) return "Partly cloudy";
+        if ([1, 2, 3].includes(code)) return "Cloudy";
         if ([45, 48].includes(code)) return "Foggy";
         if ([51, 53, 55, 56, 57].includes(code)) return "Drizzle";
-        if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code)) return "Rainy";
-        if ([71, 73, 75, 77, 85, 86].includes(code)) return "Snowy";
+        if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code)) return "Rain";
+        if ([71, 73, 75, 77, 85, 86].includes(code)) return "Snow";
         if ([95, 96, 99].includes(code)) return "Thunderstorms";
 
         return "Changing conditions";
     }
 
-    getOutfit(weather) {
-        const feelsLike = Number.isFinite(weather.apparent_temperature)
-            ? weather.apparent_temperature
-            : weather.temperature_2m;
-
-        const wind = weather.wind_speed_10m || 0;
-        const code = weather.weather_code;
-
-        let top;
-        let bottom;
+    getClothing(feelsLike, code, wind) {
+        const suggestions = [];
 
         if (feelsLike < 35) {
-            top = "🧥 Heavy coat and warm layers";
-            bottom = "👖 Long pants";
+            suggestions.push("🧥 Heavy coat");
+            suggestions.push("🧶 Warm sweater");
+            suggestions.push("👖 Long pants");
         } else if (feelsLike < 50) {
-            top = "🧥 Warm jacket or coat";
-            bottom = "👖 Long pants";
+            suggestions.push("🧥 Warm jacket");
+            suggestions.push("👖 Long pants");
         } else if (feelsLike < 62) {
-            top = "🧶 Sweater or light jacket";
-            bottom = "👖 Long pants";
+            suggestions.push("🧶 Sweater or light jacket");
+            suggestions.push("👖 Long pants");
         } else if (feelsLike < 72) {
-            top = "👕 Light sweater or long sleeves";
-            bottom = "👖 Pants or shorts";
-        } else if (feelsLike < 82) {
-            top = "👕 T-shirt";
-            bottom = "🩳 Shorts or lightweight pants";
+            suggestions.push("👕 Light layers");
+            suggestions.push("👖 Pants or shorts");
         } else {
-            top = "👕 Lightweight, breathable shirt";
-            bottom = "🩳 Shorts";
+            suggestions.push("👕 Lightweight shirt");
+            suggestions.push("🩳 Shorts");
         }
-
-        const extras = [];
 
         if (wind >= 15) {
-            extras.push("💨 Consider a wind-resistant layer.");
+            suggestions.push("💨 Wind-resistant layer");
         }
 
-        if (
-            [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82]
-                .includes(code)
-        ) {
-            extras.push("☔ Bring rain protection.");
-        }
-
-        if ([71, 73, 75, 77, 85, 86].includes(code)) {
-            extras.push("❄️ Wear warm footwear and watch for slippery surfaces.");
+        if ([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(code)) {
+            suggestions.push("☔ Rain protection");
         }
 
         if ([95, 96, 99].includes(code)) {
-            extras.push("⚡ Avoid outdoor skating during thunderstorms.");
+            suggestions.push("⚡ Stay indoors during thunderstorms");
         }
 
-        return {
-            top,
-            bottom,
-            extras
-        };
+        return suggestions;
     }
 
-    displayWeather(weather) {
+    displayWeather(data) {
         const result = document.getElementById("radioWeatherResult");
 
         if (!result) return;
 
+        const weather = data.current;
+
         const temperature = Math.round(weather.temperature_2m);
-
-        const feelsLike = Number.isFinite(weather.apparent_temperature)
-            ? Math.round(weather.apparent_temperature)
-            : temperature;
-
-        const wind = Math.round(weather.wind_speed_10m || 0);
-
-        const conditions = this.getConditions(weather.weather_code);
-        const outfit = this.getOutfit(weather);
-
-        result.replaceChildren();
-
-        const temperatureElement = document.createElement("div");
-        temperatureElement.className = "weather-temperature";
-        temperatureElement.textContent = `${temperature}°F`;
-
-        const details = document.createElement("p");
-        details.className = "weather-details";
-        details.textContent =
-            `${conditions} • Feels like ${feelsLike}°F • Wind ${wind} mph`;
-
-        const outfitBox = document.createElement("div");
-        outfitBox.className = "weather-outfit";
-
-        const heading = document.createElement("h3");
-        heading.textContent = "WHAT SHOULD I WEAR?";
-
-        const top = document.createElement("p");
-        top.textContent = outfit.top;
-
-        const bottom = document.createElement("p");
-        bottom.textContent = outfit.bottom;
-
-        outfitBox.append(heading, top, bottom);
-
-        outfit.extras.forEach(message => {
-            const extra = document.createElement("p");
-            extra.textContent = message;
-            outfitBox.appendChild(extra);
-        });
-
-        const note = document.createElement("p");
-        note.textContent =
-            "Clothing suggestions are general guidance. Consider your comfort and planned activity.";
-
-        const credit = document.createElement("small");
-        credit.className = "weather-credit";
-
-        const link = document.createElement("a");
-        link.href = "https://open-meteo.com/";
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = "Open-Meteo";
-
-        credit.append("Weather data: ", link);
-
-        result.append(
-            temperatureElement,
-            details,
-            outfitBox,
-            note,
-            credit
+        const feelsLike = Math.round(
+            weather.apparent_temperature ?? weather.temperature_2m
         );
+
+        const wind = Math.round(weather.wind_speed_10m ?? 0);
+        const conditions = this.getConditions(weather.weather_code);
+
+        const clothing = this.getClothing(
+            feelsLike,
+            weather.weather_code,
+            wind
+        );
+
+        const saved = this.getSavedPermission();
+
+        const daysRemaining = saved
+            ? Math.ceil((saved.expires - Date.now()) / 86400000)
+            : 0;
+
+        result.innerHTML = `
+            <div class="weather-temperature">
+                ${temperature}°F
+            </div>
+
+            <p class="weather-details">
+                ${conditions}<br>
+                Feels like ${feelsLike}°F<br>
+                Wind ${wind} mph
+            </p>
+
+            <div class="weather-outfit">
+                <h3>WHAT SHOULD I WEAR?</h3>
+
+                ${clothing.map(item => `<p>${item}</p>`).join("")}
+            </div>
+
+            <p class="weather-details">
+                Weather personalization:
+                ${daysRemaining} days remaining
+            </p>
+
+            <button
+                type="button"
+                id="weatherRefresh"
+                class="weather-button">
+                ↻ REFRESH WEATHER
+            </button>
+
+            <button
+                type="button"
+                id="weatherDisable"
+                class="weather-button">
+                TURN OFF WEATHER
+            </button>
+
+            <small class="weather-credit">
+                Weather data:
+                <a href="https://open-meteo.com/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Open-Meteo
+                </a>
+            </small>
+        `;
+    }
+
+    showMessage(message) {
+        const result = document.getElementById("radioWeatherResult");
+
+        if (result) {
+            result.textContent = message;
+        }
+    }
+
+    disableWeather() {
+        localStorage.removeItem(this.storageKey);
+        this.lastUpdate = 0;
+
+        this.showMessage(
+            "Weather personalization has been turned off."
+        );
+    }
+
+    destroy() {
+        this.observer?.disconnect();
+
+        if (window.radioWeather === this) {
+            delete window.radioWeather;
+        }
     }
 }
 
