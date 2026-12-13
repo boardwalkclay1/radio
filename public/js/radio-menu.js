@@ -56,7 +56,7 @@ class RadioMenu {
 
         btn.innerHTML = `
             <img
-                src="/radio/img/puffy/BSR-girl.jpg"
+                src="/img/puff/puff-hears.jpg"
                 alt=""
                 draggable="false"
             >
