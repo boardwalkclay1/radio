@@ -5,37 +5,17 @@ class RadioMenu {
         }
 
         this.open = false;
-        this.currentPath = window.location.pathname;
 
         this.menuItems = [
+            { id: 'home', label: 'Home', icon: '🏠' },
+            { id: 'about', label: 'About The Station', icon: '📻' },
+            { id: 'jukebox', label: 'Boardwalk Jukebox', icon: '🎵' },
+            { id: 'uses', label: 'Ways To Listen', icon: '🛹' },
+            { id: 'support', label: 'Support The Station', icon: '💙' },
             {
-                label: 'Radio Home',
-                icon: '/img/icons/smoking-wheel.webp',
-                url: '/index.html'
-            },
-            {
-                label: 'Our Story',
-                icon: '/img/icons/rolling-deck.webp',
-                url: '/pages/about.html'
-            },
-            {
-                label: 'Boardwalk Jukebox',
-                icon: '/img/icons/vinyl-wheel.webp',
-                url: '/radio/jukebox/'
-            },
-            {
-                label: 'Ways To Listen',
-                icon: '/img/icons/wave-rider.webp',
-                url: '/radio/uses/'
-            },
-            {
-                label: 'Support The Station',
-                icon: '/img/icons/heart-wheel.webp',
-                url: '/radio/support/'
-            },
-            {
+                id: 'boardwalk',
                 label: 'BoardwalkClay.party',
-                icon: '/img/icons/planet-wheel.webp',
+                icon: '🌐',
                 url: 'https://boardwalkclay.party',
                 external: true
             }
@@ -44,7 +24,6 @@ class RadioMenu {
         this.loadCSS();
         this.build();
         this.bindEvents();
-        this.highlightCurrentPage();
 
         window.radioMenu = this;
     }
@@ -100,7 +79,7 @@ class RadioMenu {
         drawer.id = 'radioDrawer';
         drawer.setAttribute(
             'aria-label',
-            'Boardwalk Skate Radio navigation'
+            'Boardwalk Skate Radio Navigation'
         );
         drawer.setAttribute('aria-hidden', 'true');
         drawer.setAttribute('inert', '');
@@ -126,7 +105,7 @@ class RadioMenu {
                         type="button"
                         id="radioMenuClose"
                         class="radio-menu-close"
-                        aria-label="Close menu"
+                        aria-label="Close Menu"
                     >
                         ✕
                     </button>
@@ -135,33 +114,56 @@ class RadioMenu {
 
                 <div class="radio-menu-navigation">
 
-                    ${this.menuItems.map(item => `
-                        <a
-                            href="${item.url}"
-                            class="radio-menu-item ${item.external ? 'radio-menu-external' : ''}"
-                            ${item.external ? `
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            ` : ''}
-                        >
+                    ${this.menuItems.map(item => {
 
-                            <img
-                                src="${item.icon}"
-                                alt=""
-                                class="radio-menu-icon"
-                                draggable="false"
+                        if (item.external) {
+                            return `
+                                <a
+                                    class="radio-menu-item radio-menu-external"
+                                    href="${item.url}"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+
+                                    <span class="radio-menu-icon">
+                                        ${item.icon}
+                                    </span>
+
+                                    <span class="radio-menu-label">
+                                        ${item.label}
+                                    </span>
+
+                                    <span class="radio-menu-arrow">
+                                        ↗
+                                    </span>
+
+                                </a>
+                            `;
+                        }
+
+                        return `
+                            <button
+                                type="button"
+                                class="radio-menu-item"
+                                data-panel="${item.id}"
                             >
 
-                            <span class="radio-menu-label">
-                                ${item.label}
-                            </span>
+                                <span class="radio-menu-icon">
+                                    ${item.icon}
+                                </span>
 
-                            <span class="radio-menu-arrow">
-                                ${item.external ? '↗' : '›'}
-                            </span>
+                                <span class="radio-menu-label">
+                                    ${item.label}
+                                </span>
 
-                        </a>
-                    `).join('')}
+                                <span class="radio-menu-arrow">
+                                    ›
+                                </span>
+
+                            </button>
+                        `;
+
+                    }).join('')}
 
                 </div>
 
@@ -172,7 +174,7 @@ class RadioMenu {
                     </span>
 
                     <span class="radio-menu-footer-subtitle">
-                        Keep It Simple. Keep It Rolling.
+                        Keep Rolling. Keep Listening.
                     </span>
 
                 </div>
@@ -185,95 +187,101 @@ class RadioMenu {
         this.btn = btn;
         this.drawer = drawer;
         this.backdrop = backdrop;
-        this.closeBtn = drawer.querySelector('#radioMenuClose');
+        this.closeBtn =
+            drawer.querySelector('#radioMenuClose');
     }
 
     bindEvents() {
-        this.btn.addEventListener('click', () => {
-            this.toggle();
-        });
 
-        this.closeBtn.addEventListener('click', () => {
-            this.closeMenu();
-        });
+        this.btn.addEventListener(
+            'click',
+            () => this.toggle()
+        );
 
-        this.backdrop.addEventListener('click', () => {
-            this.closeMenu();
-        });
+        this.closeBtn.addEventListener(
+            'click',
+            () => this.closeMenu()
+        );
 
-        this.drawer.addEventListener('click', event => {
+        this.backdrop.addEventListener(
+            'click',
+            () => this.closeMenu()
+        );
 
-            if (
-                event.target.closest(
-                    'a.radio-menu-item'
-                )
-            ) {
-                this.closeMenu();
-            }
+        this.drawer.addEventListener(
+            'click',
+            event => {
 
-        });
+                const button =
+                    event.target.closest(
+                        'button[data-panel]'
+                    );
 
-        document.addEventListener('keydown', event => {
+                if (!button) {
+                    return;
+                }
 
-            if (!this.open) {
-                return;
-            }
+                this.navigate(
+                    button.dataset.panel
+                );
 
-            if (event.key === 'Escape') {
-                this.closeMenu();
-                this.btn.focus();
-            }
-
-            if (event.key === 'Tab') {
-                this.trapFocus(event);
-            }
-
-        });
-
-        window.addEventListener(
-            'radio:open-menu',
-            () => {
-                this.openMenu();
             }
         );
 
-        window.addEventListener(
-            'radio:close-menu',
-            () => {
-                this.closeMenu();
-            }
-        );
+        document.addEventListener(
+            'keydown',
+            event => {
 
-        window.addEventListener(
-            'radio:toggle-menu',
-            () => {
-                this.toggle();
+                if (!this.open) {
+                    return;
+                }
+
+                if (event.key === 'Escape') {
+                    this.closeMenu();
+                }
+
             }
         );
     }
 
-    highlightCurrentPage() {
+    navigate(panel) {
 
-        this.drawer
-            .querySelectorAll('.radio-menu-item')
-            .forEach(link => {
+        switch (panel) {
 
-                const href =
-                    link.getAttribute('href');
+            case 'home':
+                window.location.href =
+                    '/radio/';
+                break;
 
-                if (
-                    href &&
-                    href !== '#' &&
-                    href === window.location.pathname
-                ) {
-                    link.classList.add('active');
-                }
+            case 'about':
+                window.location.href =
+                    '/pages/about.html';
+                break;
 
-            });
+            case 'jukebox':
+                window.location.href =
+                    '/pages/jukebox.html';
+                break;
+
+            case 'uses':
+                window.location.href =
+                    '/pages/uses.html';
+                break;
+
+            case 'support':
+                window.location.href =
+                    '/pages/support.html';
+                break;
+
+            default:
+                return;
+
+        }
 
     }
 
     openMenu() {
+
         if (this.open) {
             return;
         }
@@ -281,13 +289,10 @@ class RadioMenu {
         this.open = true;
 
         this.drawer.removeAttribute('inert');
+
         this.drawer.setAttribute(
             'aria-hidden',
             'false'
-        );
-
-        document.body.classList.add(
-            'radio-menu-open'
         );
 
         this.btn.setAttribute(
@@ -295,48 +300,19 @@ class RadioMenu {
             'true'
         );
 
-        this.btn.setAttribute(
-            'aria-label',
-            'Close radio menu'
+        document.body.classList.add(
+            'radio-menu-open'
         );
 
-        window.dispatchEvent(
-            new CustomEvent(
-                'radio:menu-open'
-            )
-        );
-
-        this.closeBtn.focus();
     }
 
     closeMenu() {
+
         if (!this.open) {
             return;
         }
 
         this.open = false;
-
-        if (
-            this.drawer.contains(
-                document.activeElement
-            )
-        ) {
-            this.btn.focus();
-        }
-
-        document.body.classList.remove(
-            'radio-menu-open'
-        );
-
-        this.btn.setAttribute(
-            'aria-expanded',
-            'false'
-        );
-
-        this.btn.setAttribute(
-            'aria-label',
-            'Open radio menu'
-        );
 
         this.drawer.setAttribute(
             'aria-hidden',
@@ -348,86 +324,49 @@ class RadioMenu {
             ''
         );
 
-        window.dispatchEvent(
-            new CustomEvent(
-                'radio:menu-close'
-            )
+        this.btn.setAttribute(
+            'aria-expanded',
+            'false'
         );
+
+        document.body.classList.remove(
+            'radio-menu-open'
+        );
+
     }
 
     toggle() {
+
         if (this.open) {
             this.closeMenu();
         } else {
             this.openMenu();
         }
-    }
 
-    trapFocus(event) {
-
-        const focusable = Array.from(
-            this.drawer.querySelectorAll(
-                'button:not([disabled]), a[href]'
-            )
-        ).filter(
-            element =>
-                element.getClientRects()
-                    .length > 0
-        );
-
-        if (!focusable.length) {
-            return;
-        }
-
-        const first = focusable[0];
-        const last =
-            focusable[focusable.length - 1];
-
-        if (
-            event.shiftKey &&
-            document.activeElement === first
-        ) {
-            event.preventDefault();
-            last.focus();
-        } else if (
-            !event.shiftKey &&
-            document.activeElement === last
-        ) {
-            event.preventDefault();
-            first.focus();
-        }
     }
 
     destroy() {
 
         this.closeMenu();
 
-        this.btn.remove();
-        this.drawer.remove();
-        this.backdrop.remove();
+        this.btn?.remove();
+        this.drawer?.remove();
+        this.backdrop?.remove();
 
-        document.body.classList.remove(
-            'radio-menu-open'
-        );
+        delete window.radioMenu;
 
-        if (window.radioMenu === this) {
-            delete window.radioMenu;
-        }
     }
 }
 
 function initializeRadioMenu() {
 
     if (!window.radioMenu) {
-        window.radioMenu =
-            new RadioMenu();
+        new RadioMenu();
     }
 
 }
 
-if (
-    document.readyState === 'loading'
-) {
+if (document.readyState === 'loading') {
 
     document.addEventListener(
         'DOMContentLoaded',
