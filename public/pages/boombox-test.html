@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Boombox Widget Test</title>
+<title>Boardwalk Skate Radio Boombox Test</title>
 
 <link rel="stylesheet" href="/css/radio-widget.css">
 
@@ -16,27 +16,127 @@ body{
     margin:0;
     min-height:100vh;
 
+    background:
+        radial-gradient(
+            circle at center,
+            #0d2532 0%,
+            #08141d 35%,
+            #03090d 100%
+        );
+
+    font-family:
+        Outfit,
+        sans-serif;
+
     display:flex;
     align-items:center;
     justify-content:center;
-
-    background:#08141d;
-
-    font-family:Outfit,sans-serif;
 
 }
 
 .test-container{
 
-    width:min(1200px,95vw);
+    width:min(1400px,95vw);
+
+    padding:40px;
 
 }
 
-.test-title{
+.test-header{
 
     text-align:center;
+
+    margin-bottom:40px;
+
+}
+
+.test-header h1{
+
+    margin:0;
+
+    color:#59e5ff;
+
+    font-size:clamp(
+        2rem,
+        5vw,
+        3.5rem
+    );
+
+}
+
+.test-header p{
+
     color:white;
-    margin-bottom:30px;
+
+    opacity:.8;
+
+    margin-top:10px;
+
+}
+
+.dev-panel{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    justify-content:center;
+
+    gap:12px;
+
+    margin-top:40px;
+
+}
+
+.dev-panel button{
+
+    border:none;
+
+    padding:12px 18px;
+
+    font-weight:700;
+
+    border-radius:10px;
+
+    background:#59e5ff;
+
+    cursor:pointer;
+
+}
+
+.dev-panel button:hover{
+
+    opacity:.9;
+
+}
+
+.debug-grid .bsr-widget::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+        repeating-linear-gradient(
+            to right,
+            rgba(255,0,0,.15) 0,
+            rgba(255,0,0,.15) 1px,
+            transparent 1px,
+            transparent 5%
+        ),
+
+        repeating-linear-gradient(
+            to bottom,
+            rgba(255,0,0,.15) 0,
+            rgba(255,0,0,.15) 1px,
+            transparent 1px,
+            transparent 5%
+        );
+
+    pointer-events:none;
 
 }
 
@@ -47,15 +147,90 @@ body{
 
 <div class="test-container">
 
-    <h1 class="test-title">
-        Boardwalk Skate Radio Widget Test
-    </h1>
+    <div class="test-header">
+
+        <h1>
+            Boardwalk Skate Radio
+        </h1>
+
+        <p>
+            Boombox Widget Testing Environment
+        </p>
+
+    </div>
 
     <div id="boardwalk-radio-widget"></div>
+
+    <div class="dev-panel">
+
+        <button
+            onclick="
+            document.body.classList.toggle(
+            'debug-grid'
+            )"
+        >
+            Toggle Grid
+        </button>
+
+        <button
+            onclick="
+            document.querySelector(
+            '.bsr-screen'
+            ).style.outline=
+            '2px solid red'
+            "
+        >
+            Screen
+        </button>
+
+        <button
+            onclick="
+            document.querySelector(
+            '.bsr-player'
+            ).style.outline=
+            '2px solid lime'
+            "
+        >
+            Player
+        </button>
+
+        <button
+            onclick="
+            document.querySelectorAll(
+            '.bsr-button'
+            ).forEach(
+                b=>b.style.background=
+                'rgba(255,0,0,.4)'
+            )
+            "
+        >
+            Show Buttons
+        </button>
+
+    </div>
 
 </div>
 
 <script type="module" src="/js/radio-widget.js"></script>
+
+<script>
+
+window.addEventListener(
+    "load",
+    () => {
+
+        console.log(
+            "Boombox test page loaded."
+        );
+
+        console.log(
+            "Adjust coordinates in radio-widget.css"
+        );
+
+    }
+);
+
+</script>
 
 </body>
 </html>
