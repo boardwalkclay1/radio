@@ -1,5 +1,5 @@
-import RadioMenu from "./modules/structure/radio-menu.js";
-import navigation from "./modules/navigation.js";
+import RadioMenu from "/js/radio-menu.js";
+import navigation from "/js/navigation.js";
 
 const radio = {
     version: "3.1.1",
