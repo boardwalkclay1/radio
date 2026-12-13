@@ -11,12 +11,12 @@ class RadioMenu {
             {
                 label: 'Radio Home',
                 icon: '/img/icons/smoking-wheel.webp',
-                url: '/radio/'
+                url: '/index.html'
             },
             {
                 label: 'Our Story',
                 icon: '/img/icons/rolling-deck.webp',
-                url: '/radio/about/'
+                url: '/pages/about.html'
             },
             {
                 label: 'Boardwalk Jukebox',
