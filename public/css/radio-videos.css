@@ -1,0 +1,46 @@
+/* BOARDWALK SKATE RADIO - VIDEO VISUALS */
+
+#visualPlayer {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* VIDEO */
+
+#radioBackgroundVideo {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* SOFT DARK OVERLAY */
+
+#visualPlayer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,.15),
+        transparent 40%,
+        rgba(0,0,0,.3)
+    );
+    pointer-events: none;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+    #radioBackgroundVideo {
+        object-position: center;
+    }
+}
