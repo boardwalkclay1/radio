@@ -1,123 +1,106 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boardwalk Skate Radio | BSR</title>
 
-<title>Boardwalk Skate Radio | BSR</title>
+    <link rel="manifest" href="/manifest.json">
 
-<link rel="manifest" href="/manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-<link
-    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
-    rel="stylesheet">
+    <link rel="stylesheet" href="/css/radio.css">
+    <link rel="stylesheet" href="/css/radio-videos.css">
+    <link rel="stylesheet" href="/css/radio-animations.css">
 
-<link rel="stylesheet" href="/css/radio.css">
-<link rel="stylesheet" href="/css/radio-videos.css">
-<link rel="stylesheet" href="/css/radio-animations.css">
+    <style>
+        #bgCycle {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+            background: #000;
+        }
 
-<style>
-    #bgCycle {
-        position: fixed;
-        inset: 0;
-        overflow: hidden;
-        pointer-events: none;
-        z-index: 0;
-        background: #000;
-    }
+        #bgCycle img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
 
-    #bgCycle img {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-    }
-
-    #radioStage {
-        z-index: 10;
-    }
-</style>
-
+        #radioStage {
+            z-index: 10;
+        }
+    </style>
 </head>
 
 <body>
 
-<!-- ROTATING BACKGROUND -->
-<div id="bgCycle">
-    <img
-        src="/img/backgrounds/music-is-freedom.jpg"
-        alt="">
-</div>
+    <div id="bgCycle">
+        <img src="/img/backgrounds/music-is-freedom.jpg" alt="">
+    </div>
 
-<div id="app">
+    <div id="app">
 
-    <main id="radioStage">
+        <main id="radioStage">
 
-        <!-- TOP CONTROLS -->
-        <div id="topControls">
+            <div id="topControls">
 
-            <!-- VOLUME BUTTON -->
-            <button
-                id="volumeBtn"
-                class="player-btn"
-                type="button"
-                aria-label="Volume">
-            </button>
+                <button
+                    id="volumeBtn"
+                    class="player-btn"
+                    type="button"
+                    aria-label="Volume">
+                </button>
 
-            <!-- STATION LOGO -->
-            <img
-                src="/img/logos/BSR-gold-logo.jpg"
-                class="station-logo"
-                alt="Boardwalk Skate Radio Logo">
+                <img
+                    src="/img/logos/BSR-gold-logo.jpg"
+                    class="station-logo"
+                    alt="Boardwalk Skate Radio Logo">
 
-            <!-- PLAY / PAUSE BUTTON -->
-            <button
-                id="playPauseBtn"
-                class="player-btn paused"
-                type="button"
-                aria-label="Play or pause radio">
-            </button>
-
-        </div>
-
-        <!-- WIDE PLAYER BAR -->
-        <div id="widePlayerBar">
-
-            <!-- VIDEO VISUAL PLAYER -->
-            <div id="visualPlayer"></div>
-
-            <!-- LIVE365 RADIO PLAYER -->
-            <div id="livePlayer">
-
-                <iframe
-                    src="https://live365.com/embeds/v1/player/a50095?s=md&amp;m=dark&amp;c=mp3"
-                    title="Live365 Radio Player"
-                    width="100%"
-                    height="520"
-                    frameborder="0"
-                    allow="autoplay">
-                </iframe>
+                <button
+                    id="playPauseBtn"
+                    class="player-btn paused"
+                    type="button"
+                    aria-label="Play or pause radio">
+                </button>
 
             </div>
 
-        </div>
+            <div id="widePlayerBar">
 
-    </main>
+                <div id="visualPlayer"></div>
 
-    <!-- SPA PANELS -->
-    <section id="panelContainer"></section>
+                <div id="livePlayer">
+                    <iframe
+                        src="https://live365.com/embeds/v1/player/a50095?s=md&amp;m=dark&amp;c=mp3"
+                        title="Live365 Radio Player"
+                        width="100%"
+                        height="520"
+                        style="border:0"
+                        allow="autoplay">
+                    </iframe>
+                </div>
 
-</div>
+            </div>
 
-<!-- RADIO SCRIPTS -->
-<script type="module" src="/js/radio.js"></script>
-<script type="module" src="/js/visuals.js"></script>
-<script type="module" src="/js/radio-backgrounds.js"></script>
+        </main>
+
+        <section id="panelContainer"></section>
+
+    </div>
+
+    <script type="module" src="/js/radio.js"></script>
+    <script type="module" src="/js/visuals.js"></script>
+    <script type="module" src="/js/radio-backgrounds.js"></script>
+    <script type="module" src="/js/radio-clock.js"></script>
 
 </body>
 </html>
