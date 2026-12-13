@@ -12,6 +12,7 @@ class BoardwalkRadioWidget {
         }
 
         this.build();
+        this.bindEvents();
 
     }
 
@@ -27,27 +28,31 @@ class BoardwalkRadioWidget {
                     class="bsr-boombox"
                 >
 
+                <!-- TOP DISPLAY -->
+
                 <div class="bsr-screen">
 
                     <div class="bsr-live">
                         ● LIVE
                     </div>
 
-                    <div class="bsr-song">
-
-                        BOARDWALK
-                        SKATE RADIO
-
+                    <div
+                        class="bsr-song"
+                        id="bsrSong"
+                    >
+                        BOARDWALK SKATE RADIO
                     </div>
 
-                    <div class="bsr-artist">
-
-                        Keep It Simple.
-                        Keep It Rolling.
-
+                    <div
+                        class="bsr-artist"
+                        id="bsrArtist"
+                    >
+                        Keep It Simple. Keep It Rolling.
                     </div>
 
                 </div>
+
+                <!-- LIVE365 SCREEN -->
 
                 <div class="bsr-player">
 
@@ -60,30 +65,137 @@ class BoardwalkRadioWidget {
 
                 </div>
 
+                <!-- BOOMBOX BUTTONS -->
+
                 <button
                     class="bsr-button bsr-about"
-                    onclick="location.href='/pages/about.html'"
-                >
-                    ABOUT
-                </button>
+                    aria-label="About"
+                ></button>
 
                 <button
                     class="bsr-button bsr-support"
-                    onclick="location.href='/pages/support.html'"
-                >
-                    SUPPORT
-                </button>
+                    aria-label="Support"
+                ></button>
+
+                <button
+                    class="bsr-button bsr-jukebox"
+                    aria-label="Jukebox"
+                ></button>
+
+                <button
+                    class="bsr-button bsr-uses"
+                    aria-label="Ways To Listen"
+                ></button>
 
                 <button
                     class="bsr-button bsr-radio"
-                    onclick="location.href='/radio/'"
-                >
-                    OPEN RADIO
-                </button>
+                    aria-label="Open Radio"
+                ></button>
+
+                <!-- KNOBS -->
+
+                <button
+                    class="bsr-volume"
+                    aria-label="Volume"
+                ></button>
+
+                <button
+                    class="bsr-menu"
+                    aria-label="Menu"
+                ></button>
 
             </div>
 
         `;
+
+    }
+
+    bindEvents() {
+
+        const about =
+            document.querySelector(
+                '.bsr-about'
+            );
+
+        const support =
+            document.querySelector(
+                '.bsr-support'
+            );
+
+        const jukebox =
+            document.querySelector(
+                '.bsr-jukebox'
+            );
+
+        const uses =
+            document.querySelector(
+                '.bsr-uses'
+            );
+
+        const radio =
+            document.querySelector(
+                '.bsr-radio'
+            );
+
+        const menu =
+            document.querySelector(
+                '.bsr-menu'
+            );
+
+        about?.addEventListener(
+            'click',
+            () => {
+                window.location.href =
+                    '/pages/about.html';
+            }
+        );
+
+        support?.addEventListener(
+            'click',
+            () => {
+                window.location.href =
+                    '/pages/support.html';
+            }
+        );
+
+        jukebox?.addEventListener(
+            'click',
+            () => {
+                window.location.href =
+                    '/pages/jukebox.html';
+            }
+        );
+
+        uses?.addEventListener(
+            'click',
+            () => {
+                window.location.href =
+                    '/pages/uses.html';
+            }
+        );
+
+        radio?.addEventListener(
+            'click',
+            () => {
+                window.location.href =
+                    '/radio/';
+            }
+        );
+
+        menu?.addEventListener(
+            'click',
+            () => {
+
+                window.dispatchEvent(
+
+                    new CustomEvent(
+                        'radio:toggle-menu'
+                    )
+
+                );
+
+            }
+        );
 
     }
 
