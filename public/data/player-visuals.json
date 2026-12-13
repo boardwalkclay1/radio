@@ -1,0 +1,30 @@
+{
+  "active": "vinyl",
+
+  "visuals": {
+    "vinyl": {
+      "src": "/radio/img/puffy/puff-look.jpg",
+      "rotate": true
+    },
+
+    "puff": {
+      "src": "/radio/img/puffy/puff-city-skate.jpg",
+      "rotate": false
+    },
+
+    "visual3": {
+      "src": "/radio/img/puffy/puff-smiles.jpg",
+      "rotate": false
+    },
+
+    "visual4": {
+      "src": "/radio/img/puffy/puff-listen.jpg",
+      "rotate": false
+    },
+
+    "visual5": {
+      "src": "/radio/img/puffy/puffy-puff.jpg",
+      "rotate": false
+    }
+  }
+}
