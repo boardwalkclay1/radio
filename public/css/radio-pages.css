@@ -1,0 +1,247 @@
+/* BOARDWALK SKATE RADIO - PAGES */
+
+#panelContainer {
+    position: fixed;
+    inset: 0;
+    display: none;
+    overflow-y: auto;
+    background: rgba(0, 0, 0, .88);
+    backdrop-filter: blur(20px);
+    z-index: 3000;
+    padding: 80px 20px 50px;
+    color: white;
+    font-family: 'Outfit', sans-serif;
+}
+
+body.panel-open #panelContainer {
+    display: block;
+}
+
+.station-page {
+    width: 100%;
+    max-width: 1050px;
+    margin: auto;
+    animation: pageEnter .5s ease;
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.page-label {
+    color: #ff4dc4;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+.page-header h1 {
+    font-size: clamp(30px, 6vw, 60px);
+    font-weight: 900;
+    margin: 12px 0;
+    text-shadow: 0 0 25px rgba(255,77,196,.35);
+}
+
+.page-header p {
+    color: #b9c5d6;
+    font-size: 17px;
+}
+
+.page-content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.page-card {
+    min-width: 0;
+    padding: 30px;
+    border-radius: 20px;
+    background: rgba(12,18,30,.88);
+    border: 1px solid rgba(255,255,255,.1);
+    box-shadow: 0 10px 35px rgba(0,0,0,.35);
+}
+
+.page-card h2 {
+    color: #ff4dc4;
+    font-size: 24px;
+    margin-bottom: 18px;
+}
+
+.page-card h3 {
+    color: #00b4d8;
+    margin: 15px 0;
+}
+
+.page-card p {
+    color: #d4dce8;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.page-card p:last-child {
+    margin-bottom: 0;
+}
+
+.page-card.full-width {
+    grid-column: 1 / -1;
+}
+
+.founder-image {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #ff4dc4;
+    box-shadow: 0 0 25px rgba(255,77,196,.3);
+}
+
+.update-badge {
+    display: inline-block;
+    padding: 7px 14px;
+    margin-bottom: 15px;
+    border-radius: 30px;
+    background: rgba(0,180,216,.15);
+    color: #00b4d8;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+#radioContactForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#radioContactForm label {
+    font-weight: 600;
+    color: #d4dce8;
+}
+
+#radioContactForm input,
+#radioContactForm select,
+#radioContactForm textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 10px;
+    background: rgba(255,255,255,.06);
+    color: white;
+    font: inherit;
+}
+
+#radioContactForm select option {
+    color: black;
+}
+
+#radioContactForm input:focus,
+#radioContactForm textarea:focus,
+#radioContactForm select:focus {
+    outline: 2px solid #00b4d8;
+}
+
+.contact-submit,
+.weather-button,
+.panel-back {
+    padding: 14px 22px;
+    border: 1px solid #ff4dc4;
+    border-radius: 12px;
+    background: rgba(255,77,196,.15);
+    color: white;
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.contact-submit:hover,
+.weather-button:hover,
+.panel-back:hover {
+    background: #ff4dc4;
+    color: black;
+}
+
+.panel-back {
+    display: block;
+    margin: 0 auto 35px;
+}
+
+/* WEATHER */
+
+.weather-card {
+    text-align: center;
+}
+
+.weather-temperature {
+    font-size: clamp(48px, 8vw, 80px);
+    font-weight: 900;
+    color: white;
+    text-shadow: 0 0 25px rgba(0,180,216,.5);
+}
+
+.weather-details {
+    margin: 15px 0;
+    color: #b9c5d6;
+}
+
+.weather-outfit {
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 15px;
+    background: rgba(255,77,196,.1);
+    border: 1px solid rgba(255,77,196,.25);
+}
+
+.weather-outfit h3 {
+    color: #ff4dc4;
+}
+
+.weather-outfit p {
+    color: white;
+    font-size: 17px;
+}
+
+.weather-credit {
+    display: block;
+    margin-top: 15px;
+    font-size: 12px;
+    color: #b9c5d6;
+}
+
+.weather-credit a {
+    color: #00b4d8;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    #panelContainer {
+        padding: 65px 15px 30px;
+    }
+
+    .page-content {
+        grid-template-columns: 1fr;
+    }
+
+    .page-card {
+        padding: 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .station-page {
+        animation: none;
+    }
+}
