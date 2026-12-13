@@ -11,9 +11,14 @@ class BoardwalkRadioWidget {
             return;
         }
 
+        this.state = {
+            song: 'BOARDWALK SKATE RADIO',
+            artist: 'Keep It Simple. Keep It Rolling.'
+        };
+
         this.build();
         this.bindEvents();
-
+        this.startTicker();
     }
 
     build() {
@@ -28,31 +33,33 @@ class BoardwalkRadioWidget {
                     class="bsr-boombox"
                 >
 
-                <!-- TOP DISPLAY -->
-
                 <div class="bsr-screen">
 
                     <div class="bsr-live">
+
                         ● LIVE
+
                     </div>
 
                     <div
                         class="bsr-song"
                         id="bsrSong"
                     >
-                        BOARDWALK SKATE RADIO
+
+                        ${this.state.song}
+
                     </div>
 
                     <div
                         class="bsr-artist"
                         id="bsrArtist"
                     >
-                        Keep It Simple. Keep It Rolling.
+
+                        ${this.state.artist}
+
                     </div>
 
                 </div>
-
-                <!-- LIVE365 SCREEN -->
 
                 <div class="bsr-player">
 
@@ -65,7 +72,7 @@ class BoardwalkRadioWidget {
 
                 </div>
 
-                <!-- BOOMBOX BUTTONS -->
+                <!-- Button Strip -->
 
                 <button
                     class="bsr-button bsr-about"
@@ -92,7 +99,7 @@ class BoardwalkRadioWidget {
                     aria-label="Open Radio"
                 ></button>
 
-                <!-- KNOBS -->
+                <!-- Knobs -->
 
                 <button
                     class="bsr-volume"
@@ -107,98 +114,142 @@ class BoardwalkRadioWidget {
             </div>
 
         `;
-
     }
 
     bindEvents() {
 
-        const about =
-            document.querySelector(
-                '.bsr-about'
+        document
+            .querySelector('.bsr-about')
+            ?.addEventListener(
+                'click',
+                () => {
+                    window.location.href =
+                        '/pages/about.html';
+                }
             );
 
-        const support =
-            document.querySelector(
-                '.bsr-support'
+        document
+            .querySelector('.bsr-support')
+            ?.addEventListener(
+                'click',
+                () => {
+                    window.location.href =
+                        '/pages/support.html';
+                }
             );
 
-        const jukebox =
-            document.querySelector(
-                '.bsr-jukebox'
+        document
+            .querySelector('.bsr-jukebox')
+            ?.addEventListener(
+                'click',
+                () => {
+                    window.location.href =
+                        '/pages/jukebox.html';
+                }
             );
 
-        const uses =
-            document.querySelector(
-                '.bsr-uses'
+        document
+            .querySelector('.bsr-uses')
+            ?.addEventListener(
+                'click',
+                () => {
+                    window.location.href =
+                        '/pages/uses.html';
+                }
             );
 
-        const radio =
-            document.querySelector(
-                '.bsr-radio'
+        document
+            .querySelector('.bsr-radio')
+            ?.addEventListener(
+                'click',
+                () => {
+                    window.location.href =
+                        '/radio/';
+                }
             );
 
-        const menu =
-            document.querySelector(
-                '.bsr-menu'
+        document
+            .querySelector('.bsr-menu')
+            ?.addEventListener(
+                'click',
+                () => {
+
+                    window.dispatchEvent(
+
+                        new CustomEvent(
+                            'radio:toggle-menu'
+                        )
+
+                    );
+
+                }
             );
 
-        about?.addEventListener(
-            'click',
-            () => {
-                window.location.href =
-                    '/pages/about.html';
-            }
+        document
+            .querySelector('.bsr-volume')
+            ?.addEventListener(
+                'click',
+                () => {
+
+                    alert(
+                        'Volume controls coming soon.'
+                    );
+
+                }
+            );
+
+    }
+
+    updateSong(song, artist) {
+
+        const songElement =
+            document.getElementById(
+                'bsrSong'
+            );
+
+        const artistElement =
+            document.getElementById(
+                'bsrArtist'
+            );
+
+        if (songElement) {
+            songElement.textContent = song;
+        }
+
+        if (artistElement) {
+            artistElement.textContent = artist;
+        }
+
+    }
+
+    startTicker() {
+
+        /*
+        Future Now Playing API
+
+        fetch('/api/now-playing')
+
+        then:
+
+        this.updateSong(
+            data.song,
+            data.artist
         );
 
-        support?.addEventListener(
-            'click',
-            () => {
-                window.location.href =
-                    '/pages/support.html';
-            }
-        );
-
-        jukebox?.addEventListener(
-            'click',
-            () => {
-                window.location.href =
-                    '/pages/jukebox.html';
-            }
-        );
-
-        uses?.addEventListener(
-            'click',
-            () => {
-                window.location.href =
-                    '/pages/uses.html';
-            }
-        );
-
-        radio?.addEventListener(
-            'click',
-            () => {
-                window.location.href =
-                    '/radio/';
-            }
-        );
-
-        menu?.addEventListener(
-            'click',
-            () => {
-
-                window.dispatchEvent(
-
-                    new CustomEvent(
-                        'radio:toggle-menu'
-                    )
-
-                );
-
-            }
-        );
+        */
 
     }
 
 }
 
-new BoardwalkRadioWidget();
+window.BoardwalkRadioWidget =
+    BoardwalkRadioWidget;
+
+document.addEventListener(
+    'DOMContentLoaded',
+    () => {
+
+        new BoardwalkRadioWidget();
+
+    }
+);
