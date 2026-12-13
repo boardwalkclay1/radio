@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ 
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+ 
+<title>Boardwalk Skate Radio | BSR</title>
+ 
+<link rel="manifest" href="/manifest.json">
+ 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ 
+<link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+ 
+<link rel="stylesheet" href="/css/radio.css">
+<link rel="stylesheet" href="/css/radio-videos.css">
+ 
+</head>
+ 
+<body>
+ 
+<!-- Background Image -->
+<div id="bgCycle">
+    <img src="/img/puffy/music-is-freedom.jpg" alt="">
+</div>
+ 
+<div id="app">
+ 
+    <main id="radioStage">
+ 
+        <!-- TOP CONTROLS: LOGO + BUTTONS -->
+        <div id="topControls">
+ 
+            <!-- Volume Button -->
+            <button
+                id="volumeBtn"
+                class="player-btn"
+                aria-label="Volume">
+            </button>
+ 
+            <!-- Logo -->
+            <img
+                src="/img/logos/longboard-radio.jpg"
+                class="station-logo"
+                alt="BSR Logo">
+ 
+            <!-- Play/Pause Button -->
+            <button
+                id="playPauseBtn"
+                class="player-btn paused"
+                aria-label="Play or pause">
+            </button>
+ 
+        </div>
+ 
+        <!-- Wide Player Bar -->
+        <div id="widePlayerBar">
+ 
+            <!-- Video Visual Player -->
+            <div id="visualPlayer"></div>
+ 
+            <!-- Live365 Embed -->
+            <div id="livePlayer">
+                <iframe
+                    src="https://live365.com/embeds/v1/player/a50095?s=md&m=dark&c=mp3"
+                    title="Live365 radio player"
+                    width="100%"
+                    height="520"
+                    frameborder="0">
+                </iframe>
+            </div>
+ 
+        </div>
+ 
+    </main>
+ 
+    <!-- SPA Panels -->
+    <section id="panelContainer"></section>
+ 
+</div>
+ 
+<!-- RADIO SCRIPTS -->
+<script type="module" src="/js/radio.js"></script>
+<script type="module" src="/js/modules/structure/radio-menu.js"></script>
+<script type="module" src="/js/modules/structure/player-visuals.js"></script>
+ 
+</body>
+</html>
