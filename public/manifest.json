@@ -27,19 +27,19 @@
 
   "icons": [
     {
-      "src": "/img/icons/BSR-gold-icon.jpg",
+      "src": "/img/icons/skate-radio-icon.jpg",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/img/icons/BSR-gold-icon.jpg",
+      "src": "/img/icons/skate-radio-icon.jpg",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/img/icons/BSR-gold-icon.jpg",
+      "src": "/img/icons/skate-radio-icon.jpg",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
