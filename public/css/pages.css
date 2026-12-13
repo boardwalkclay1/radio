@@ -1,0 +1,463 @@
+/* ==================================================
+   BOARDWALK SKATE RADIO
+   PAGES.CSS
+   ================================================== */
+
+:root {
+
+    --bg-dark: #051118;
+    --bg-card: rgba(10, 25, 35, 0.75);
+
+    --ice: #59e5ff;
+    --ice-bright: #8ef0ff;
+
+    --text: #ffffff;
+    --text-soft: #bfd9e0;
+
+    --border: rgba(89, 229, 255, 0.2);
+
+    --shadow:
+        0 15px 40px rgba(0,0,0,.45);
+
+    --glow:
+        0 0 30px rgba(89,229,255,.35);
+
+}
+
+/* ==================================================
+   BASE
+   ================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+
+    background:
+        radial-gradient(
+            circle at top,
+            #10364a 0%,
+            #071821 30%,
+            #03090d 100%
+        );
+
+    min-height: 100vh;
+
+    color: var(--text);
+
+    font-family:
+        'Outfit',
+        sans-serif;
+
+    overflow-x: hidden;
+
+}
+
+/* ==================================================
+   BACKGROUND EFFECTS
+   ================================================== */
+
+body::before {
+
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    background:
+
+        radial-gradient(
+            circle at 20% 20%,
+            rgba(89,229,255,.09),
+            transparent 30%
+        ),
+
+        radial-gradient(
+            circle at 80% 80%,
+            rgba(89,229,255,.05),
+            transparent 25%
+        );
+
+    pointer-events: none;
+
+    z-index: -1;
+
+}
+
+/* ==================================================
+   PAGE WRAP
+   ================================================== */
+
+.page-container {
+
+    width: min(1100px, 92%);
+    margin: auto;
+
+    padding:
+
+        100px
+        0
+        120px;
+
+}
+
+/* ==================================================
+   HERO
+   ================================================== */
+
+.page-hero {
+
+    text-align: center;
+
+    margin-bottom: 70px;
+
+}
+
+.page-tag {
+
+    display: inline-block;
+
+    padding:
+        10px
+        18px;
+
+    border-radius: 999px;
+
+    background:
+        rgba(89,229,255,.12);
+
+    border:
+        1px solid
+        rgba(89,229,255,.35);
+
+    color: var(--ice);
+
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    margin-bottom: 20px;
+
+}
+
+.page-hero h1 {
+
+    font-size:
+        clamp(
+            2.5rem,
+            7vw,
+            5.5rem
+        );
+
+    line-height: .95;
+
+    margin-bottom: 25px;
+
+    text-transform: uppercase;
+
+    text-shadow:
+        0 0 25px rgba(89,229,255,.25);
+
+}
+
+.page-hero p {
+
+    max-width: 800px;
+
+    margin: auto;
+
+    color: var(--text-soft);
+
+    font-size:
+        clamp(
+            1rem,
+            2vw,
+            1.25rem
+        );
+
+    line-height: 1.8;
+
+}
+
+/* ==================================================
+   CONTENT SECTIONS
+   ================================================== */
+
+.page-section {
+
+    margin-bottom: 35px;
+
+    padding:
+        35px
+        40px;
+
+    background:
+        var(--bg-card);
+
+    backdrop-filter: blur(16px);
+
+    border-radius: 26px;
+
+    border:
+        1px solid
+        var(--border);
+
+    box-shadow:
+        var(--shadow);
+
+    transition:
+        .3s ease;
+
+}
+
+.page-section:hover {
+
+    transform:
+        translateY(-4px);
+
+    border-color:
+        rgba(89,229,255,.45);
+
+    box-shadow:
+        var(--shadow),
+        var(--glow);
+
+}
+
+.page-section h2 {
+
+    color:
+        var(--ice);
+
+    font-size:
+        clamp(
+            1.5rem,
+            3vw,
+            2.2rem
+        );
+
+    margin-bottom: 18px;
+
+}
+
+.page-section h3 {
+
+    color:
+        var(--ice);
+
+    margin-bottom: 16px;
+
+}
+
+.page-section p {
+
+    color:
+        var(--text-soft);
+
+    font-size: 1.05rem;
+
+    line-height: 1.9;
+
+    margin-bottom: 18px;
+
+}
+
+.page-section p:last-child {
+    margin-bottom: 0;
+}
+
+/* ==================================================
+   LISTS
+   ================================================== */
+
+.page-section ul {
+
+    margin-left: 25px;
+
+    margin-top: 15px;
+
+}
+
+.page-section li {
+
+    color:
+        var(--text-soft);
+
+    margin-bottom: 14px;
+
+    line-height: 1.8;
+
+}
+
+/* ==================================================
+   GIVEBUTTER
+   ================================================== */
+
+.givebutter-section {
+
+    text-align: center;
+
+    border:
+        2px solid
+        rgba(89,229,255,.3);
+
+}
+
+.givebutter-box {
+
+    padding:
+        35px;
+
+    margin-top: 25px;
+
+    border-radius: 20px;
+
+    background:
+        rgba(89,229,255,.07);
+
+    border:
+        1px solid
+        rgba(89,229,255,.25);
+
+}
+
+.givebutter-box h3 {
+
+    font-size:
+        1.6rem;
+
+    margin-bottom: 15px;
+
+}
+
+.donate-button {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding:
+        18px
+        32px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #59e5ff,
+            #8ef0ff
+        );
+
+    color: #021118;
+
+    border-radius: 999px;
+
+    font-weight: 800;
+
+    font-size: 1rem;
+
+    text-decoration: none;
+
+    margin-top: 25px;
+
+    transition: .3s ease;
+
+    box-shadow:
+        0 0 25px
+        rgba(89,229,255,.3);
+
+}
+
+.donate-button:hover {
+
+    transform:
+        translateY(-3px)
+        scale(1.04);
+
+    box-shadow:
+        0 0 35px
+        rgba(89,229,255,.5);
+
+}
+
+/* ==================================================
+   QUOTES
+   ================================================== */
+
+blockquote {
+
+    text-align: center;
+
+    font-size:
+        clamp(
+            1.5rem,
+            4vw,
+            2.3rem
+        );
+
+    font-weight: 700;
+
+    color:
+        var(--ice);
+
+    line-height: 1.5;
+
+}
+
+/* ==================================================
+   LINKS
+   ================================================== */
+
+a {
+
+    color:
+        var(--ice);
+
+    transition:
+        .3s ease;
+
+}
+
+a:hover {
+
+    color:
+        var(--ice-bright);
+
+}
+
+/* ==================================================
+   MOBILE
+   ================================================== */
+
+@media (max-width: 768px) {
+
+    .page-container {
+
+        width: 94%;
+
+        padding-top: 80px;
+
+    }
+
+    .page-section {
+
+        padding:
+            25px;
+
+    }
+
+    .page-hero {
+
+        margin-bottom: 50px;
+
+    }
+
+}
