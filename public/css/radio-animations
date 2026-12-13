@@ -1,0 +1,140 @@
+/* BOARDWALK SKATE RADIO - ANIMATIONS */
+
+/* LARGE PLAY / PAUSE BUTTON */
+
+#playPauseBtn {
+    width: 130px !important;
+    height: 130px !important;
+    min-width: 130px !important;
+    min-height: 130px !important;
+
+    flex-shrink: 0;
+    background-size: contain !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+
+    cursor: pointer;
+    transition: filter .3s ease;
+}
+
+/* PLAY ICON */
+
+#playPauseBtn.paused,
+#playPauseBtn:not(.playing) {
+    background-image: url('/img/puffy/playbutton.jpg') !important;
+}
+
+/* PAUSE ICON */
+
+#playPauseBtn.playing {
+    background-image: url('/img/icons/inline-pause.jpg') !important;
+
+    animation: radioBeat .65s ease-in-out infinite;
+
+    filter:
+        drop-shadow(0 0 20px #ff4dc4)
+        drop-shadow(0 0 35px #00b4d8);
+}
+
+/* STATION LOGO */
+
+.station-logo {
+    transform-origin: center;
+}
+
+body:has(#playPauseBtn.playing) .station-logo {
+    animation: logoBounce .75s ease-in-out infinite;
+}
+
+/* VOLUME ICON */
+
+body:has(#playPauseBtn.playing) #volumeBtn {
+    animation: iconPulse .9s ease-in-out infinite;
+}
+
+/* MENU ICON */
+
+body:has(#playPauseBtn.playing) #radioMenuBtn {
+    animation: menuBounce 1.2s ease-in-out infinite;
+}
+
+/* BEAT ANIMATIONS */
+
+@keyframes radioBeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    35% {
+        transform: scale(1.12);
+    }
+
+    55% {
+        transform: scale(1.04);
+    }
+
+    75% {
+        transform: scale(1.09);
+    }
+}
+
+@keyframes logoBounce {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-10px) scale(1.04);
+    }
+}
+
+@keyframes iconPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.12);
+    }
+}
+
+@keyframes menuBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+    #playPauseBtn {
+        width: 100px !important;
+        height: 100px !important;
+        min-width: 100px !important;
+        min-height: 100px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    #playPauseBtn {
+        width: 85px !important;
+        height: 85px !important;
+        min-width: 85px !important;
+        min-height: 85px !important;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    #playPauseBtn,
+    .station-logo,
+    #volumeBtn,
+    #radioMenuBtn {
+        animation: none !important;
+    }
+}
