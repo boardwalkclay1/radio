@@ -5,7 +5,7 @@
 
   "description": "The World's Skate Radio Station. Live music, skate culture, longboard flow, sessions, stories, community and the soundtrack of the ride.",
 
-  "start_url": "/radio/pages/radio.html",
+  "start_url": "https://skateradio.app/",
   "scope": "/radio/",
 
   "display": "standalone",
