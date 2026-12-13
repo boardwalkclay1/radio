@@ -1,0 +1,117 @@
+<section class="station-page" id="contactPage">
+
+    <header class="page-header">
+        <span class="page-label">GET IN TOUCH</span>
+        <h1>CONTACT THE STATION</h1>
+        <p>We'd love to hear from you.</p>
+    </header>
+
+    <div class="page-content">
+
+        <article class="page-card">
+
+            <h2>Say Hello!</h2>
+
+            <p>
+                Boardwalk Skate Radio is just
+                getting started, and connecting
+                with our listeners matters.
+            </p>
+
+            <p>
+                Have a question, suggestion,
+                or something you'd like to share?
+            </p>
+
+            <p>
+                We'd love to hear your thoughts
+                as we continue building the station.
+            </p>
+
+        </article>
+
+        <article class="page-card">
+
+            <h2>Message the Station</h2>
+
+            <form id="radioContactForm">
+
+                <label for="contactName">
+                    Your Name
+                </label>
+
+                <input
+                    type="text"
+                    id="contactName"
+                    name="name"
+                    placeholder="Your name"
+                    required>
+
+                <label for="contactEmail">
+                    Email Address
+                </label>
+
+                <input
+                    type="email"
+                    id="contactEmail"
+                    name="email"
+                    placeholder="Your email"
+                    required>
+
+                <label for="contactSubject">
+                    Subject
+                </label>
+
+                <select
+                    id="contactSubject"
+                    name="subject"
+                    required>
+
+                    <option value="">
+                        Choose a subject
+                    </option>
+
+                    <option value="general">
+                        General Question
+                    </option>
+
+                    <option value="feedback">
+                        Station Feedback
+                    </option>
+
+                    <option value="music">
+                        Music Suggestion
+                    </option>
+
+                    <option value="other">
+                        Other
+                    </option>
+
+                </select>
+
+                <label for="contactMessage">
+                    Your Message
+                </label>
+
+                <textarea
+                    id="contactMessage"
+                    name="message"
+                    rows="6"
+                    placeholder="Write your message..."
+                    required></textarea>
+
+                <button
+                    type="submit"
+                    class="contact-submit">
+                    SEND MESSAGE
+                </button>
+
+                <p id="contactStatus" role="status"></p>
+
+            </form>
+
+        </article>
+
+    </div>
+
+</section>
