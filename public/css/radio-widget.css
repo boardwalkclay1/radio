@@ -3,7 +3,7 @@
     position: relative;
 
     width: 100%;
-    max-width: 800px;
+    max-width: 900px;
 
     margin: auto;
 
@@ -14,86 +14,105 @@
     width: 100%;
     display: block;
 
+    user-select: none;
+    pointer-events: none;
+
 }
+
+/* ==========================
+   TOP RADIO DISPLAY
+========================== */
 
 .bsr-screen {
 
     position: absolute;
 
-    top: 22%;
-    left: 28%;
+    top: 9%;
+    left: 30%;
 
-    width: 44%;
-    height: 18%;
+    width: 40%;
+    height: 13%;
 
     display: flex;
     flex-direction: column;
     justify-content: center;
+    align-items: center;
+
+    color: #53dfff;
 
     text-align: center;
 
-    color: #59e5ff;
-
-    background:
-        rgba(0,0,0,.45);
-
-    border-radius: 10px;
-
-    backdrop-filter:
-        blur(10px);
+    background: transparent;
 
 }
 
 .bsr-live {
 
-    font-size: .75rem;
-
     color: #ff5555;
 
     font-weight: 700;
+
+    font-size: .8rem;
+
+    margin-bottom: 4px;
 
 }
 
 .bsr-song {
 
-    font-size: 1rem;
+    font-size: 1.2rem;
 
-    font-weight: 800;
+    font-weight: 900;
 
-    margin-top: 8px;
+    text-transform: uppercase;
 
 }
 
 .bsr-artist {
 
-    font-size: .8rem;
+    font-size: .85rem;
 
-    margin-top: 6px;
+    margin-top: 3px;
 
 }
+
+/* ==========================
+   LIVE365 PLAYER
+========================== */
 
 .bsr-player {
 
     position: absolute;
 
-    top: 48%;
-    left: 22%;
+    top: 33%;
 
-    width: 56%;
-    height: 16%;
+    left: 30%;
+
+    width: 40%;
+
+    height: 27%;
+
+    overflow: hidden;
+
+    border-radius: 8px;
 
 }
 
 .bsr-player iframe {
 
     width: 100%;
+
     height: 100%;
 
-    border: 0;
+    border: none;
 
-    border-radius: 14px;
+    background: transparent;
 
 }
+
+/* ==========================
+   HIDDEN BUTTON STYLE
+========================== */
 
 .bsr-button {
 
@@ -101,43 +120,195 @@
 
     border: none;
 
-    background: #59e5ff;
-
-    color: #041118;
-
-    font-weight: 800;
-
-    border-radius: 999px;
+    background: transparent;
 
     cursor: pointer;
 
-    padding: 10px 18px;
+    z-index: 20;
+
+    color: transparent;
 
 }
+
+/* ==========================
+   BOTTOM BUTTON STRIP
+========================== */
+
+/* ABOUT */
 
 .bsr-about {
 
-    bottom: 12%;
-    left: 18%;
+    bottom: 12.8%;
+
+    left: 39%;
+
+    width: 4%;
+
+    height: 2.5%;
 
 }
+
+/* SUPPORT */
 
 .bsr-support {
 
-    bottom: 12%;
-    left: 40%;
+    bottom: 12.8%;
+
+    left: 44.5%;
+
+    width: 4%;
+
+    height: 2.5%;
 
 }
+
+/* JUKEBOX */
+
+.bsr-jukebox {
+
+    bottom: 12.8%;
+
+    left: 50%;
+
+    width: 4%;
+
+    height: 2.5%;
+
+}
+
+/* USES */
+
+.bsr-uses {
+
+    bottom: 12.8%;
+
+    left: 55.5%;
+
+    width: 4%;
+
+    height: 2.5%;
+
+}
+
+/* OPEN RADIO */
 
 .bsr-radio {
 
-    bottom: 12%;
-    right: 18%;
+    bottom: 12.8%;
+
+    left: 61%;
+
+    width: 4%;
+
+    height: 2.5%;
 
 }
 
-.bsr-button:hover {
+/* ==========================
+   LEFT SPEAKER
+========================== */
 
-    transform: scale(1.05);
+.bsr-left-speaker {
+
+    position: absolute;
+
+    top: 30%;
+
+    left: 8%;
+
+    width: 22%;
+
+    height: 34%;
+
+    pointer-events: none;
+
+}
+
+/* ==========================
+   RIGHT SPEAKER
+========================== */
+
+.bsr-right-speaker {
+
+    position: absolute;
+
+    top: 30%;
+
+    right: 8%;
+
+    width: 22%;
+
+    height: 34%;
+
+    pointer-events: none;
+
+}
+
+/* ==========================
+   KNOBS
+========================== */
+
+.bsr-volume {
+
+    position: absolute;
+
+    top: 18%;
+
+    left: 13%;
+
+    width: 7%;
+
+    height: 9%;
+
+    background: transparent;
+
+    border: none;
+
+    cursor: pointer;
+
+}
+
+.bsr-menu {
+
+    position: absolute;
+
+    top: 18%;
+
+    right: 13%;
+
+    width: 7%;
+
+    height: 9%;
+
+    background: transparent;
+
+    border: none;
+
+    cursor: pointer;
+
+}
+
+@media (max-width: 768px) {
+
+    .bsr-screen {
+
+        top: 8%;
+        left: 29%;
+        width: 42%;
+        height: 14%;
+
+    }
+
+    .bsr-song {
+
+        font-size: .9rem;
+
+    }
+
+    .bsr-artist {
+
+        font-size: .7rem;
+
+    }
 
 }
