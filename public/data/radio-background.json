@@ -1,0 +1,18 @@
+{
+    "enabled": true,
+    "shuffle": true,
+    "interval": 10000,
+    "fadeDuration": 2000,
+    "images": [
+        "/img/backgrounds/background-1.jpg",
+        "/img/backgrounds/background-2.jpg",
+        "/img/backgrounds/background-3.jpg",
+        "/img/backgrounds/background-4.jpg",
+        "/img/backgrounds/background-5.jpg",
+        "/img/backgrounds/background-6.jpg",
+        "/img/backgrounds/background-7.jpg",
+        "/img/backgrounds/background-8.jpg",
+        "/img/backgrounds/background-9.jpg",
+        "/img/backgrounds/background-10.jpg"
+    ]
+}
