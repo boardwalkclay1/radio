@@ -1,0 +1,257 @@
+/* =======================================================
+   BOARDWALK SKATE RADIO
+======================================================= */
+
+:root {
+    --ice: #00b4d8;
+    --skate-pink: #ff4dc4;
+    --border: rgba(255,255,255,.08);
+}
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Outfit', sans-serif;
+    background: #000 url('/radio/img/puffy/music-is-freedom.jpg')
+        center / cover no-repeat fixed;
+}
+
+/* SCRATCH TEXTURE */
+
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        115deg,
+        transparent 0px,
+        transparent 180px,
+        rgba(255,255,255,.03) 190px,
+        transparent 200px
+    );
+}
+
+/* MAIN CENTERED AREA */
+
+#radioStage {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding-top: 40px;
+    gap: 40px;
+    z-index: 10;
+}
+
+/* TOP BAR */
+
+#topControls {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: nowrap;
+}
+
+/* LOGO */
+
+.station-logo {
+    width: min(260px,40vw);
+    filter:
+        drop-shadow(0 0 25px black)
+        drop-shadow(0 0 45px black)
+        drop-shadow(0 0 65px black);
+}
+
+/* PLAYER BUTTONS */
+
+.player-btn {
+    width: 90px;
+    height: 90px;
+    flex-shrink: 0 !important;
+    min-width: 70px;
+    min-height: 70px;
+    background-color: transparent !important;
+    background-size: contain !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    border: none;
+    cursor: pointer;
+    filter:
+        drop-shadow(0 0 25px black)
+        drop-shadow(0 0 45px black);
+    transition: .25s;
+}
+
+.player-btn:hover {
+    transform: scale(1.1);
+}
+
+/* ICONS */
+
+#volumeBtn {
+    background-image: url('/radio/img/icons/skate-volume.jpg') !important;
+}
+
+#playPauseBtn {
+    background-image: url('/radio/img/puffy/playbutton.jpg') !important;
+}
+
+#playPauseBtn.playing {
+    background-image: url('/radio/img/icons/inline-pause.jpg') !important;
+}
+
+/* VISUAL PLAYER */
+
+#visualPlayer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+#visualPlayer img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ROTATION */
+
+.player-rotate {
+    animation: spin 12s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* WIDE PLAYER BAR */
+
+#widePlayerBar {
+    position: relative;
+    width: 90vw;
+    max-width: 1200px;
+    height: 260px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0,0,0,.65);
+    backdrop-filter: blur(25px);
+    border-radius: 20px;
+    padding: 20px 30px;
+    box-shadow:
+        0 0 40px rgba(0,0,0,.9),
+        0 0 80px rgba(0,0,0,1);
+    transform: translateY(-10px);
+}
+
+/* LIVE365 EMBED */
+
+#livePlayer {
+    flex: 1;
+    padding: 0 20px;
+}
+
+#livePlayer iframe {
+    width: 100%;
+    height: 300px;
+    border: 0;
+    opacity: .7;
+}
+
+/* MENU ICON */
+
+#radioMenuBtn {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    width: 110px;
+    height: 110px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    z-index: 5001;
+    transition: .3s ease;
+}
+
+#radioMenuBtn:hover {
+    transform: scale(1.1);
+}
+
+#radioMenuBtn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    box-shadow: 0 0 40px var(--skate-pink);
+}
+
+.radio-menu-indicator {
+    display: none;
+}
+
+/* MENU BACKDROP */
+
+#radioMenuBackdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.65);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: .35s ease;
+    z-index: 4400;
+}
+
+body.radio-menu-open #radioMenuBackdrop {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* DRAWER */
+
+#radioDrawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: min(400px,100vw);
+    height: 100vh;
+    height: 100dvh;
+    background: rgba(10,15,26,.96);
+    backdrop-filter: blur(30px);
+    border-left: 2px solid var(--border);
+    transform: translateX(100%);
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform .35s ease, visibility .35s ease;
+    overflow-y: auto;
+    z-index: 4500;
+}
+
+body.radio-menu-open #radioDrawer {
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* 
