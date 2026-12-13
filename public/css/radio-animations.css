@@ -21,7 +21,7 @@
 
 #playPauseBtn.paused,
 #playPauseBtn:not(.playing) {
-    background-image: url('/img/puffy/playbutton.jpg') !important;
+    background-image: url('/img/icons/skate-volume.jpg') !important;
 }
 
 /* PAUSE ICON */
