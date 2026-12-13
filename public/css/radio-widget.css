@@ -1,0 +1,143 @@
+.bsr-widget {
+
+    position: relative;
+
+    width: 100%;
+    max-width: 800px;
+
+    margin: auto;
+
+}
+
+.bsr-boombox {
+
+    width: 100%;
+    display: block;
+
+}
+
+.bsr-screen {
+
+    position: absolute;
+
+    top: 22%;
+    left: 28%;
+
+    width: 44%;
+    height: 18%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    text-align: center;
+
+    color: #59e5ff;
+
+    background:
+        rgba(0,0,0,.45);
+
+    border-radius: 10px;
+
+    backdrop-filter:
+        blur(10px);
+
+}
+
+.bsr-live {
+
+    font-size: .75rem;
+
+    color: #ff5555;
+
+    font-weight: 700;
+
+}
+
+.bsr-song {
+
+    font-size: 1rem;
+
+    font-weight: 800;
+
+    margin-top: 8px;
+
+}
+
+.bsr-artist {
+
+    font-size: .8rem;
+
+    margin-top: 6px;
+
+}
+
+.bsr-player {
+
+    position: absolute;
+
+    top: 48%;
+    left: 22%;
+
+    width: 56%;
+    height: 16%;
+
+}
+
+.bsr-player iframe {
+
+    width: 100%;
+    height: 100%;
+
+    border: 0;
+
+    border-radius: 14px;
+
+}
+
+.bsr-button {
+
+    position: absolute;
+
+    border: none;
+
+    background: #59e5ff;
+
+    color: #041118;
+
+    font-weight: 800;
+
+    border-radius: 999px;
+
+    cursor: pointer;
+
+    padding: 10px 18px;
+
+}
+
+.bsr-about {
+
+    bottom: 12%;
+    left: 18%;
+
+}
+
+.bsr-support {
+
+    bottom: 12%;
+    left: 40%;
+
+}
+
+.bsr-radio {
+
+    bottom: 12%;
+    right: 18%;
+
+}
+
+.bsr-button:hover {
+
+    transform: scale(1.05);
+
+}
