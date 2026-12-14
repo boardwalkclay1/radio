@@ -11,30 +11,30 @@
 
     /* RADIO DISPLAY */
     --screen-top: 25%;
-    --screen-left: 32%;
+    --screen-left: 30%;
     --screen-width: 45%;
     --screen-height: 9%;
 
     /* LIVE365 PLAYER */
-    --player-top: 48%;
+    --player-top: 47%;
     --player-left: 33%;
-    --player-width: 37%;
+    --player-width: 36%;
     --player-height: 31%;
 
     /* BUTTON 1 - SUPPORT */
-    --support-top: 38%;
+    --support-top: 38.5%;
     --support-left: 28%;
     --support-width: 6%;
-    --support-height: 4.3%;
+    --support-height: 4%;
 
     /* BUTTON 2 - ABOUT */
-    --about-top: 38%;
+    --about-top: 38.5%;
     --about-left: 37%;
     --about-width: 6%;
-    --about-height: 4.3%;
+    --about-height: 4%;
 
     /* BUTTON 3 - OPEN RADIO */
-    --radio-top: 38%;
+    --radio-top: 38.5%;
     --radio-left: 46%;
     --radio-width: 6%;
     --radio-height: 4.3%;
@@ -46,10 +46,10 @@
     --play-height: 5%;
 
     /* BUTTON 5 - MENU */
-    --menu-top: 38%;
+    --menu-top: 38.5%;
     --menu-left: 63%;
     --menu-width: 6%;
-    --menu-height: 4.3%;
+    --menu-height: 4%;
 
     /* LARGE BOTTOM BUTTON 1 */
     --large-one-top: 78%;
