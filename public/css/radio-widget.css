@@ -8,6 +8,60 @@
     width: 100%;
     max-width: 900px;
     margin: 0 auto;
+
+    /* RADIO DISPLAY */
+    --screen-top: 33.5%;
+    --screen-left: 35%;
+    --screen-width: 32%;
+    --screen-height: 7%;
+
+    /* LIVE365 PLAYER */
+    --player-top: 44%;
+    --player-left: 36%;
+    --player-width: 27.8%;
+    --player-height: 26.8%;
+
+    /* BUTTON 1 - SUPPORT */
+    --support-top: 72%;
+    --support-left: 27%;
+    --support-width: 7%;
+    --support-height: 5%;
+
+    /* BUTTON 2 - ABOUT */
+    --about-top: 72%;
+    --about-left: 36%;
+    --about-width: 7%;
+    --about-height: 5%;
+
+    /* BUTTON 3 - OPEN RADIO */
+    --radio-top: 72%;
+    --radio-left: 45%;
+    --radio-width: 7%;
+    --radio-height: 5%;
+
+    /* BUTTON 4 - PLAY / PAUSE */
+    --play-top: 72%;
+    --play-left: 54%;
+    --play-width: 7%;
+    --play-height: 5%;
+
+    /* BUTTON 5 - MENU */
+    --menu-top: 72%;
+    --menu-left: 63%;
+    --menu-width: 7%;
+    --menu-height: 5%;
+
+    /* LARGE BOTTOM BUTTON 1 */
+    --large-one-top: 82%;
+    --large-one-left: 35%;
+    --large-one-width: 12%;
+    --large-one-height: 8%;
+
+    /* LARGE BOTTOM BUTTON 2 */
+    --large-two-top: 82%;
+    --large-two-left: 53%;
+    --large-two-width: 12%;
+    --large-two-height: 8%;
 }
 
 .bsr-boombox {
@@ -19,17 +73,16 @@
 }
 
 /* =====================================
-   RADIO DISPLAY
+   GREEN RADIO DISPLAY
 ===================================== */
 
 .bsr-screen {
     position: absolute;
 
-    top: 33.5%;
-    left: 35%;
-
-    width: 32%;
-    height: 7%;
+    top: var(--screen-top);
+    left: var(--screen-left);
+    width: var(--screen-width);
+    height: var(--screen-height);
 
     display: flex;
     flex-direction: column;
@@ -39,59 +92,51 @@
     text-align: center;
     overflow: hidden;
 
-    background:
-        linear-gradient(
-            145deg,
-            rgba(1, 12, 19, 0.98),
-            rgba(4, 34, 43, 0.96)
-        );
+    background: linear-gradient(
+        145deg,
+        rgba(5, 35, 12, .98),
+        rgba(12, 65, 24, .96)
+    );
 
-    border: 2px solid #172d38;
+    border: 2px solid #245c32;
     border-radius: 6px;
 
     box-shadow:
-        inset 0 3px 8px rgba(0, 0, 0, 0.95),
-        inset 0 0 12px rgba(0, 220, 255, 0.12),
-        0 0 8px rgba(0, 225, 255, 0.18);
+        inset 0 3px 8px rgba(0,0,0,.95),
+        inset 0 0 12px rgba(0,255,90,.15),
+        0 0 8px rgba(0,255,90,.2);
 
-    color: #53dfff;
-
+    color: #8aff9e;
     isolation: isolate;
     z-index: 100;
 }
-
-/* Glass reflection */
 
 .bsr-screen::before {
     content: "";
     position: absolute;
     inset: 0;
 
-    background:
-        linear-gradient(
-            160deg,
-            rgba(255, 255, 255, 0.12),
-            transparent 38%
-        );
+    background: linear-gradient(
+        160deg,
+        rgba(255,255,255,.12),
+        transparent 38%
+    );
 
     pointer-events: none;
     z-index: 2;
 }
-
-/* LCD scanlines */
 
 .bsr-screen::after {
     content: "";
     position: absolute;
     inset: 0;
 
-    background:
-        repeating-linear-gradient(
-            0deg,
-            transparent 0px,
-            transparent 3px,
-            rgba(0, 0, 0, 0.12) 4px
-        );
+    background: repeating-linear-gradient(
+        0deg,
+        transparent 0px,
+        transparent 3px,
+        rgba(0,0,0,.12) 4px
+    );
 
     pointer-events: none;
     z-index: 3;
@@ -99,36 +144,36 @@
 
 .bsr-live {
     color: #ff5555;
-    font-size: clamp(5px, 0.8vw, 10px);
+    font-size: clamp(5px, .8vw, 10px);
     font-weight: 700;
     line-height: 1.1;
     margin-bottom: 2px;
-
-    text-shadow:
-        0 0 6px rgba(255, 40, 40, 0.7);
+    text-shadow: 0 0 6px rgba(255,40,40,.7);
 }
 
 .bsr-song {
-    color: #53dfff;
+    color: #8aff9e;
     font-size: clamp(6px, 1vw, 12px);
     font-weight: 900;
     line-height: 1.1;
     text-transform: uppercase;
+
     max-width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 
     text-shadow:
-        0 0 5px rgba(83, 223, 255, 0.65),
-        0 0 12px rgba(83, 223, 255, 0.3);
+        0 0 5px rgba(0,255,90,.65),
+        0 0 12px rgba(0,255,90,.3);
 }
 
 .bsr-artist {
-    color: #a6efff;
-    font-size: clamp(5px, 0.7vw, 9px);
+    color: #baffc6;
+    font-size: clamp(5px, .7vw, 9px);
     line-height: 1.1;
     margin-top: 2px;
+
     max-width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -142,14 +187,12 @@
 .bsr-player {
     position: absolute;
 
-    top: 44%;
-    left: 36%;
-
-    width: 27.8%;
-    height: 26.8%;
+    top: var(--player-top);
+    left: var(--player-left);
+    width: var(--player-width);
+    height: var(--player-height);
 
     overflow: hidden;
-
     background: #050b10;
 
     border: 3px solid #263e49;
@@ -157,27 +200,24 @@
 
     box-shadow:
         0 0 0 2px #07141c,
-        0 0 0 3px rgba(95, 165, 185, 0.35),
-        0 0 18px rgba(83, 223, 255, 0.2),
-        inset 0 0 15px rgba(0, 0, 0, 0.9),
-        0 5px 12px rgba(0, 0, 0, 0.55);
+        0 0 0 3px rgba(95,165,185,.35),
+        0 0 18px rgba(83,223,255,.2),
+        inset 0 0 15px rgba(0,0,0,.9),
+        0 5px 12px rgba(0,0,0,.55);
 
     isolation: isolate;
     z-index: 100;
 }
 
-/* Metallic player edge */
-
 .bsr-player::before {
     content: "";
     position: absolute;
     inset: 0;
-
     border-radius: 6px;
 
     box-shadow:
-        inset 0 2px 3px rgba(255, 255, 255, 0.15),
-        inset 0 -3px 6px rgba(0, 0, 0, 0.7);
+        inset 0 2px 3px rgba(255,255,255,.15),
+        inset 0 -3px 6px rgba(0,0,0,.7);
 
     pointer-events: none;
     z-index: 2;
@@ -193,12 +233,14 @@
 }
 
 /* =====================================
-   PHYSICAL BOOMBOX BUTTONS
+   PHYSICAL BUTTONS
 ===================================== */
 
-.bsr-button {
+.bsr-button,
+.bsr-menu,
+.bsr-large-one,
+.bsr-large-two {
     position: absolute;
-
     padding: 0;
     margin: 0;
 
@@ -213,115 +255,130 @@
     z-index: 999;
 
     transition:
-        background 0.15s ease,
-        box-shadow 0.15s ease,
-        transform 0.15s ease;
+        background .15s ease,
+        box-shadow .15s ease,
+        transform .15s ease;
 }
 
 /* =====================================
-   BUTTON 1 - SUPPORT
+   FIVE SMALL BUTTONS
 ===================================== */
+
+/* 1 - SUPPORT */
 
 .bsr-support {
-    bottom: 23%;
-    left: 37.1%;
-
-    width: 7.5%;
-    height: 4.8%;
+    top: var(--support-top);
+    left: var(--support-left);
+    width: var(--support-width);
+    height: var(--support-height);
 }
 
-/* =====================================
-   BUTTON 2 - ABOUT
-===================================== */
+/* 2 - ABOUT */
 
 .bsr-about {
-    bottom: 22.9%;
-    left: 46.7%;
+    top: var(--about-top);
+    left: var(--about-left);
+    width: var(--about-width);
+    height: var(--about-height);
+}
 
-    width: 7%;
-    height: 4.8%;
+/* 3 - OPEN RADIO */
+
+.bsr-radio {
+    top: var(--radio-top);
+    left: var(--radio-left);
+    width: var(--radio-width);
+    height: var(--radio-height);
+}
+
+/* 4 - PLAY / PAUSE */
+
+.bsr-play {
+    top: var(--play-top);
+    left: var(--play-left);
+    width: var(--play-width);
+    height: var(--play-height);
+}
+
+/* 5 - MENU */
+
+.bsr-menu {
+    top: var(--menu-top);
+    left: var(--menu-left);
+    width: var(--menu-width);
+    height: var(--menu-height);
 }
 
 /* =====================================
-   BUTTON 3 - OPEN RADIO
+   TWO LARGE BOTTOM BUTTONS
 ===================================== */
 
-.bsr-radio {
-    bottom: 22.8%;
-    left: 55.5%;
+.bsr-large-one {
+    top: var(--large-one-top);
+    left: var(--large-one-left);
+    width: var(--large-one-width);
+    height: var(--large-one-height);
+}
 
-    width: 7.2%;
-    height: 4.8%;
+.bsr-large-two {
+    top: var(--large-two-top);
+    left: var(--large-two-left);
+    width: var(--large-two-width);
+    height: var(--large-two-height);
 }
 
 /* =====================================
    BUTTON INTERACTIONS
 ===================================== */
 
-.bsr-button:hover {
-    background: rgba(83, 223, 255, 0.12);
+.bsr-button:hover,
+.bsr-menu:hover,
+.bsr-large-one:hover,
+.bsr-large-two:hover {
+    background: rgba(83,223,255,.12);
 
     box-shadow:
-        inset 0 0 10px rgba(83, 223, 255, 0.25);
+        inset 0 0 10px rgba(83,223,255,.25);
 
     transform: translateY(1px);
 }
 
-.bsr-button:active {
-    background: rgba(83, 223, 255, 0.22);
-
+.bsr-button:active,
+.bsr-menu:active,
+.bsr-large-one:active,
+.bsr-large-two:active {
+    background: rgba(83,223,255,.22);
     transform: translateY(3px);
 
     box-shadow:
-        inset 0 3px 8px rgba(0, 0, 0, 0.5);
+        inset 0 3px 8px rgba(0,0,0,.5);
 }
 
-.bsr-button:focus-visible {
+.bsr-button:focus-visible,
+.bsr-menu:focus-visible,
+.bsr-large-one:focus-visible,
+.bsr-large-two:focus-visible {
     outline: 2px solid #53dfff;
     outline-offset: 2px;
 }
 
 /* =====================================
-   MENU KNOB
+   POSITIONING GUIDES
+   Change false to true in JS by adding
+   the class bsr-debug to .bsr-widget
 ===================================== */
 
-.bsr-menu {
-    position: absolute;
-
-    top: 17%;
-    left: 77%;
-
-    width: 6%;
-    height: 8%;
-
-    padding: 0;
-
-    background: transparent;
-    border: none;
-    border-radius: 50%;
-
-    cursor: pointer;
-    z-index: 999;
-
-    transition:
-        transform 0.2s ease,
-        box-shadow 0.2s ease;
+.bsr-widget.bsr-debug .bsr-screen,
+.bsr-widget.bsr-debug .bsr-player {
+    outline: 2px dashed #00ff66;
 }
 
-.bsr-menu:hover {
-    transform: rotate(12deg);
-
-    box-shadow:
-        0 0 12px rgba(83, 223, 255, 0.25);
-}
-
-.bsr-menu:active {
-    transform: rotate(25deg);
-}
-
-.bsr-menu:focus-visible {
-    outline: 2px solid #53dfff;
-    outline-offset: 3px;
+.bsr-widget.bsr-debug .bsr-button,
+.bsr-widget.bsr-debug .bsr-menu,
+.bsr-widget.bsr-debug .bsr-large-one,
+.bsr-widget.bsr-debug .bsr-large-two {
+    background: rgba(255,0,0,.25);
+    outline: 2px dashed #ff3333;
 }
 
 /* =====================================
@@ -329,7 +386,6 @@
 ===================================== */
 
 @media (max-width: 768px) {
-
     .bsr-widget {
         width: 100%;
         max-width: 100%;
@@ -350,14 +406,13 @@
     .bsr-artist {
         font-size: clamp(4px, 1vw, 7px);
     }
-
 }
 
 @media (prefers-reduced-motion: reduce) {
-
     .bsr-button,
-    .bsr-menu {
+    .bsr-menu,
+    .bsr-large-one,
+    .bsr-large-two {
         transition: none;
     }
-
 }
