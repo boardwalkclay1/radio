@@ -95,20 +95,22 @@ class BoardwalkRadioWidget {
 
                 </div>
 
-                <!-- TWO LARGE BOTTOM BUTTONS -->
+                <!-- LARGE LEFT BUTTON - SHARE -->
 
                 <button
                     type="button"
                     class="bsr-button bsr-large-one"
-                    aria-label="Large Button One"
-                    title="Large Button One"
+                    aria-label="Share Boardwalk Skate Radio"
+                    title="Share Radio"
                 ></button>
+
+                <!-- LARGE RIGHT BUTTON - JUKEBOX -->
 
                 <button
                     type="button"
                     class="bsr-button bsr-large-two"
-                    aria-label="Large Button Two"
-                    title="Large Button Two"
+                    aria-label="Open Jukebox"
+                    title="Jukebox"
                 ></button>
 
             </div>
@@ -152,45 +154,119 @@ class BoardwalkRadioWidget {
             );
         });
 
-        // LARGE BOTTOM BUTTONS
-        // Functions can be assigned when their purpose is decided.
+        // LARGE LEFT BUTTON - SHARE
         bind('.bsr-large-one', () => {
-            window.dispatchEvent(
-                new CustomEvent('bsr:large-button-one')
-            );
+            this.shareRadio();
         });
 
+        // LARGE RIGHT BUTTON - JUKEBOX
         bind('.bsr-large-two', () => {
-            window.dispatchEvent(
-                new CustomEvent('bsr:large-button-two')
-            );
+            window.location.href = '/pages/jukebox.html';
         });
+
+        // KEEP BUTTON STATE SYNCED WITH RADIO
+        if (window.radio?.audio) {
+            this.connectAudioEvents(window.radio.audio);
+        }
+
+        window.addEventListener('radio:ready', () => {
+            if (window.radio?.audio) {
+                this.connectAudioEvents(window.radio.audio);
+            }
+        });
+    }
+
+    async shareRadio() {
+        const shareData = {
+            title: 'Boardwalk Skate Radio',
+            text: 'Listen to Boardwalk Skate Radio!',
+            url: 'https://skateradio.app'
+        };
+
+        if (navigator.share) {
+            try {
+                await navigator.share(shareData);
+                return;
+            } catch (error) {
+                if (error.name === 'AbortError') return;
+
+                console.warn('Share unavailable:', error);
+            }
+        }
+
+        try {
+            await navigator.clipboard.writeText(shareData.url);
+            alert('Radio link copied!');
+        } catch (error) {
+            const input = document.createElement('textarea');
+
+            input.value = shareData.url;
+            input.style.position = 'fixed';
+            input.style.opacity = '0';
+
+            document.body.appendChild(input);
+
+            input.select();
+
+            const copied = document.execCommand('copy');
+
+            input.remove();
+
+            if (copied) {
+                alert('Radio link copied!');
+            } else {
+                window.prompt('Copy the radio link:', shareData.url);
+            }
+        }
     }
 
     togglePlay() {
         const radio = window.radio;
 
-        if (radio?.audio) {
-            if (radio.audio.paused) {
-                radio.audio.play()
-                    .then(() => this.setPlaying(true))
-                    .catch(error => {
-                        console.error('Radio playback failed:', error);
-                        this.setPlaying(false);
-                    });
-            } else {
-                radio.audio.pause();
-                this.setPlaying(false);
-            }
-
+        if (!radio?.audio) {
+            console.warn(
+                'BSR Widget: No controllable radio audio instance found.'
+            );
             return;
         }
 
-        // Live365 iframe playback cannot be controlled
-        // directly through this button.
-        console.warn(
-            'BSR Widget: No controllable radio audio instance found.'
-        );
+        if (radio.audio.paused) {
+            radio.audio.play()
+                .then(() => {
+                    this.setPlaying(true);
+                })
+                .catch(error => {
+                    console.error('Radio playback failed:', error);
+                    this.setPlaying(false);
+                });
+        } else {
+            radio.audio.pause();
+            this.setPlaying(false);
+        }
+    }
+
+    connectAudioEvents(audio) {
+        if (this.connectedAudio === audio) return;
+
+        this.connectedAudio = audio;
+
+        audio.addEventListener('play', () => {
+            this.setPlaying(true);
+        });
+
+        audio.addEventListener('pause', () => {
+            this.setPlaying(false);
+        });
+
+        audio.addEventListener('ended', () => {
+            this.setPlaying(false);
+        });
+
+        audio.addEventListener('error', () => {
+            this.setPlaying(false);
+        });
+
+        this.setPlaying(!audio.paused);
     }
 
     setPlaying(playing) {
@@ -211,7 +287,9 @@ class BoardwalkRadioWidget {
             playing ? 'Pause Radio' : 'Play Radio'
         );
 
-        this.playButton.title = playing ? 'Pause Radio' : 'Play Radio';
+        this.playButton.title = playing
+            ? 'Pause Radio'
+            : 'Play Radio';
     }
 
     updateSong(song, artist) {
