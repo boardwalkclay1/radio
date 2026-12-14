@@ -24,7 +24,7 @@
     /* BUTTON 1 - SUPPORT */
     --support-top: 35.7%;
     --support-left: 29%;
-    --support-width: 7%;
+    --support-width: 8%;
     --support-height: 7%;
 
     /* BUTTON 2 - ABOUT */
@@ -40,8 +40,8 @@
     --radio-height: 7%;
 
     /* BUTTON 4 - PLAY / PAUSE */
-    --play-top: 35%;
-    --play-left: 61%;
+    --play-top: 35.7%;
+    --play-left: 60%;
     --play-width: 7.5%;
     --play-height: 8%;
 
