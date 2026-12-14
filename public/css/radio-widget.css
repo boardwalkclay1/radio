@@ -17,8 +17,8 @@
 
     /* LIVE365 PLAYER */
     --player-top: 45%;
-    --player-left: 32%;
-    --player-width: 35%;
+    --player-left: 33%;
+    --player-width: 36%;
     --player-height: 30.3%;
 
     /* BUTTON 1 - SUPPORT */
@@ -52,14 +52,14 @@
     --menu-height: 7%;
 
     /* LARGE BOTTOM BUTTON 1 */
-    --large-one-top: 77.5%;
-    --large-one-left: 32%;
+    --large-one-top: 77%;
+    --large-one-left: 33%;
     --large-one-width: 15.5%;
     --large-one-height: 11.5%;
 
     /* LARGE BOTTOM BUTTON 2 */
-    --large-two-top: 77.5%;
-    --large-two-left: 52%;
+    --large-two-top: 77%;
+    --large-two-left: 53%;
     --large-two-width: 15.5%;
     --large-two-height: 11.5%;
 }
