@@ -1,174 +1,278 @@
+/* =====================================
+   BOARDWALK SKATE RADIO
+   BOOMBOX WIDGET
+===================================== */
+
 .bsr-widget {
-
     position: relative;
-
     width: 100%;
     max-width: 900px;
-
     margin: 0 auto;
-
 }
 
 .bsr-boombox {
-
     width: 100%;
+    height: auto;
     display: block;
-
+    user-select: none;
+    pointer-events: none;
 }
 
-/* DISPLAY */
+/* =====================================
+   RADIO DISPLAY
+===================================== */
 
 .bsr-screen {
-
     position: absolute;
 
     top: 35.5%;
     left: 34.8%;
 
     width: 32%;
-
     height: 7%;
-
-    border: 2px solid red;
-
-    background: rgba(255,0,0,.35);
 
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
 
-    z-index: 100;
+    text-align: center;
+    overflow: hidden;
 
+    background: transparent;
+    border: none;
+
+    color: #53dfff;
+
+    z-index: 100;
 }
 
-/* LIVE365 */
+.bsr-live {
+    color: #ff5555;
+    font-size: clamp(5px, 0.8vw, 10px);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 2px;
+}
+
+.bsr-song {
+    color: #53dfff;
+    font-size: clamp(6px, 1vw, 12px);
+    font-weight: 900;
+    line-height: 1.1;
+    text-transform: uppercase;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.bsr-artist {
+    color: #a6efff;
+    font-size: clamp(5px, 0.7vw, 9px);
+    line-height: 1.1;
+    margin-top: 2px;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* =====================================
+   LIVE365 PLAYER
+===================================== */
 
 .bsr-player {
-
     position: absolute;
 
     top: 45.7%;
-
     left: 36%;
 
     width: 27.8%;
-
     height: 26.8%;
 
-    border: 3px solid lime;
-
-    background: rgba(0,255,0,.25);
+    overflow: hidden;
+    border: none;
+    border-radius: 4px;
+    background: #080e14;
 
     z-index: 100;
-
 }
 
 .bsr-player iframe {
-
+    display: block;
     width: 100%;
     height: 100%;
-
     border: none;
-
+    background: transparent;
 }
 
-/* 3 BOOMBOX BUTTONS */
+/* =====================================
+   PHYSICAL BOOMBOX BUTTONS
+===================================== */
 
 .bsr-button {
-
     position: absolute;
 
-    background: rgba(255,255,0,.45);
+    padding: 0;
+    margin: 0;
 
-    border: 2px solid yellow;
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+
+    color: transparent;
+    font-size: 0;
 
     cursor: pointer;
-
     z-index: 999;
 
+    transition:
+        background 0.15s ease,
+        box-shadow 0.15s ease,
+        transform 0.15s ease;
 }
 
-/* LEFT */
-
-.bsr-about {
-
-    bottom: 20.4%;
-
-    left: 46.7%;
-
-    width: 7%;
-
-    height: 4.8%;
-
-}
-
-/* CENTER */
+/* =====================================
+   BUTTON 1 - SUPPORT
+===================================== */
 
 .bsr-support {
-
     bottom: 20.4%;
-
     left: 37.1%;
 
     width: 7.5%;
-
     height: 4.8%;
-
 }
 
-/* RIGHT */
+/* =====================================
+   BUTTON 2 - ABOUT
+===================================== */
+
+.bsr-about {
+    bottom: 20.4%;
+    left: 46.7%;
+
+    width: 7%;
+    height: 4.8%;
+}
+
+/* =====================================
+   BUTTON 3 - OPEN RADIO
+===================================== */
 
 .bsr-radio {
-
     bottom: 20.2%;
-
     left: 55.5%;
 
     width: 7.2%;
-
     height: 4.8%;
-
 }
 
-/* KNOBS */
+/* =====================================
+   BUTTON INTERACTIONS
+===================================== */
 
-.bsr-volume {
+.bsr-button:hover {
+    background: rgba(83, 223, 255, 0.12);
 
-    position: absolute;
+    box-shadow:
+        inset 0 0 10px rgba(83, 223, 255, 0.25);
 
-    top: 17%;
-
-    left: 69%;
-
-    width: 6%;
-
-    height: 8%;
-
-    border: 2px solid cyan;
-
-    background: rgba(0,255,255,.35);
-
-    z-index: 999;
-
+    transform: translateY(1px);
 }
+
+.bsr-button:active {
+    background: rgba(83, 223, 255, 0.22);
+
+    transform: translateY(3px);
+
+    box-shadow:
+        inset 0 3px 8px rgba(0, 0, 0, 0.5);
+}
+
+.bsr-button:focus-visible {
+    outline: 2px solid #53dfff;
+    outline-offset: 2px;
+}
+
+/* =====================================
+   MENU KNOB
+===================================== */
 
 .bsr-menu {
-
     position: absolute;
 
     top: 17%;
-
     left: 77%;
 
     width: 6%;
-
     height: 8%;
 
-    border: 2px solid magenta;
+    padding: 0;
 
-    background: rgba(255,0,255,.35);
+    background: transparent;
+    border: none;
+    border-radius: 50%;
 
+    cursor: pointer;
     z-index: 999;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.bsr-menu:hover {
+    transform: rotate(12deg);
+
+    box-shadow:
+        0 0 12px rgba(83, 223, 255, 0.25);
+}
+
+.bsr-menu:active {
+    transform: rotate(25deg);
+}
+
+.bsr-menu:focus-visible {
+    outline: 2px solid #53dfff;
+    outline-offset: 3px;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 768px) {
+
+    .bsr-widget {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .bsr-screen {
+        padding: 0 2px;
+    }
+
+    .bsr-live {
+        font-size: clamp(4px, 1vw, 7px);
+    }
+
+    .bsr-song {
+        font-size: clamp(5px, 1.4vw, 9px);
+    }
+
+    .bsr-artist {
+        font-size: clamp(4px, 1vw, 7px);
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .bsr-button,
+    .bsr-menu {
+        transition: none;
+    }
 
 }
