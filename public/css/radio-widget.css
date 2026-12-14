@@ -22,31 +22,31 @@
     --player-height: 26.8%;
 
     /* BUTTON 1 - SUPPORT */
-    --support-top: 72%;
+    --support-top: 40%;
     --support-left: 27%;
     --support-width: 7%;
     --support-height: 5%;
 
     /* BUTTON 2 - ABOUT */
-    --about-top: 72%;
+    --about-top: 40%;
     --about-left: 36%;
     --about-width: 7%;
     --about-height: 5%;
 
     /* BUTTON 3 - OPEN RADIO */
-    --radio-top: 72%;
+    --radio-top: 40%;
     --radio-left: 45%;
     --radio-width: 7%;
     --radio-height: 5%;
 
     /* BUTTON 4 - PLAY / PAUSE */
-    --play-top: 72%;
+    --play-top: 40%;
     --play-left: 54%;
     --play-width: 7%;
     --play-height: 5%;
 
     /* BUTTON 5 - MENU */
-    --menu-top: 72%;
+    --menu-top: 40%;
     --menu-left: 63%;
     --menu-width: 7%;
     --menu-height: 5%;
@@ -54,14 +54,14 @@
     /* LARGE BOTTOM BUTTON 1 */
     --large-one-top: 82%;
     --large-one-left: 35%;
-    --large-one-width: 12%;
-    --large-one-height: 8%;
+    --large-one-width: 18%;
+    --large-one-height: 15%;
 
     /* LARGE BOTTOM BUTTON 2 */
     --large-two-top: 82%;
     --large-two-left: 53%;
-    --large-two-width: 12%;
-    --large-two-height: 8%;
+    --large-two-width: 18%;
+    --large-two-height: 15%;
 }
 
 .bsr-boombox {
