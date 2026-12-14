@@ -10,7 +10,7 @@
     margin: 0 auto;
 
     /* RADIO DISPLAY */
-    --screen-top: 23.5%;
+    --screen-top: 22.8%;
     --screen-left: 27.5%;
     --screen-width: 45.5%;
     --screen-height: 9%;
@@ -24,19 +24,19 @@
     /* BUTTON 1 - SUPPORT */
     --support-top: 35%;
     --support-left: 29%;
-    --support-width: 9%;
+    --support-width: 7%;
     --support-height: 7%;
 
     /* BUTTON 2 - ABOUT */
     --about-top: 35%;
     --about-left: 37.5%;
-    --about-width: 9%;
+    --about-width: 7%;
     --about-height: 7%;
 
     /* BUTTON 3 - OPEN RADIO */
     --radio-top: 35%;
     --radio-left: 46.9%;
-    --radio-width: 9%;
+    --radio-width: 11%;
     --radio-height: 7%;
 
     /* BUTTON 4 - PLAY / PAUSE */
