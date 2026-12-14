@@ -28,7 +28,7 @@ class BoardwalkRadioWidget {
             <div class="bsr-widget">
 
                 <img
-                    src="/img/icons/boombox-widget.jpg"
+                    src="/img/icons/boombox-widgets.jpg"
                     alt="Boardwalk Skate Radio"
                     class="bsr-boombox"
                 >
