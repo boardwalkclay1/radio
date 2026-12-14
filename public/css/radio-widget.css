@@ -16,9 +16,9 @@
     --screen-height: 9%;
 
     /* LIVE365 PLAYER */
-    --player-top: 47%;
+    --player-top: 46%;
     --player-left: 33%;
-    --player-width: 36%;
+    --player-width: 35.5%;
     --player-height: 31%;
 
     /* BUTTON 1 - SUPPORT */
@@ -40,14 +40,14 @@
     --radio-height: 4.3%;
 
     /* BUTTON 4 - PLAY / PAUSE */
-    --play-top: 38%;
-    --play-left: 55%;
+    --play-top: 37.5%;
+    --play-left: 56%;
     --play-width: 6%;
     --play-height: 5%;
 
     /* BUTTON 5 - MENU */
-    --menu-top: 39%;
-    --menu-left: 63.5%;
+    --menu-top: 40%;
+    --menu-left: 64.5%;
     --menu-width: 6%;
     --menu-height: 4%;
 
