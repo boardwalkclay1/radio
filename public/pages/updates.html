@@ -1,59 +1,462 @@
-<section class="station-page" id="updatesPage">
+<!DOCTYPE html>
+<html lang="en">
+<head>
 
-    <header class="page-header">
-        <span class="page-label">STATION NEWS</span>
-        <h1>STATION UPDATES</h1>
-        <p>Follow the beginning of something new.</p>
-    </header>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#051118">
 
-    <div class="page-content">
+    <title>Station Updates | Boardwalk Skate Radio</title>
 
-        <article class="page-card">
+    <meta
+        name="description"
+        content="Follow the latest announcements, station news, upcoming features, and developments from Boardwalk Skate Radio."
+    >
 
-            <span class="update-badge">WELCOME</span>
+    <!-- SOCIAL PREVIEWS -->
 
-            <h2>Welcome to Boardwalk Skate Radio!</h2>
+    <meta property="og:site_name" content="Boardwalk Skate Radio">
+    <meta property="og:title" content="Station Updates | Boardwalk Skate Radio">
+    <meta property="og:description" content="Follow the journey of Boardwalk Skate Radio. Discover station announcements, upcoming features, and community news.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://boardwalkclay.party/pages/updates.html">
+    <meta property="og:image" content="https://boardwalkclay.party/img/brw-logo.png">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Station Updates | Boardwalk Skate Radio">
+    <meta name="twitter:description" content="Stay connected with Boardwalk Skate Radio and follow our journey.">
+    <meta name="twitter:image" content="https://boardwalkclay.party/img/brw-logo.png">
+
+    <!-- STYLES -->
+
+    <link rel="stylesheet" href="/css/pages.css">
+
+    <style>
+
+        .updates-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .updates-grid .page-section {
+            margin-bottom: 0;
+        }
+
+        .updates-grid .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .update-badge {
+            display: inline-block;
+            margin-bottom: 18px;
+            padding: 7px 15px;
+
+            background: rgba(89, 229, 255, 0.12);
+            border: 1px solid rgba(89, 229, 255, 0.3);
+            border-radius: 999px;
+
+            color: #59e5ff;
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .updates-grid h2 {
+            margin-bottom: 20px;
+        }
+
+        .update-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .update-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 13px 25px;
+
+            background: #59e5ff;
+            color: #051118;
+
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 800;
+
+            transition: transform 0.25s ease;
+        }
+
+        .update-link:hover {
+            color: #051118;
+            transform: translateY(-3px);
+        }
+
+        .update-link.secondary {
+            background: transparent;
+            color: #59e5ff;
+            border: 1px solid #59e5ff;
+        }
+
+        /* WEATHER */
+
+        .weather-card {
+            text-align: center;
+        }
+
+        .weather-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 15px 28px;
+            margin-top: 20px;
+
+            background: linear-gradient(
+                135deg,
+                #59e5ff,
+                #8ef0ff
+            );
+
+            color: #051118;
+
+            border: none;
+            border-radius: 999px;
+
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 800;
+
+            cursor: pointer;
+
+            box-shadow: 0 0 25px rgba(89, 229, 255, 0.25);
+
+            transition:
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
+        }
+
+        .weather-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 35px rgba(89, 229, 255, 0.4);
+        }
+
+        .weather-button:focus-visible,
+        .update-link:focus-visible {
+            outline: 3px solid white;
+            outline-offset: 4px;
+        }
+
+        #radioWeatherResult {
+            margin-top: 25px;
+            color: #bfd9e0;
+            line-height: 1.8;
+        }
+
+        .weather-result-card {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 25px;
+
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(89, 229, 255, 0.2);
+            border-radius: 18px;
+        }
+
+        .weather-result-card h3 {
+            color: #59e5ff;
+            margin-bottom: 12px;
+        }
+
+        .weather-result-card p {
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+
+            .updates-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .updates-grid .full-width {
+                grid-column: auto;
+            }
+
+            .update-actions {
+                flex-direction: column;
+            }
+
+            .update-link {
+                width: 100%;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .weather-button,
+            .update-link {
+                transition: none;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<main class="page-container">
+
+    <!-- =====================================
+         PAGE HEADER
+    ===================================== -->
+
+    <section class="page-hero">
+
+        <span class="page-tag">
+            STATION NEWS
+        </span>
+
+        <h1>
+            STATION UPDATES
+        </h1>
+
+        <p>
+            Follow the beginning of something new.
+            Stay connected as Boardwalk Skate Radio
+            continues to grow.
+        </p>
+
+    </section>
+
+    <div class="updates-grid">
+
+        <!-- =====================================
+             WELCOME
+        ===================================== -->
+
+        <article class="page-section">
+
+            <span class="update-badge">
+                WELCOME
+            </span>
+
+            <h2>
+                Welcome to Boardwalk Skate Radio!
+            </h2>
 
             <p>
-                We're excited to introduce our new
-                independent online radio station.
+                Welcome to Boardwalk Skate Radio,
+                an independent 24/7 online radio station
+                created specifically for skaters.
             </p>
 
             <p>
-                Inspired by skating, music, and
-                creative expression, we're building
-                something special from the ground up.
+                Founded by Boardwalk Clay,
+                the station was built around
+                a simple idea:
             </p>
 
             <p>
-                Thanks for being here at the beginning.
+                Skaters deserve great music
+                whenever they're ready to ride.
+            </p>
+
+            <p>
+                Whether you're longboard dancing,
+                cruising through town,
+                practicing tricks,
+                or skating with friends,
+                Boardwalk Skate Radio is here
+                to provide the soundtrack.
+            </p>
+
+            <p>
+                Thank you for being part
+                of the beginning.
+            </p>
+
+            <div class="update-actions">
+
+                <a
+                    href="/"
+                    class="update-link"
+                >
+                    Listen to the Radio
+                </a>
+
+                <a
+                    href="/pages/about.html"
+                    class="update-link secondary"
+                >
+                    Our Story
+                </a>
+
+            </div>
+
+        </article>
+
+        <!-- =====================================
+             STATION DEVELOPMENT
+        ===================================== -->
+
+        <article class="page-section">
+
+            <span class="update-badge">
+                STATION NEWS
+            </span>
+
+            <h2>
+                We're Just Getting Started
+            </h2>
+
+            <p>
+                Boardwalk Skate Radio is growing
+                from the ground up.
+            </p>
+
+            <p>
+                We're working toward expanding
+                our music collection,
+                improving the listening experience,
+                and creating new ways
+                for the skate community
+                to participate.
+            </p>
+
+            <p>
+                This page will be the home
+                for important announcements,
+                station improvements,
+                upcoming features,
+                and other developments.
+            </p>
+
+            <p>
+                Keep checking back
+                as the station continues to evolve.
             </p>
 
         </article>
 
-        <article class="page-card">
+        <!-- =====================================
+             BOARDWALK JUKEBOX
+        ===================================== -->
 
-            <span class="update-badge">STATION NEWS</span>
+        <article class="page-section">
 
-            <h2>Stay Connected</h2>
+            <span class="update-badge">
+                COMING SOON
+            </span>
+
+            <h2>
+                The Boardwalk Jukebox
+            </h2>
 
             <p>
-                This is where we'll share important
-                station announcements and updates.
+                We're developing the concept
+                for the Boardwalk Jukebox.
             </p>
 
             <p>
-                Keep checking back as Boardwalk
-                Skate Radio continues to grow.
+                The vision is to give listeners
+                new ways to discover music,
+                request songs,
+                and help expand the station's catalog.
             </p>
+
+            <p>
+                It's an upcoming project
+                designed to make the radio
+                more interactive for the community.
+            </p>
+
+            <div class="update-actions">
+
+                <a
+                    href="/pages/jukebox.html"
+                    class="update-link secondary"
+                >
+                    Explore the Jukebox
+                </a>
+
+            </div>
 
         </article>
 
-        <article class="page-card weather-card full-width">
+        <!-- =====================================
+             FUNDRAISING
+        ===================================== -->
 
-            <span class="update-badge">YOUR LOCAL WEATHER</span>
+        <article class="page-section">
 
-            <h2>What's It Like Outside?</h2>
+            <span class="update-badge">
+                SUPPORT THE STATION
+            </span>
+
+            <h2>
+                Help Keep the Music Rolling
+            </h2>
+
+            <p>
+                Every song in the Boardwalk Skate Radio
+                collection has been purchased
+                out of pocket by its founder.
+            </p>
+
+            <p>
+                We've launched a Givebutter
+                fundraising campaign
+                to help expand the music catalog,
+                cover station expenses,
+                and support future development.
+            </p>
+
+            <p>
+                Every contribution and every share
+                is appreciated.
+            </p>
+
+            <div class="update-actions">
+
+                <a
+                    href="/pages/support.html"
+                    class="update-link"
+                >
+                    Support the Station
+                </a>
+
+                <a
+                    href="https://givebutter.com/skate-radio-sb7e6a"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="update-link secondary"
+                >
+                    Visit Givebutter
+                </a>
+
+            </div>
+
+        </article>
+
+        <!-- =====================================
+             WEATHER
+        ===================================== -->
+
+        <article class="page-section weather-card full-width">
+
+            <span class="update-badge">
+                YOUR LOCAL WEATHER
+            </span>
+
+            <h2>
+                What's It Like Outside?
+            </h2>
 
             <p>
                 Heading out to skate?
@@ -61,24 +464,256 @@
             </p>
 
             <p>
-                Allow location access to receive
-                local weather and clothing suggestions.
+                Allow location access to check
+                local weather conditions
+                and receive clothing suggestions
+                for your session.
             </p>
 
             <button
                 type="button"
                 id="getRadioWeather"
-                class="weather-button">
+                class="weather-button"
+            >
                 📍 CHECK MY WEATHER
             </button>
 
             <div
                 id="radioWeatherResult"
-                aria-live="polite">
-            </div>
+                aria-live="polite"
+            ></div>
 
         </article>
 
     </div>
 
-</section>
+</main>
+
+<!-- =====================================
+     RADIO MENU
+===================================== -->
+
+<script
+    type="module"
+    src="/js/radio-menu.js"
+></script>
+
+<!-- =====================================
+     WEATHER FEATURE
+===================================== -->
+
+<script>
+
+(function () {
+
+    const button = document.getElementById(
+        'getRadioWeather'
+    );
+
+    const result = document.getElementById(
+        'radioWeatherResult'
+    );
+
+    if (!button || !result) {
+        return;
+    }
+
+    button.addEventListener('click', async () => {
+
+        if (!navigator.geolocation) {
+
+            result.textContent =
+                'Your browser does not support location services.';
+
+            return;
+        }
+
+        button.disabled = true;
+        button.textContent = 'CHECKING WEATHER...';
+
+        result.textContent =
+            'Getting your location...';
+
+        navigator.geolocation.getCurrentPosition(
+
+            async position => {
+
+                try {
+
+                    const latitude =
+                        position.coords.latitude;
+
+                    const longitude =
+                        position.coords.longitude;
+
+                    const url = new URL(
+                        'https://api.open-meteo.com/v1/forecast'
+                    );
+
+                    url.searchParams.set(
+                        'latitude',
+                        latitude
+                    );
+
+                    url.searchParams.set(
+                        'longitude',
+                        longitude
+                    );
+
+                    url.searchParams.set(
+                        'current',
+                        'temperature_2m,apparent_temperature,precipitation,wind_speed_10m'
+                    );
+
+                    url.searchParams.set(
+                        'temperature_unit',
+                        'fahrenheit'
+                    );
+
+                    url.searchParams.set(
+                        'wind_speed_unit',
+                        'mph'
+                    );
+
+                    const response = await fetch(url);
+
+                    if (!response.ok) {
+                        throw new Error('Weather unavailable');
+                    }
+
+                    const data = await response.json();
+
+                    const weather = data.current;
+
+                    if (!weather) {
+                        throw new Error('No weather data');
+                    }
+
+                    const temperature =
+                        Math.round(weather.temperature_2m);
+
+                    const feelsLike =
+                        Math.round(weather.apparent_temperature);
+
+                    const wind =
+                        Math.round(weather.wind_speed_10m);
+
+                    const precipitation =
+                        weather.precipitation;
+
+                    let suggestion = '';
+
+                    if (temperature < 45) {
+
+                        suggestion =
+                            'Bundle up with warm layers and gloves before heading out.';
+
+                    } else if (temperature < 65) {
+
+                        suggestion =
+                            'A light jacket or hoodie may be a good choice.';
+
+                    } else if (temperature < 85) {
+
+                        suggestion =
+                            'Comfortable, breathable clothing should work well.';
+
+                    } else {
+
+                        suggestion =
+                            'Dress lightly, bring water, and take breaks from the heat.';
+
+                    }
+
+                    if (precipitation > 0) {
+
+                        suggestion +=
+                            ' Wet surfaces can be slippery, so consider waiting for dry conditions.';
+
+                    }
+
+                    if (wind > 20) {
+
+                        suggestion +=
+                            ' Strong winds may affect your balance while skating.';
+
+                    }
+
+                    result.innerHTML = '';
+
+                    const card = document.createElement('div');
+                    card.className = 'weather-result-card';
+
+                    const heading = document.createElement('h3');
+                    heading.textContent = 'CURRENT CONDITIONS';
+
+                    const tempText = document.createElement('p');
+                    tempText.textContent =
+                        `Temperature: ${temperature}°F`;
+
+                    const feelsText = document.createElement('p');
+                    feelsText.textContent =
+                        `Feels Like: ${feelsLike}°F`;
+
+                    const windText = document.createElement('p');
+                    windText.textContent =
+                        `Wind: ${wind} mph`;
+
+                    const rainText = document.createElement('p');
+                    rainText.textContent =
+                        `Precipitation: ${precipitation} mm`;
+
+                    const advice = document.createElement('p');
+                    advice.textContent = suggestion;
+
+                    card.append(
+                        heading,
+                        tempText,
+                        feelsText,
+                        windText,
+                        rainText,
+                        advice
+                    );
+
+                    result.appendChild(card);
+
+                } catch (error) {
+
+                    result.textContent =
+                        'Unable to load weather right now. Please try again.';
+
+                } finally {
+
+                    button.disabled = false;
+                    button.textContent = '📍 CHECK MY WEATHER';
+
+                }
+
+            },
+
+            () => {
+
+                result.textContent =
+                    'Location access was unavailable. Please allow location access and try again.';
+
+                button.disabled = false;
+                button.textContent = '📍 CHECK MY WEATHER';
+
+            },
+
+            {
+                enableHighAccuracy: false,
+                timeout: 12000,
+                maximumAge: 300000
+            }
+
+        );
+
+    });
+
+})();
+
+</script>
+
+</body>
+</html>
