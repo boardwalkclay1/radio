@@ -64,7 +64,7 @@ class BoardwalkRadioWidget {
                 <div class="bsr-player">
 
                     <iframe
-                        src="https://live365.com/embeds/v1/player/a50095?s=xl&m=dark&c=mp3"
+                        src="https://live365.com/embeds/v1/player/a50095?s=md&m=dark&c=mp3"
                         title="Boardwalk Skate Radio"
                         loading="lazy"
                         allow="autoplay"
