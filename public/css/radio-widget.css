@@ -22,32 +22,32 @@
     --player-height: 30.3%;
 
     /* BUTTON 1 - SUPPORT */
-    --support-top: 35%;
+    --support-top: 35.7%;
     --support-left: 29%;
     --support-width: 7%;
     --support-height: 7%;
 
     /* BUTTON 2 - ABOUT */
-    --about-top: 35%;
+    --about-top: 35.7%;
     --about-left: 37.5%;
     --about-width: 7%;
     --about-height: 7%;
 
     /* BUTTON 3 - OPEN RADIO */
-    --radio-top: 35%;
+    --radio-top: 35.7%;
     --radio-left: 46.9%;
     --radio-width: 11%;
     --radio-height: 7%;
 
     /* BUTTON 4 - PLAY / PAUSE */
     --play-top: 35%;
-    --play-left: 56.5%;
+    --play-left: 58%;
     --play-width: 6%;
     --play-height: 8%;
 
     /* BUTTON 5 - MENU */
     --menu-top: 36%;
-    --menu-left: 70%;
+    --menu-left: 69%;
     --menu-width: 8%;
     --menu-height: 7%;
 
