@@ -4,29 +4,298 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#051118">
 
 <title>Ways To Listen | Boardwalk Skate Radio</title>
 
-<meta name="description" content="Discover how Boardwalk Skate Radio can power your skate sessions, meetups, rides, events, and everyday adventures.">
+<meta
+    name="description"
+    content="Discover how Boardwalk Skate Radio provides 24/7 music for solo skating, longboard dancing, group rides, skate meetups, and events."
+>
+
+<link
+    rel="canonical"
+    href="https://boardwalkclay.party/pages/uses.html"
+>
+
+<!-- SOCIAL PREVIEWS -->
 
 <meta property="og:site_name" content="Boardwalk Skate Radio">
 <meta property="og:title" content="Ways To Listen | Boardwalk Skate Radio">
-<meta property="og:description" content="From solo rides to community events, Boardwalk Skate Radio was built to be the soundtrack of the skate community.">
+<meta property="og:description" content="Your skate session already has a soundtrack. Discover how Boardwalk Skate Radio keeps the music rolling 24/7.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://boardwalkclay.party/pages/uses.html">
 <meta property="og:image" content="https://boardwalkclay.party/img/brw-logo.png">
+<meta property="og:image:alt" content="Boardwalk Skate Radio logo">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Ways To Listen | Boardwalk Skate Radio">
-<meta name="twitter:description" content="Built for skaters. Built for sessions. Built for the ride.">
+<meta name="twitter:description" content="One station. Endless music. Built for skaters, group rides, longboard dancing, and skate gatherings.">
 <meta name="twitter:image" content="https://boardwalkclay.party/img/brw-logo.png">
+
+<!-- STYLES -->
 
 <link rel="stylesheet" href="/css/pages.css">
 
+<style>
+
+/* =====================================
+   WAYS TO LISTEN
+===================================== */
+
+.uses-intro {
+    text-align: center;
+}
+
+.uses-highlight {
+    color: #59e5ff;
+    font-weight: 800;
+}
+
+.uses-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.uses-grid .page-section {
+    margin-bottom: 0;
+}
+
+.uses-grid .full-width {
+    grid-column: 1 / -1;
+}
+
+.use-badge {
+    display: inline-block;
+
+    margin-bottom: 18px;
+    padding: 8px 16px;
+
+    background: rgba(89, 229, 255, 0.12);
+    border: 1px solid rgba(89, 229, 255, 0.3);
+    border-radius: 999px;
+
+    color: #59e5ff;
+
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+/* =====================================
+   FEATURE CARDS
+===================================== */
+
+.use-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.use-card::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 3px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #59e5ff,
+        transparent
+    );
+
+    opacity: 0.6;
+}
+
+.use-card h2 {
+    margin-bottom: 20px;
+}
+
+.use-card p {
+    line-height: 1.9;
+}
+
+/* =====================================
+   FEATURED MESSAGE
+===================================== */
+
+.uses-featured {
+    text-align: center;
+
+    border: 1px solid rgba(89, 229, 255, 0.4);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(0, 180, 216, 0.15),
+            rgba(5, 17, 24, 0.9)
+        );
+}
+
+.uses-featured h2 {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+}
+
+.uses-featured p {
+    max-width: 750px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* =====================================
+   ACTION BUTTONS
+===================================== */
+
+.uses-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.uses-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 50px;
+    padding: 15px 28px;
+
+    background: linear-gradient(
+        135deg,
+        #59e5ff,
+        #8ef0ff
+    );
+
+    color: #051118;
+
+    border: none;
+    border-radius: 999px;
+
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 800;
+
+    text-align: center;
+    text-decoration: none;
+
+    box-shadow:
+        0 0 25px rgba(89, 229, 255, 0.25);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.uses-button:hover {
+    color: #051118;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 0 35px rgba(89, 229, 255, 0.45);
+}
+
+.uses-button.secondary {
+    background: transparent;
+    color: #59e5ff;
+
+    border: 1px solid #59e5ff;
+}
+
+.uses-button.secondary:hover {
+    color: #8ef0ff;
+}
+
+.uses-button:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 4px;
+}
+
+/* =====================================
+   LISTENING NOTE
+===================================== */
+
+.uses-note {
+    margin-top: 20px;
+    padding: 20px;
+
+    background: rgba(0, 0, 0, 0.25);
+
+    border-left: 3px solid #59e5ff;
+    border-radius: 12px;
+}
+
+.uses-note p {
+    margin-bottom: 0;
+    font-size: 0.95rem;
+}
+
+/* =====================================
+   FOOTER MESSAGE
+===================================== */
+
+.uses-closing {
+    text-align: center;
+}
+
+.uses-closing strong {
+    color: #59e5ff;
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 768px) {
+
+    .uses-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .uses-grid .full-width {
+        grid-column: auto;
+    }
+
+    .uses-actions {
+        flex-direction: column;
+    }
+
+    .uses-button {
+        width: 100%;
+        max-width: 350px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .uses-button {
+        transition: none;
+    }
+
+}
+
+</style>
+
 </head>
+
 <body>
 
 <main class="page-container">
+
+    <!-- =====================================
+         HERO
+    ===================================== -->
 
     <section class="page-hero">
 
@@ -35,157 +304,540 @@
         </span>
 
         <h1>
-            The Soundtrack To The Ride
+            YOUR SESSION ALREADY HAS A DJ
         </h1>
 
         <p>
-            Boardwalk Skate Radio exists because skateboarding has always gone hand in hand with music.
+            No playlists to build.
+            No songs to search for.
+            No worrying about what to play next.
+        </p>
+
+        <p>
+            Just turn on Boardwalk Skate Radio
+            and keep rolling.
         </p>
 
     </section>
 
-    <section class="page-section">
+    <!-- =====================================
+         INTRODUCTION
+    ===================================== -->
+
+    <section class="page-section uses-intro">
 
         <h2>
-            Built For Skaters
+            Music For Every Kind Of Ride
         </h2>
 
         <p>
-            There have been countless times I've wanted to skate and wished there was a station built specifically for people like us.
+            Boardwalk Skate Radio was created
+            because skating and music
+            belong together.
         </p>
 
         <p>
-            Not another generic playlist.
-            Not another random radio station.
+            There have been plenty of times
+            when I've wanted to skate
+            with friends and wished
+            we could all enjoy the same music
+            without worrying about playlists
+            or who was controlling the speaker.
         </p>
 
         <p>
-            An actual skate radio.
+            That's part of why I built
+            a station that broadcasts
+            <span class="uses-highlight">
+                24 hours a day, 7 days a week.
+            </span>
+        </p>
+
+        <p>
+            Whether you're riding alone,
+            practicing longboard dancing,
+            or gathering with other skaters,
+            Boardwalk Skate Radio
+            is ready when you are.
         </p>
 
     </section>
 
-    <section class="page-section">
+    <!-- =====================================
+         USE CASES
+    ===================================== -->
+
+    <div class="uses-grid">
+
+        <!-- SOLO SKATING -->
+
+        <article class="page-section use-card">
+
+            <span class="use-badge">
+                SOLO RIDES
+            </span>
+
+            <h2>
+                Cruising Solo
+            </h2>
+
+            <p>
+                Sometimes you just want
+                to grab your board,
+                get outside,
+                and enjoy the ride.
+            </p>
+
+            <p>
+                No scrolling through songs.
+                No building playlists.
+                No deciding what comes next.
+            </p>
+
+            <p>
+                Turn on Boardwalk Skate Radio,
+                find your rhythm,
+                and let the music play.
+            </p>
+
+        </article>
+
+        <!-- GROUP RIDES -->
+
+        <article class="page-section use-card">
+
+            <span class="use-badge">
+                GROUP SESSIONS
+            </span>
+
+            <h2>
+                Skating With Friends
+            </h2>
+
+            <p>
+                Ever wanted everyone
+                in your skate group
+                to enjoy the same music?
+            </p>
+
+            <p>
+                Have your friends tune into
+                Boardwalk Skate Radio.
+            </p>
+
+            <p>
+                Everyone gets the same
+                station and music programming
+                without having to share
+                a playlist.
+            </p>
+
+            <div class="uses-note">
+
+                <p>
+                    <strong>Good to know:</strong>
+                    Individual devices may have
+                    slightly different streaming delays,
+                    so playback might not be
+                    perfectly synchronized.
+                </p>
+
+            </div>
+
+        </article>
+
+        <!-- LONGBOARD DANCING -->
+
+        <article class="page-section use-card">
+
+            <span class="use-badge">
+                FIND YOUR FLOW
+            </span>
+
+            <h2>
+                Longboard Dancing
+            </h2>
+
+            <p>
+                As a professional longboard dancer,
+                I know how important music
+                is to movement.
+            </p>
+
+            <p>
+                The right song can inspire
+                a completely different style,
+                rhythm, or combination.
+            </p>
+
+            <p>
+                Boardwalk Skate Radio
+                gives dancers a continuous
+                soundtrack for practicing,
+                creating, and finding their flow.
+            </p>
+
+        </article>
+
+        <!-- PARKING LOT SESSIONS -->
+
+        <article class="page-section use-card">
+
+            <span class="use-badge">
+                SKATE SPOTS
+            </span>
+
+            <h2>
+                Parking Lot Sessions
+            </h2>
+
+            <p>
+                Got a favorite parking lot,
+                open space, or skate spot
+                where everybody meets?
+            </p>
+
+            <p>
+                Bring a speaker,
+                connect your device,
+                and tune into the station.
+            </p>
+
+            <p>
+                Now you've got a continuous
+                soundtrack without having
+                to manage the music
+                throughout the session.
+            </p>
+
+        </article>
+
+        <!-- SKATE MEETUPS -->
+
+        <article class="page-section use-card">
+
+            <span class="use-badge">
+                COMMUNITY
+            </span>
+
+            <h2>
+                Skate Meetups
+            </h2>
+
+            <p>
+                Organizing a skate gathering
+                takes enough work already.
+            </p>
+
+            <p>
+                Finding a location,
+                inviting people,
+                coordinating schedules,
+                and getting everybody together
+                can be a lot.
+            </p>
+
+            <p>
+                Boardwalk Skate Radio
+                gives you one less thing
+                to worry about.
+            </p>
+
+            <p>
+                Tune in and enjoy
+                continuous music
+                while everybody skates.
+            </p>
+
+        </article>
+
+        <!-- SKATE EVENTS -->
+
+        <article class="page-section use-card">
+
+            <span class="use-badge">
+                EVENTS
+            </span>
+
+            <h2>
+                Need A DJ?
+            </h2>
+
+            <p>
+                Not every skate gathering
+                has someone available
+                to manage the music.
+            </p>
+
+            <p>
+                Sometimes you just need
+                a station playing
+                while everybody enjoys
+                the event.
+            </p>
+
+            <p>
+                Boardwalk Skate Radio
+                can provide a continuous
+                music source without
+                requiring someone
+                to manage a playlist.
+            </p>
+
+            <div class="uses-note">
+
+                <p>
+                    <strong>Event organizers:</strong>
+                    Public playback may require
+                    additional music permissions
+                    or licensing depending
+                    on the venue and event.
+                </p>
+
+            </div>
+
+        </article>
+
+        <!-- PRACTICE -->
+
+        <article class="page-section use-card">
+
+            <span class="use-badge">
+                PRACTICE
+            </span>
+
+            <h2>
+                Training Sessions
+            </h2>
+
+            <p>
+                Working on new tricks,
+                footwork, balance,
+                or longboard dancing combinations?
+            </p>
+
+            <p>
+                Put on the station
+                and focus on improving.
+            </p>
+
+            <p>
+                Let the music provide
+                the atmosphere
+                while you concentrate
+                on your session.
+            </p>
+
+        </article>
+
+        <!-- EVERYDAY LISTENING -->
+
+        <article class="page-section use-card">
+
+            <span class="use-badge">
+                ANYTIME
+            </span>
+
+            <h2>
+                Even When You're Not Skating
+            </h2>
+
+            <p>
+                You don't have to be
+                on your board to enjoy
+                Boardwalk Skate Radio.
+            </p>
+
+            <p>
+                Listen while working,
+                relaxing,
+                traveling,
+                or getting ready
+                for your next session.
+            </p>
+
+            <p>
+                The station keeps playing
+                even when the board
+                is resting.
+            </p>
+
+        </article>
+
+    </div>
+
+    <!-- =====================================
+         FEATURED MESSAGE
+    ===================================== -->
+
+    <section class="page-section uses-featured">
+
+        <span class="page-tag">
+            THE BOARDWALK EXPERIENCE
+        </span>
 
         <h2>
-            Solo Sessions
+            One Station. Endless Motion.
         </h2>
 
         <p>
-            Sometimes all you need is your board and a good soundtrack.
+            Imagine showing up
+            to a skate gathering
+            and having great music
+            ready for everyone.
         </p>
 
         <p>
-            Turn on Boardwalk Skate Radio and let the station do the work while you enjoy the ride.
+            Imagine heading out
+            for a long ride
+            without spending time
+            choosing songs.
         </p>
+
+        <p>
+            Imagine having a radio station
+            that understands why music
+            matters to skate culture.
+        </p>
+
+        <p>
+            That's the idea
+            behind Boardwalk Skate Radio.
+        </p>
+
+        <div class="uses-actions">
+
+            <a
+                href="/"
+                class="uses-button"
+            >
+                Listen To The Radio
+            </a>
+
+            <a
+                href="/pages/about.html"
+                class="uses-button secondary"
+            >
+                Our Story
+            </a>
+
+        </div>
 
     </section>
 
-    <section class="page-section">
+    <!-- =====================================
+         SUPPORT THE STATION
+    ===================================== -->
+
+    <section class="page-section uses-featured">
+
+        <span class="page-tag">
+            HELP KEEP THE MUSIC ROLLING
+        </span>
 
         <h2>
-            Group Rides
+            Built For The Skate Community
         </h2>
 
         <p>
-            Riding with friends?
+            Boardwalk Skate Radio
+            is an independently created station.
         </p>
 
         <p>
-            Have everyone tune into the station and enjoy the same music together.
+            Every song in the station's
+            music collection has been purchased
+            out of pocket by its founder,
+            Boardwalk Clay.
         </p>
 
         <p>
-            One station.
-            One community.
-            One vibe.
+            Supporting the station
+            helps expand the catalog,
+            cover operating expenses,
+            and build new features
+            for the community.
         </p>
+
+        <div class="uses-actions">
+
+            <a
+                href="/pages/support.html"
+                class="uses-button"
+            >
+                Support The Station
+            </a>
+
+            <a
+                href="https://givebutter.com/skate-radio-sb7e6a"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="uses-button secondary"
+            >
+                Visit Our Givebutter
+            </a>
+
+        </div>
 
     </section>
 
-    <section class="page-section">
+    <!-- =====================================
+         CLOSING
+    ===================================== -->
+
+    <section class="page-section uses-closing">
 
         <h2>
-            Parking Lot Sessions
+            Ready To Roll?
         </h2>
 
         <p>
-            Bring a speaker.
-            Pull up the station.
-            Instant soundtrack.
+            Your music is already waiting.
         </p>
 
         <p>
-            No searching.
-            No playlists.
-            No arguing over songs.
-        </p>
-
-    </section>
-
-    <section class="page-section">
-
-        <h2>
-            Longboard Dancing
-        </h2>
-
-        <p>
-            Rhythm matters.
+            No playlist required.
         </p>
 
         <p>
-            Flow matters.
+            No searching necessary.
         </p>
 
         <p>
-            Boardwalk Skate Radio was designed to help keep both going.
-        </p>
-
-    </section>
-
-    <section class="page-section">
-
-        <h2>
-            Skate Meetups & Events
-        </h2>
-
-        <p>
-            Planning a skate gathering and nobody wants to play DJ?
+            Just tune in
+            and enjoy the ride.
         </p>
 
         <p>
-            That's exactly the type of problem this station was built to solve.
+            <strong>
+                Keep It Simple.
+                Keep It Rolling.
+            </strong>
         </p>
 
-        <p>
-            Turn it on and keep the session moving.
-        </p>
+        <div class="uses-actions">
 
-    </section>
+            <a
+                href="/"
+                class="uses-button"
+            >
+                Turn On Boardwalk Skate Radio
+            </a>
 
-    <section class="page-section">
-
-        <h2>
-            Why It Exists
-        </h2>
-
-        <p>
-            Boardwalk Skate Radio was built because skaters deserve a station of our own.
-        </p>
-
-        <p>
-            Music helps create memories.
-            Music creates energy.
-            Music brings people together.
-        </p>
-
-        <p>
-            This station exists to support that experience 24 hours a day.
-        </p>
+        </div>
 
     </section>
 
 </main>
+
+<!-- =====================================
+     RADIO MENU
+===================================== -->
+
+<script
+    type="module"
+    src="/js/radio-menu.js"
+></script>
 
 </body>
 </html>
