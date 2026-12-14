@@ -35,7 +35,7 @@
 
     /* BUTTON 3 - OPEN RADIO */
     --radio-top: 39%;
-    --radio-left: 46.5%;
+    --radio-left: 46.9%;
     --radio-width: 7%;
     --radio-height: 4.3%;
 
@@ -54,14 +54,14 @@
     /* LARGE BOTTOM BUTTON 1 */
     --large-one-top: 77.5%;
     --large-one-left: 32%;
-    --large-one-width: 15%;
-    --large-one-height: 12%;
+    --large-one-width: 15.5%;
+    --large-one-height: 11.5%;
 
     /* LARGE BOTTOM BUTTON 2 */
     --large-two-top: 77.5%;
     --large-two-left: 52%;
-    --large-two-width: 15%;
-    --large-two-height: 12%;
+    --large-two-width: 15.5%;
+    --large-two-height: 11.5%;
 }
 
 .bsr-boombox {
