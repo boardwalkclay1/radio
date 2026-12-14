@@ -10,16 +10,16 @@
     margin: 0 auto;
 
     /* RADIO DISPLAY */
-    --screen-top: 33.5%;
+    --screen-top: 25%;
     --screen-left: 35%;
-    --screen-width: 32%;
-    --screen-height: 7%;
+    --screen-width: 45%;
+    --screen-height: 9%;
 
     /* LIVE365 PLAYER */
-    --player-top: 44%;
+    --player-top: 48%;
     --player-left: 36%;
-    --player-width: 27.8%;
-    --player-height: 26.8%;
+    --player-width: 40%;
+    --player-height: 37%;
 
     /* BUTTON 1 - SUPPORT */
     --support-top: 40%;
