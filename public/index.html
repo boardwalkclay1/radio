@@ -4,6 +4,7 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08141d">
 
     <title>Boardwalk Skate Radio | BSR</title>
 
@@ -17,277 +18,205 @@
         rel="stylesheet"
     >
 
-    <!-- EXISTING STYLES -->
-
-    <link rel="stylesheet" href="/css/radio.css">
-    <link rel="stylesheet" href="/css/radio-videos.css">
-    <link rel="stylesheet" href="/css/radio-animations.css">
-
-    <!-- BOOMBOX WIDGET STYLES -->
-
+    <!-- EXISTING WIDGET CSS -->
     <link rel="stylesheet" href="/css/radio-widget.css">
 
     <style>
 
-        /* BACKGROUND */
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            min-height: 100%;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+
+            background:
+                radial-gradient(
+                    circle at center,
+                    #0d2532 0%,
+                    #08141d 35%,
+                    #03090d 100%
+                );
+
+            font-family: 'Outfit', sans-serif;
+
+            overflow-x: hidden;
+        }
+
+        /* =====================================
+           ANIMATED BACKGROUND
+        ===================================== */
 
         #bgCycle {
             position: fixed;
             inset: 0;
+
             overflow: hidden;
             pointer-events: none;
+
+            background: #08141d;
+
             z-index: 0;
-            background: #000;
         }
 
         #bgCycle img {
             position: absolute;
             inset: 0;
+
             width: 100%;
             height: 100%;
+
             object-fit: cover;
         }
 
-        /* APPLICATION */
+        /* =====================================
+           WIDGET CONTAINER
+           SAME LAYOUT AS WORKING TEST PAGE
+        ===================================== */
 
-        #app {
+        .widget-container {
             position: relative;
             z-index: 1;
-            width: 100%;
-            min-height: 100vh;
-        }
-
-        /* RADIO STAGE */
-
-        #radioStage {
-            position: relative;
-
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-start;
-
-            width: 100%;
-            min-height: 100vh;
-
-            padding: 40px 20px 60px;
-            gap: 30px;
-
-            z-index: 10;
-        }
-
-        /* TOP CONTROLS */
-
-        #topControls {
-            position: relative;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            width: 100%;
-            gap: 40px;
-        }
-
-        /* BOOMBOX CONTAINER */
-
-        #widePlayerBar {
-            position: relative;
-            display: block;
 
             width: min(1400px, 95vw);
-            max-width: 1400px;
-
-            height: auto;
-            min-height: 0;
 
             margin: 0 auto;
-            padding: 40px;
-
-            background: transparent;
-            border: none;
-            border-radius: 0;
-
-            box-shadow: none;
-            backdrop-filter: none;
-
-            overflow: visible;
-            transform: none;
+            padding: 20px 40px 40px;
         }
 
-        /* WIDGET */
+        /* =====================================
+           RADIO CLOCK CONTAINER
+        ===================================== */
 
-        #boardwalk-radio-widget {
+        #radioClock {
             position: relative;
-            display: block;
+            z-index: 2;
 
-            width: 100%;
-            max-width: 100%;
-            height: auto;
+            width: fit-content;
+            max-width: 90%;
 
-            margin: 0 auto;
-            padding: 0;
+            margin: 10px auto 0;
+            padding: 8px 18px;
 
-            background: transparent;
+            color: #59e5ff;
 
-            overflow: visible;
-            visibility: visible;
-            opacity: 1;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-align: center;
 
-            transform: none;
+            background: rgba(0, 0, 0, 0.45);
+
+            border: 1px solid rgba(89, 229, 255, 0.25);
+            border-radius: 999px;
+
+            backdrop-filter: blur(10px);
         }
 
-        #boardwalk-radio-widget .bsr-widget {
-            position: relative;
-            display: block;
-
-            width: 100%;
-            max-width: 900px;
-
-            margin: 0 auto;
-        }
-
-        #boardwalk-radio-widget .bsr-boombox {
-            display: block;
-            width: 100%;
-            height: auto;
-            max-width: 100%;
-            object-fit: contain;
-        }
-
-        /* KEEP WIDGET OVERLAYS VISIBLE */
-
-        #boardwalk-radio-widget .bsr-screen,
-        #boardwalk-radio-widget .bsr-player,
-        #boardwalk-radio-widget .bsr-button,
-        #boardwalk-radio-widget .bsr-menu {
-            visibility: visible;
-            opacity: 1;
-        }
-
-        /* PANELS */
-
-        #panelContainer {
-            position: relative;
-            width: 100%;
-            z-index: 20;
-        }
-
-        /* TABLET */
+        /* =====================================
+           RESPONSIVE
+        ===================================== */
 
         @media (max-width: 768px) {
 
-            #radioStage {
-                padding: 25px 10px 40px;
-                gap: 25px;
-            }
-
-            #topControls {
-                gap: 20px;
-            }
-
-            #widePlayerBar {
+            .widget-container {
                 width: 100%;
-                padding: 15px;
+                padding: 15px 10px 30px;
             }
 
-            #boardwalk-radio-widget {
-                width: 100%;
+            #radioClock {
+                font-size: 0.75rem;
+                padding: 6px 12px;
             }
 
         }
 
-        /* MOBILE */
-
         @media (max-width: 480px) {
 
-            #radioStage {
-                padding: 20px 5px 35px;
-                gap: 20px;
-            }
-
-            #topControls {
-                gap: 12px;
-            }
-
-            #widePlayerBar {
-                width: 100%;
-                padding: 5px;
+            .widget-container {
+                padding: 10px 5px 25px;
             }
 
         }
 
     </style>
+
 </head>
 
 <body>
 
-    <!-- BACKGROUND -->
-    <!-- Background JS loads images from its JSON configuration -->
+    <!-- =====================================
+         ANIMATED BACKGROUND
+         EXISTING JS LOADS ITS JSON
+    ===================================== -->
 
     <div id="bgCycle"></div>
 
-    <!-- APPLICATION -->
+    <!-- =====================================
+         RADIO CLOCK
+    ===================================== -->
 
-    <div id="app">
+    <div id="radioClock"></div>
 
-        <main id="radioStage">
+    <!-- =====================================
+         ORIGINAL WORKING BOOMBOX WIDGET
+    ===================================== -->
 
-            <!-- TOP CONTROLS -->
+    <main class="widget-container">
 
-            <div id="topControls">
+        <div id="boardwalk-radio-widget"></div>
 
-                <img
-                    src="/img/logos/BSR-gold-logo.jpg"
-                    class="station-logo"
-                    alt="Boardwalk Skate Radio Logo"
-                >
+    </main>
 
-                <button
-                    id="playPauseBtn"
-                    class="player-btn paused"
-                    type="button"
-                    aria-label="Play or pause radio"
-                ></button>
+    <!-- =====================================
+         EXISTING RADIO JS
+    ===================================== -->
 
-            </div>
+    <script
+        type="module"
+        src="/js/radio.js"
+    ></script>
 
-            <!-- BOOMBOX WIDGET -->
+    <!-- =====================================
+         BACKGROUND JS
+         LOADS EXISTING JSON CONFIGURATION
+    ===================================== -->
 
-            <div id="widePlayerBar">
+    <script
+        type="module"
+        src="/js/radio-backgrounds.js"
+    ></script>
 
-                <div id="boardwalk-radio-widget"></div>
+    <!-- =====================================
+         RADIO CLOCK
+    ===================================== -->
 
-            </div>
+    <script
+        type="module"
+        src="/js/radio-clock.js"
+    ></script>
 
-        </main>
+    <!-- =====================================
+         ORIGINAL BOOMBOX WIDGET
+    ===================================== -->
 
-        <!-- ADDITIONAL PANELS -->
+    <script
+        type="module"
+        src="/js/radio-widget.js"
+    ></script>
 
-        <section id="panelContainer"></section>
+    <!-- =====================================
+         RADIO MENU
+    ===================================== -->
 
-    </div>
-
-    <!-- EXISTING RADIO JS -->
-
-    <script type="module" src="/js/radio.js"></script>
-
-    <!-- BACKGROUND JS: CALLS EXISTING JSON -->
-
-    <script type="module" src="/js/radio-backgrounds.js"></script>
-
-    <!-- RADIO CLOCK -->
-
-    <script type="module" src="/js/radio-clock.js"></script>
-
-    <!-- BOOMBOX WIDGET -->
-
-    <script type="module" src="/js/radio-widget.js"></script>
-
-    <!-- RADIO MENU -->
-
-    <script type="module" src="/js/radio-menu.js"></script>
+    <script
+        type="module"
+        src="/js/radio-menu.js"
+    ></script>
 
 </body>
 </html>
-```You have stopped this conversation.
