@@ -5,7 +5,7 @@
     width: 100%;
     max-width: 900px;
 
-    margin: auto;
+    margin: 0 auto;
 
 }
 
@@ -15,34 +15,38 @@
     display: block;
 
     user-select: none;
-    pointer-events: none;
 
 }
 
-/* ==========================
+/* ===================================
    TOP RADIO DISPLAY
-========================== */
+=================================== */
 
 .bsr-screen {
 
     position: absolute;
 
-    top: 9%;
-    left: 30%;
+    top: 14%;
+    left: 34%;
 
-    width: 40%;
-    height: 13%;
+    width: 28%;
+
+    height: 8%;
 
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
+
+    background: rgba(255,0,0,.35);
+
+    border: 2px solid red;
 
     color: #53dfff;
 
     text-align: center;
 
-    background: transparent;
+    z-index: 100;
 
 }
 
@@ -52,49 +56,49 @@
 
     font-weight: 700;
 
-    font-size: .8rem;
-
-    margin-bottom: 4px;
+    font-size: .6rem;
 
 }
 
 .bsr-song {
 
-    font-size: 1.2rem;
+    font-size: .8rem;
 
-    font-weight: 900;
+    font-weight: 800;
 
-    text-transform: uppercase;
+    line-height: 1;
 
 }
 
 .bsr-artist {
 
-    font-size: .85rem;
+    font-size: .5rem;
 
-    margin-top: 3px;
+    line-height: 1;
 
 }
 
-/* ==========================
-   LIVE365 PLAYER
-========================== */
+/* ===================================
+   LIVE365 PLAYER AREA
+=================================== */
 
 .bsr-player {
 
     position: absolute;
 
-    top: 33%;
+    top: 35%;
 
-    left: 30%;
+    left: 33%;
 
-    width: 40%;
+    width: 34%;
 
-    height: 27%;
+    height: 23%;
 
-    overflow: hidden;
+    border: 3px solid lime;
 
-    border-radius: 8px;
+    background: rgba(0,255,0,.15);
+
+    z-index: 100;
 
 }
 
@@ -106,45 +110,37 @@
 
     border: none;
 
-    background: transparent;
-
 }
 
-/* ==========================
-   HIDDEN BUTTON STYLE
-========================== */
+/* ===================================
+   BUTTONS
+=================================== */
 
 .bsr-button {
 
     position: absolute;
 
-    border: none;
+    border: 2px solid yellow;
 
-    background: transparent;
+    background: rgba(255,255,0,.45);
 
     cursor: pointer;
 
-    z-index: 20;
-
-    color: transparent;
+    z-index: 500;
 
 }
-
-/* ==========================
-   BOTTOM BUTTON STRIP
-========================== */
 
 /* ABOUT */
 
 .bsr-about {
 
-    bottom: 12.8%;
+    bottom: 13%;
 
     left: 39%;
 
     width: 4%;
 
-    height: 2.5%;
+    height: 3%;
 
 }
 
@@ -152,13 +148,13 @@
 
 .bsr-support {
 
-    bottom: 12.8%;
+    bottom: 13%;
 
-    left: 44.5%;
+    left: 45%;
 
     width: 4%;
 
-    height: 2.5%;
+    height: 3%;
 
 }
 
@@ -166,13 +162,13 @@
 
 .bsr-jukebox {
 
-    bottom: 12.8%;
+    bottom: 13%;
 
-    left: 50%;
+    left: 51%;
 
     width: 4%;
 
-    height: 2.5%;
+    height: 3%;
 
 }
 
@@ -180,135 +176,128 @@
 
 .bsr-uses {
 
-    bottom: 12.8%;
+    bottom: 13%;
 
-    left: 55.5%;
+    left: 57%;
 
     width: 4%;
 
-    height: 2.5%;
+    height: 3%;
 
 }
 
-/* OPEN RADIO */
+/* RADIO */
 
 .bsr-radio {
 
-    bottom: 12.8%;
+    bottom: 13%;
 
-    left: 61%;
+    left: 63%;
 
     width: 4%;
 
-    height: 2.5%;
+    height: 3%;
 
 }
 
-/* ==========================
-   LEFT SPEAKER
-========================== */
-
-.bsr-left-speaker {
-
-    position: absolute;
-
-    top: 30%;
-
-    left: 8%;
-
-    width: 22%;
-
-    height: 34%;
-
-    pointer-events: none;
-
-}
-
-/* ==========================
-   RIGHT SPEAKER
-========================== */
-
-.bsr-right-speaker {
-
-    position: absolute;
-
-    top: 30%;
-
-    right: 8%;
-
-    width: 22%;
-
-    height: 34%;
-
-    pointer-events: none;
-
-}
-
-/* ==========================
-   KNOBS
-========================== */
+/* ===================================
+   LEFT KNOB
+=================================== */
 
 .bsr-volume {
 
     position: absolute;
 
-    top: 18%;
+    top: 15%;
 
-    left: 13%;
+    left: 70%;
 
-    width: 7%;
+    width: 6%;
 
-    height: 9%;
+    height: 8%;
 
-    background: transparent;
+    border: 2px solid cyan;
 
-    border: none;
+    background: rgba(0,255,255,.35);
 
     cursor: pointer;
 
+    z-index: 500;
+
 }
+
+/* ===================================
+   RIGHT KNOB
+=================================== */
 
 .bsr-menu {
 
     position: absolute;
 
-    top: 18%;
+    top: 15%;
 
-    right: 13%;
+    left: 78%;
 
-    width: 7%;
+    width: 6%;
 
-    height: 9%;
+    height: 8%;
 
-    background: transparent;
+    border: 2px solid magenta;
 
-    border: none;
+    background: rgba(255,0,255,.35);
 
     cursor: pointer;
 
+    z-index: 500;
+
 }
 
-@media (max-width: 768px) {
+/* ===================================
+   GRID
+=================================== */
 
-    .bsr-screen {
+.bsr-widget::after {
 
-        top: 8%;
-        left: 29%;
-        width: 42%;
-        height: 14%;
+    content: "";
 
+    position: absolute;
+
+    inset: 0;
+
+    background:
+
+        repeating-linear-gradient(
+            to right,
+            rgba(255,255,255,.08) 0,
+            rgba(255,255,255,.08) 1px,
+            transparent 1px,
+            transparent 5%
+        ),
+
+        repeating-linear-gradient(
+            to bottom,
+            rgba(255,255,255,.08) 0,
+            rgba(255,255,255,.08) 1px,
+            transparent 1px,
+            transparent 5%
+        );
+
+    pointer-events: none;
+
+}
+
+/* ===================================
+   MOBILE
+=================================== */
+
+@media (max-width:768px){
+
+    .bsr-song{
+        font-size:.55rem;
     }
 
-    .bsr-song {
-
-        font-size: .9rem;
-
-    }
-
-    .bsr-artist {
-
-        font-size: .7rem;
-
+    .bsr-artist{
+        font-size:.4rem;
     }
 
 }
