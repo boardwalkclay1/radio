@@ -39,24 +39,116 @@
             object-fit: cover;
         }
 
+        #app {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+        }
+
         #radioStage {
             position: relative;
             z-index: 10;
         }
 
+        /* =====================================
+           BOOMBOX PLAYER CONTAINER
+        ===================================== */
+
         #widePlayerBar {
+            position: relative;
+            display: block;
+
             width: 100%;
+            max-width: 100%;
+            height: auto;
+            min-height: 0;
+
+            margin: 0 auto;
+            padding: 0;
+
+            overflow: visible;
+
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            transform: none;
         }
 
+        /* =====================================
+           BOARDWALK RADIO WIDGET
+        ===================================== */
+
         #boardwalk-radio-widget {
+            position: relative;
+            display: block;
+
             width: 100%;
             max-width: 900px;
+            height: auto;
+
             margin: 0 auto;
+            padding: 0;
+
+            overflow: visible;
+
+            visibility: visible;
+            opacity: 1;
+
+            transform: none;
+        }
+
+        #boardwalk-radio-widget .bsr-widget {
+            position: relative;
+            display: block;
+
+            width: 100%;
+            max-width: 900px;
+
+            margin: 0 auto;
+        }
+
+        #boardwalk-radio-widget .bsr-boombox {
+            display: block;
+
+            width: 100%;
+            height: auto;
+
+            max-width: 100%;
+        }
+
+        /* =====================================
+           KEEP WIDGET OVERLAYS VISIBLE
+        ===================================== */
+
+        #boardwalk-radio-widget .bsr-screen,
+        #boardwalk-radio-widget .bsr-player,
+        #boardwalk-radio-widget .bsr-button,
+        #boardwalk-radio-widget .bsr-menu {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* =====================================
+           RESPONSIVE
+        ===================================== */
+
+        @media (max-width: 768px) {
+            #widePlayerBar {
+                width: 100%;
+                padding: 0;
+            }
+
+            #boardwalk-radio-widget {
+                width: 100%;
+                max-width: 100%;
+            }
         }
     </style>
 </head>
 
 <body>
+
+    <!-- BACKGROUND -->
 
     <div id="bgCycle">
         <img
@@ -65,9 +157,13 @@
         >
     </div>
 
+    <!-- APPLICATION -->
+
     <div id="app">
 
         <main id="radioStage">
+
+            <!-- TOP CONTROLS -->
 
             <div id="topControls">
 
@@ -86,9 +182,9 @@
 
             </div>
 
-            <div id="widePlayerBar">
+            <!-- BOOMBOX RADIO PLAYER -->
 
-                <div id="visualPlayer"></div>
+            <div id="widePlayerBar">
 
                 <div id="boardwalk-radio-widget"></div>
 
@@ -96,14 +192,21 @@
 
         </main>
 
+        <!-- ADDITIONAL PANELS -->
+
         <section id="panelContainer"></section>
 
     </div>
+
+    <!-- EXISTING RADIO SCRIPTS -->
 
     <script type="module" src="/js/radio.js"></script>
     <script type="module" src="/js/visuals.js"></script>
     <script type="module" src="/js/radio-backgrounds.js"></script>
     <script type="module" src="/js/radio-clock.js"></script>
+
+    <!-- BOOMBOX WIDGET -->
+
     <script type="module" src="/js/radio-widget.js"></script>
 
 </body>
