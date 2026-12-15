@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Advertising Auctions | Boardwalk Bid Wars</title>
+
+    <link rel="stylesheet" href="/bid-war/css/bid-wars.css">
+    <link rel="stylesheet" href="/bid-war/css/bid-war-pages.css">
+</head>
+
+<body data-page="auctions">
+
+<header class="bw-header">
+    <a href="/bid-war/" class="bw-logo">BOARDWALK <span>BID WARS</span></a>
+
+    <nav>
+        <a href="/bid-war/">Marketplace</a>
+        <a href="/bid-war/pages/dashboard.html">Dashboard</a>
+    </nav>
+</header>
+
+<main class="bw-main">
+
+    <section class="bw-page-heading">
+        <span class="bw-label">LIVE MARKETPLACE</span>
+        <h1>ADVERTISING AUCTIONS</h1>
+        <p>Follow upcoming advertising position rotations.</p>
+    </section>
+
+    <section class="bw-panel">
+
+        <div class="bw-section-heading">
+            <h2>UPCOMING AUCTIONS</h2>
+
+            <button id="refreshAuctions" type="button" class="bw-btn">
+                REFRESH
+            </button>
+        </div>
+
+        <p id="auctionStatus" role="status" aria-live="polite"></p>
+
+        <div id="auctionGrid" class="bw-auction-grid"></div>
+
+    </section>
+
+    <section class="bw-panel">
+
+        <h2>HOW AUCTION TIMING WORKS</h2>
+
+        <p>
+            Every advertising position has its own rotation
+            period and bidding deadline.
+        </p>
+
+        <p>
+            The current advertiser keeps their position until
+            their guaranteed advertising period expires.
+        </p>
+
+        <p>
+            The highest eligible and successfully paid bid
+            wins the following advertising period.
+        </p>
+
+        <p>
+            If no advertiser purchases the next period,
+            the position returns to a Boardwalk placeholder.
+        </p>
+
+    </section>
+
+</main>
+
+<script src="/bid-war/js/bid-war-pages.js" defer></script>
+
+</body>
+</html>
