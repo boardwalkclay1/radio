@@ -157,7 +157,7 @@ class BoardwalkRadioWidget {
             this.togglePlay();
         });
 
-        // MENU - CONNECT TO RADIO MENU JS
+        // MENU
         bind('.bsr-menu', () => {
             window.dispatchEvent(
                 new CustomEvent('radio:toggle-menu')
