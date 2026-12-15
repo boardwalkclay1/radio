@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Advertiser Dashboard | Boardwalk Bid Wars</title>
+
+    <link rel="stylesheet" href="/bid-war/css/bid-wars.css">
+    <link rel="stylesheet" href="/bid-war/css/bid-war-pages.css">
+</head>
+
+<body data-page="dashboard">
+
+<header class="bw-header">
+    <a href="/bid-war/" class="bw-logo">BOARDWALK <span>BID WARS</span></a>
+
+    <nav>
+        <a href="/bid-war/">Marketplace</a>
+        <a href="/bid-war/pages/create-ad.html">Create Ad</a>
+        <a href="/bid-war/pages/auctions.html">Auctions</a>
+    </nav>
+</header>
+
+<main class="bw-main">
+
+    <section class="bw-page-heading">
+        <span class="bw-label">ADVERTISER CENTER</span>
+        <h1>YOUR DASHBOARD</h1>
+        <p>Manage your advertising activity.</p>
+    </section>
+
+    <div class="bw-dashboard-stats">
+
+        <article class="bw-stat">
+            <span>Active Advertisements</span>
+            <strong id="activeAds">—</strong>
+        </article>
+
+        <article class="bw-stat">
+            <span>Active Bids</span>
+            <strong id="activeBids">—</strong>
+        </article>
+
+        <article class="bw-stat">
+            <span>Total Impressions</span>
+            <strong id="totalImpressions">—</strong>
+        </article>
+
+        <article class="bw-stat">
+            <span>Transition Rewards</span>
+            <strong id="totalRewards">—</strong>
+        </article>
+
+    </div>
+
+    <section class="bw-panel">
+
+        <div class="bw-section-heading">
+            <h2>MY ADVERTISEMENTS</h2>
+
+            <a href="/bid-war/pages/create-ad.html" class="bw-btn">
+                CREATE AD
+            </a>
+        </div>
+
+        <div id="myAdvertisements" class="bw-list">
+            <p>Connect your advertiser account to view advertisements.</p>
+        </div>
+
+    </section>
+
+    <section class="bw-panel">
+
+        <h2>MY BIDS</h2>
+
+        <div id="myBids" class="bw-list">
+            <p>Your bidding history will appear here.</p>
+        </div>
+
+    </section>
+
+    <section class="bw-panel">
+
+        <h2>ADVERTISING REWARDS</h2>
+
+        <div id="myRewards" class="bw-list">
+            <p>Your eligible transition rewards will appear here.</p>
+        </div>
+
+    </section>
+
+    <section class="bw-panel">
+
+        <h2>PAYMENT HISTORY</h2>
+
+        <div id="myPayments" class="bw-list">
+            <p>Your completed transactions will appear here.</p>
+        </div>
+
+    </section>
+
+    <p id="dashboardStatus" role="status" aria-live="polite"></p>
+
+</main>
+
+<script src="/bid-war/js/bid-war-pages.js" defer></script>
+
+</body>
+</html>
