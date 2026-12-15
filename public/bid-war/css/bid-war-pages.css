@@ -1,0 +1,303 @@
+/* =====================================
+   BOARDWALK BID WARS
+   SHARED PAGE STYLING
+===================================== */
+
+:root {
+    --bw-bg: #080e18;
+    --bw-panel: #111e2c;
+    --bw-green: #b7ff68;
+    --bw-blue: #53dfff;
+    --bw-text: #f2f7fb;
+    --bw-muted: #a8b9c8;
+    --bw-border: #294052;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bw-bg);
+    color: var(--bw-text);
+    font-family: 'Outfit', Arial, sans-serif;
+}
+
+.bw-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 5%;
+    border-bottom: 1px solid var(--bw-border);
+}
+
+.bw-logo {
+    color: white;
+    font-size: 20px;
+    font-weight: 900;
+    text-decoration: none;
+}
+
+.bw-logo span {
+    color: var(--bw-green);
+}
+
+.bw-header nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.bw-header nav a {
+    color: var(--bw-muted);
+    text-decoration: none;
+}
+
+.bw-header nav a:hover {
+    color: var(--bw-green);
+}
+
+.bw-main {
+    width: min(1200px, 92%);
+    margin: auto;
+    padding: 45px 0 100px;
+}
+
+.bw-hero,
+.bw-page-heading {
+    padding: 50px 0;
+}
+
+.bw-hero h1,
+.bw-page-heading h1 {
+    font-size: clamp(35px, 6vw, 75px);
+    font-weight: 900;
+    line-height: 1.1;
+}
+
+.bw-hero p,
+.bw-page-heading p {
+    max-width: 750px;
+    color: var(--bw-muted);
+    line-height: 1.8;
+}
+
+.bw-label {
+    color: var(--bw-green);
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.bw-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 14px 24px;
+    margin: 12px 0;
+    border: 1px solid var(--bw-green);
+    border-radius: 12px;
+    background: var(--bw-green);
+    color: #08141d;
+    font: inherit;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.bw-btn-secondary {
+    background: transparent;
+    color: var(--bw-green);
+}
+
+.bw-btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.bw-grid,
+.bw-dashboard-stats,
+.bw-auction-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.bw-card,
+.bw-panel,
+.bw-stat {
+    padding: 28px;
+    margin-bottom: 20px;
+    background: var(--bw-panel);
+    border: 1px solid var(--bw-border);
+    border-radius: 18px;
+}
+
+.bw-card h2,
+.bw-panel h2 {
+    color: white;
+}
+
+.bw-card p,
+.bw-panel p {
+    color: var(--bw-muted);
+    line-height: 1.8;
+}
+
+.bw-number {
+    color: var(--bw-green);
+    font-size: 32px;
+    font-weight: 900;
+}
+
+.bw-editor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.bw-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.bw-field label {
+    font-weight: 700;
+}
+
+.bw-field input,
+.bw-field select,
+.bw-field textarea {
+    width: 100%;
+    padding: 14px;
+    background: #08141d;
+    border: 1px solid var(--bw-border);
+    border-radius: 10px;
+    color: white;
+    font: inherit;
+}
+
+.bw-field small,
+.bw-muted {
+    color: var(--bw-muted);
+}
+
+.bw-ad-preview {
+    padding: 20px;
+    background: #08141d;
+    border: 1px solid var(--bw-border);
+    border-radius: 15px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.bw-preview-image {
+    display: grid;
+    place-items: center;
+    min-height: 200px;
+    background: #182c3b;
+    border-radius: 12px;
+    color: var(--bw-muted);
+    overflow: hidden;
+}
+
+.bw-preview-image img {
+    display: block;
+    width: 100%;
+    max-height: 350px;
+    object-fit: contain;
+}
+
+.bw-ad-label {
+    display: inline-block;
+    padding: 5px 10px;
+    background: rgba(183, 255, 104, .1);
+    color: var(--bw-green);
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.bw-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.bw-stat span {
+    color: var(--bw-muted);
+}
+
+.bw-stat strong {
+    color: var(--bw-green);
+    font-size: 38px;
+}
+
+.bw-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.bw-list {
+    padding: 20px;
+    border: 1px dashed var(--bw-border);
+    border-radius: 12px;
+}
+
+.bw-list p {
+    margin: 0;
+}
+
+.bw-auction-card {
+    padding: 22px;
+    background: #0b1724;
+    border: 1px solid var(--bw-border);
+    border-radius: 14px;
+}
+
+.bw-auction-card h3 {
+    color: var(--bw-green);
+}
+
+.bw-auction-card p {
+    color: var(--bw-muted);
+}
+
+#auctionStatus,
+#dashboardStatus,
+#adFormStatus {
+    color: var(--bw-green);
+    margin: 15px 0;
+}
+
+@media (max-width: 768px) {
+    .bw-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .bw-grid,
+    .bw-editor,
+    .bw-dashboard-stats,
+    .bw-auction-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bw-section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .bw-card,
+    .bw-panel,
+    .bw-stat {
+        padding: 20px;
+    }
+}
