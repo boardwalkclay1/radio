@@ -160,9 +160,11 @@ class BoardwalkRadioWidget {
             );
         });
 
-        // SHARE
+        // SHARE - OPENS QR SHARE WIDGET
         bind('.bsr-large-one', () => {
-            this.shareRadio();
+            window.dispatchEvent(
+                new CustomEvent('radio:share')
+            );
         });
 
         // JUKEBOX
@@ -195,31 +197,6 @@ class BoardwalkRadioWidget {
                 'false'
             );
         });
-    }
-
-    async shareRadio() {
-        const shareData = {
-            title: 'Boardwalk Skate Radio',
-            text: 'Listen to Boardwalk Skate Radio!',
-            url: window.location.origin
-        };
-
-        if (navigator.share) {
-            try {
-                await navigator.share(shareData);
-                return;
-            } catch (error) {
-                if (error.name === 'AbortError') return;
-                console.warn('Sharing unavailable:', error);
-            }
-        }
-
-        try {
-            await navigator.clipboard.writeText(shareData.url);
-            alert('Radio link copied!');
-        } catch (error) {
-            window.prompt('Copy the radio link:', shareData.url);
-        }
     }
 
     getAudio() {
