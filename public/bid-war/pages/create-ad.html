@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Advertisement | Boardwalk Bid Wars</title>
+
+    <link rel="stylesheet" href="/bid-war/css/bid-wars.css">
+    <link rel="stylesheet" href="/bid-war/css/bid-war-pages.css">
+</head>
+
+<body data-page="create-ad">
+
+<header class="bw-header">
+    <a href="/bid-war/" class="bw-logo">BOARDWALK <span>BID WARS</span></a>
+
+    <nav>
+        <a href="/bid-war/">Marketplace</a>
+        <a href="/bid-war/pages/dashboard.html">Dashboard</a>
+    </nav>
+</header>
+
+<main class="bw-main">
+
+    <section class="bw-page-heading">
+        <span class="bw-label">ADVERTISER STUDIO</span>
+        <h1>CREATE YOUR ADVERTISEMENT</h1>
+        <p>Build your advertisement before choosing a position.</p>
+    </section>
+
+    <div class="bw-editor">
+
+        <section class="bw-panel">
+
+            <form id="createAdForm">
+
+                <div class="bw-field">
+                    <label for="businessName">Business Name</label>
+                    <input
+                        id="businessName"
+                        name="businessName"
+                        type="text"
+                        maxlength="100"
+                        required>
+                </div>
+
+                <div class="bw-field">
+                    <label for="businessWebsite">Business Website</label>
+                    <input
+                        id="businessWebsite"
+                        name="businessWebsite"
+                        type="url"
+                        placeholder="https://"
+                        required>
+                </div>
+
+                <div class="bw-field">
+                    <label for="businessCategory">Business Category</label>
+
+                    <select id="businessCategory" name="category" required>
+                        <option value="">Select Category</option>
+                        <option value="skateboarding">Skateboarding</option>
+                        <option value="clothing">Clothing</option>
+                        <option value="music">Music</option>
+                        <option value="food">Food & Beverage</option>
+                        <option value="services">Professional Services</option>
+                        <option value="entertainment">Entertainment</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="bw-field">
+                    <label for="businessDescription">Advertisement Description</label>
+
+                    <textarea
+                        id="businessDescription"
+                        name="description"
+                        rows="5"
+                        maxlength="500"
+                        required></textarea>
+                </div>
+
+                <div class="bw-field">
+                    <label for="advertisementImage">Advertisement Image</label>
+
+                    <input
+                        id="advertisementImage"
+                        name="image"
+                        type="file"
+                        accept="image/png,image/jpeg,image/webp">
+
+                    <small>
+                        JPG, PNG, or WebP. Maximum 5 MB.
+                    </small>
+                </div>
+
+                <div class="bw-field">
+                    <label for="advertisementPosition">
+                        Preferred Advertising Position
+                    </label>
+
+                    <select
+                        id="advertisementPosition"
+                        name="position"
+                        required>
+                        <option value="">Choose Position</option>
+                    </select>
+                </div>
+
+                <button type="button" id="previewAd" class="bw-btn">
+                    PREVIEW ADVERTISEMENT
+                </button>
+
+                <button type="submit" class="bw-btn bw-btn-secondary">
+                    SAVE ADVERTISEMENT
+                </button>
+
+                <p id="adFormStatus" role="status" aria-live="polite"></p>
+
+            </form>
+
+        </section>
+
+        <aside class="bw-panel">
+
+            <h2>ADVERTISEMENT PREVIEW</h2>
+
+            <div id="advertisementPreview" class="bw-ad-preview">
+
+                <div id="previewImage" class="bw-preview-image">
+                    YOUR IMAGE
+                </div>
+
+                <h3 id="previewBusinessName">YOUR BUSINESS</h3>
+
+                <p id="previewDescription">
+                    Your advertisement will appear here.
+                </p>
+
+                <span class="bw-ad-label">ADVERTISEMENT</span>
+
+            </div>
+
+            <p class="bw-muted">
+                Your advertisement must be reviewed before
+                it can appear in an active advertising position.
+            </p>
+
+        </aside>
+
+    </div>
+
+</main>
+
+<script src="/bid-war/js/bid-war-pages.js" defer></script>
+
+</body>
+</html>
