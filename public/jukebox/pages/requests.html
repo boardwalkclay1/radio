@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08141d">
+
+    <title>Song Requests | Boardwalk Jukebox</title>
+
+    <meta
+        name="description"
+        content="Track your Boardwalk Skate Radio song requests and view the request process."
+    >
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="/jukebox/css/jukebox.css">
+
+    <style>
+        .requests-hero {
+            padding: 80px 0 50px;
+        }
+
+        .requests-hero h1 {
+            font-size: clamp(40px, 7vw, 85px);
+            font-weight: 900;
+            line-height: 1.1;
+        }
+
+        .requests-hero h1 span {
+            color: var(--jb-cyan);
+        }
+
+        .requests-hero p {
+            max-width: 750px;
+            color: var(--jb-muted);
+            font-size: 18px;
+        }
+
+        .request-dashboard {
+            padding-bottom: 80px;
+        }
+
+        .request-overview {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .request-stat {
+            padding: 28px;
+            background: var(--jb-panel);
+            border: 1px solid var(--jb-border);
+            border-radius: 18px;
+        }
+
+        .request-stat strong {
+            display: block;
+            color: var(--jb-green);
+            font-size: 38px;
+        }
+
+        .request-stat span {
+            color: var(--jb-muted);
+        }
+
+        .request-panel {
+            padding: 30px;
+            margin-bottom: 25px;
+            background: var(--jb-panel);
+            border: 1px solid var(--jb-border);
+            border-radius: 18px;
+        }
+
+        .request-panel h2 {
+            margin-top: 0;
+            font-size: 28px;
+        }
+
+        .request-panel p {
+            color: var(--jb-muted);
+        }
+
+        .request-list {
+            display: grid;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .request-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+            background: #091b28;
+            border: 1px solid var(--jb-border);
+            border-radius: 12px;
+        }
+
+        .request-item h3 {
+            margin: 0;
+        }
+
+        .request-item p {
+            margin: 5px 0;
+        }
+
+        .request-status {
+            display: inline-block;
+            padding: 7px 12px;
+            background: rgba(183, 255, 104, .1);
+            border-radius: 20px;
+            color: var(--jb-green);
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .request-steps {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .request-step {
+            padding: 22px;
+            background: #091b28;
+            border: 1px solid var(--jb-border);
+            border-radius: 14px;
+        }
+
+        .request-step strong {
+            color: var(--jb-green);
+            font-size: 27px;
+        }
+
+        .request-step h3 {
+            margin: 10px 0;
+        }
+
+        .request-step p {
+            font-size: 14px;
+        }
+
+        @media (max-width: 900px) {
+            .request-steps {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 700px) {
+            .request-overview,
+            .request-steps {
+                grid-template-columns: 1fr;
+            }
+
+            .request-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .requests-hero {
+                padding: 55px 0 30px;
+            }
+
+            .request-panel {
+                padding: 20px;
+            }
+        }
+    </style>
+
+    <script src="/jukebox/js/jukebox.js" defer></script>
+
+</head>
+
+<body data-page="requests">
+
+<header class="jb-header">
+
+    <a href="/jukebox/" class="jb-logo">
+        BOARDWALK <span>JUKEBOX</span>
+    </a>
+
+    <nav aria-label="Jukebox navigation">
+        <a href="/jukebox/">Home</a>
+        <a href="/jukebox/pages/search.html">Search</a>
+        <a href="/jukebox/pages/requests.html" aria-current="page">Requests</a>
+        <a href="/jukebox/pages/library.html">Library</a>
+        <a href="/">Radio</a>
+    </nav>
+
+</header>
+
+<main>
+
+    <section class="requests-hero">
+
+        <span class="jb-eyebrow">
+            BOARDWALK JUKEBOX
+        </span>
+
+        <h1>
+            YOUR <span>REQUESTS</span>
+        </h1>
+
+        <p>
+            Follow your music requests from selection
+            through review, acquisition, and scheduling.
+        </p>
+
+        <a
+            href="/jukebox/pages/search.html"
+            class="jb-btn jb-btn-primary">
+            REQUEST ANOTHER SONG
+        </a>
+
+    </section>
+
+    <section class="request-dashboard">
+
+        <div class="request-overview">
+
+            <article class="request-stat">
+                <strong id="requestTotal">—</strong>
+                <span>Total Requests</span>
+            </article>
+
+            <article class="request-stat">
+                <strong id="requestPending">—</strong>
+                <span>Pending Review</span>
+            </article>
+
+            <article class="request-stat">
+                <strong id="requestCompleted">—</strong>
+                <span>Completed Requests</span>
+            </article>
+
+        </div>
+
+        <section class="request-panel">
+
+            <h2>MY SONG REQUESTS</h2>
+
+            <p>
+                Your submitted song requests will appear below
+                once customer account tracking is connected.
+            </p>
+
+            <div
+                id="requestList"
+                class="request-list"
+                aria-live="polite">
+            </div>
+
+        </section>
+
+        <section class="request-panel">
+
+            <h2>REQUEST STATUS GUIDE</h2>
+
+            <div class="request-steps">
+
+                <article class="request-step">
+
+                    <strong>01</strong>
+
+                    <h3>Submitted</h3>
+
+                    <p>
+                        Your song selection has been received
+                        by the request system.
+                    </p>
+
+                </article>
+
+                <article class="request-step">
+
+                    <strong>02</strong>
+
+                    <h3>Payment Verified</h3>
+
+                    <p>
+                        The payment provider has confirmed
+                        the transaction.
+                    </p>
+
+                </article>
+
+                <article class="request-step">
+
+                    <strong>03</strong>
+
+                    <h3>Station Review</h3>
+
+                    <p>
+                        The station checks availability,
+                        acquisition requirements,
+                        and programming eligibility.
+                    </p>
+
+                </article>
+
+                <article class="request-step">
+
+                    <strong>04</strong>
+
+                    <h3>Completed</h3>
+
+                    <p>
+                        The request has been fulfilled
+                        according to the station's
+                        published request terms.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <section class="request-panel">
+
+            <h2>IMPORTANT REQUEST INFORMATION</h2>
+
+            <p>
+                A submitted request does not guarantee
+                immediate playback.
+            </p>
+
+            <p>
+                Some songs may require purchasing,
+                additional review, or may be unavailable.
+            </p>
+
+            <p>
+                Payment processing and request fulfillment
+                will only become active after the secure
+                Jukebox Worker and Payhip integration
+                are completed.
+            </p>
+
+        </section>
+
+    </section>
+
+</main>
+
+<footer class="jb-footer">
+
+    <p>BOARDWALK SKATE RADIO</p>
+
+    <p>Keep It Simple. Keep It Rolling.</p>
+
+    <a href="/jukebox/">
+        BACK TO JUKEBOX
+    </a>
+
+</footer>
+
+</body>
+</html>
