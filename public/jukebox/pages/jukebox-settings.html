@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08141d">
+
+    <title>Jukebox Settings | Boardwalk Skate Radio</title>
+    <meta name="robots" content="noindex,nofollow">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/jukebox/css/jukebox.css">
+    <script src="/jukebox/js/jukebox.js" defer></script>
+
+    <style>
+        .settings-page {
+            padding: 70px 0 100px;
+        }
+
+        .settings-heading h1 {
+            font-size: clamp(38px, 7vw, 75px);
+            line-height: 1.1;
+            font-weight: 900;
+        }
+
+        .settings-heading h1 span {
+            color: var(--jb-cyan);
+        }
+
+        .settings-heading p {
+            max-width: 800px;
+            color: var(--jb-muted);
+        }
+
+        .settings-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin: 35px 0;
+            align-items: start;
+        }
+
+        .settings-panel {
+            padding: 30px;
+            background: var(--jb-panel);
+            border: 1px solid var(--jb-border);
+            border-radius: 20px;
+        }
+
+        .settings-panel h2 {
+            margin-top: 0;
+            color: var(--jb-cyan);
+        }
+
+        .settings-panel p {
+            color: var(--jb-muted);
+        }
+
+        .settings-field {
+            display: grid;
+            gap: 8px;
+            margin-bottom: 22px;
+        }
+
+        .settings-field label {
+            font-weight: 700;
+        }
+
+        .settings-field input,
+        .settings-field select,
+        .settings-field textarea {
+            width: 100%;
+            padding: 14px;
+            background: #08141d;
+            border: 1px solid var(--jb-border);
+            border-radius: 10px;
+            color: white;
+            font: inherit;
+        }
+
+        .settings-field small {
+            color: var(--jb-muted);
+        }
+
+        .settings-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .settings-toggle {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 20px;
+            background: #08141d;
+            border: 1px solid var(--jb-border);
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        .settings-toggle input {
+            margin-top: 5px;
+            accent-color: var(--jb-green);
+        }
+
+        .settings-toggle strong {
+            display: block;
+        }
+
+        .settings-toggle small {
+            display: block;
+            color: var(--jb-muted);
+            margin-top: 5px;
+        }
+
+        .settings-warning {
+            padding: 22px;
+            margin: 30px 0;
+            border: 1px solid #a78235;
+            border-radius: 14px;
+            background: rgba(255,211,107,.06);
+        }
+
+        .settings-warning strong {
+            color: #ffd36b;
+        }
+
+        .settings-warning p {
+            color: var(--jb-muted);
+        }
+
+        .settings-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .settings-actions button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        #settingsStatus {
+            color: var(--jb-cyan);
+            min-height: 25px;
+        }
+
+        @media (max-width: 800px) {
+            .settings-layout,
+            .settings-row {
+                grid-template-columns: 1fr;
+            }
+
+            .settings-panel {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body data-page="jukebox-settings">
+
+<header class="jb-header">
+    <a href="/jukebox/" class="jb-logo">
+        BOARDWALK <span>JUKEBOX</span>
+    </a>
+
+    <nav aria-label="Jukebox administration">
+        <a href="/jukebox/pages/admin.html">Admin</a>
+        <a href="/jukebox/pages/purchase-queue.html">Purchase Queue</a>
+        <a href="/jukebox/pages/jukebox-settings.html" aria-current="page">Settings</a>
+        <a href="/jukebox/pages/jukebox-rules.html">Rules</a>
+        <a href="/">Radio</a>
+    </nav>
+</header>
+
+<main>
+
+<section class="settings-page">
+
+    <div class="settings-heading">
+        <span class="jb-eyebrow">ADMINISTRATOR CONTROL PANEL</span>
+
+        <h1>JUKEBOX <span>SETTINGS</span></h1>
+
+        <p>
+            Configure song request pricing, Payhip products,
+            music acquisition rules, and station availability.
+        </p>
+    </div>
+
+    <div class="settings-warning" role="status">
+        <strong>ADMINISTRATOR AUTHENTICATION REQUIRED</strong>
+
+        <p>
+            Settings must be loaded and saved through
+            authenticated administrator endpoints.
+            No configuration changes can be made from
+            this page until the secure Worker is connected.
+        </p>
+    </div>
+
+    <form id="jukeboxSettingsForm">
+
+        <div class="settings-layout">
+
+            <section class="settings-panel">
+
+                <h2>REQUEST PRICING</h2>
+
+                <div class="settings-row">
+
+                    <div class="settings-field">
+                        <label for="standardRequestPrice">
+                            Standard Request Price
+                        </label>
+
+                        <input
+                            id="standardRequestPrice"
+                            name="standardPrice"
+                            type="number"
+                            min="0"
+                            step="0.01"
+                            placeholder="USD"
+                            disabled>
+                    </div>
+
+                    <div class="settings-field">
+                        <label for="newSongPrice">
+                            New Song Request Price
+                        </label>
+
+                        <input
+                            id="newSongPrice"
+                            name="newSongPrice"
+                            type="number"
+                            min="0"
+                            step="0.01"
+                            placeholder="USD"
+                            disabled>
+                    </div>
+
+                </div>
+
+                <div class="settings-field">
+                    <label for="priorityRequestPrice">
+                        Priority Request Price
+                    </label>
+
+                    <input
+                        id="priorityRequestPrice"
+                        name="priorityPrice"
+                        type="number"
+                        min="0"
+                        step="0.01"
+                        placeholder="USD"
+                        disabled>
+                </div>
+
+                <p>
+                    These prices must be verified by the
+                    Worker during checkout. Client-side
+                    values cannot determine the final charge.
+                </p>
+
+            </section>
+
+            <section class="settings-panel">
+
+                <h2>PAYHIP PRODUCTS</h2>
+
+                <div class="settings-field">
+                    <label for="payhipStandardProduct">
+                        Standard Request Product Key
+                    </label>
+
+                    <input
+                        id="payhipStandardProduct"
+                        name="payhipStandardProduct"
+                        type="text"
+                        maxlength="100"
+                        disabled>
+                </div>
+
+                <div class="settings-field">
+                    <label for="payhipNewSongProduct">
+                        New Song Product Key
+                    </label>
+
+                    <input
+                        id="payhipNewSongProduct"
+                        name="payhipNewSongProduct"
+                        type="text"
+                        maxlength="100"
+                        disabled>
+                </div>
+
+                <div class="settings-field">
+                    <label for="payhipPriorityProduct">
+                        Priority Request Product Key
+                    </label>
+
+                    <input
+                        id="payhipPriorityProduct"
+                        name="payhipPriorityProduct"
+                        type="text"
+                        maxlength="100"
+                        disabled>
+                </div>
+
+                <p>
+                    Product keys are configuration references.
+                    Payhip webhook signing secrets must remain
+                    private in Worker secrets, never in HTML.
+                </p>
+
+            </section>
+
+            <section class="settings-panel">
+
+                <h2>REQUEST AVAILABILITY</h2>
+
+                <label class="settings-toggle">
+                    <input type="checkbox"
+                           id="requestsEnabled"
+                           name="requestsEnabled"
+                           disabled>
+
+                    <span>
+                        <strong>Accept New Requests</strong>
+                        <small>
+                            Allow listeners to submit new
+                            song requests.
+                        </small>
+                    </span>
+                </label>
+
+                <label class="settings-toggle">
+                    <input type="checkbox"
+                           id="priorityEnabled"
+                           name="priorityEnabled"
+                           disabled>
+
+                    <span>
+                        <strong>Enable Priority Requests</strong>
+                        <small>
+                            Offer higher review priority
+                            without promising immediate playback.
+                        </small>
+                    </span>
+                </label>
+
+                <label class="settings-toggle">
+                    <input type="checkbox"
+                           id="newSongEnabled"
+                           name="newSongEnabled"
+                           disabled>
+
+                    <span>
+                        <strong>Allow New Song Acquisitions</strong>
+                        <small>
+                            Accept requests for recordings
+                            not yet in the station library.
+                        </small>
+                    </span>
+                </label>
+
+            </section>
+
+            <section class="settings-panel">
+
+                <h2>MUSIC ACQUISITION</h2>
+
+                <div class="settings-field">
+                    <label for="purchaseApproval">
+                        Purchase Approval Mode
+                    </label>
+
+                    <select id="purchaseApproval"
+                            name="purchaseApproval"
+                            disabled>
+                        <option value="manual">
+                            Manual Administrator Approval
+                        </option>
+                        <option value="automatic">
+                            Authorized Automatic Purchase
+                        </option>
+                    </select>
+                </div>
+
+                <div class="settings-field">
+                    <label for="maxPurchasePrice">
+                        Maximum Acquisition Cost
+                    </label>
+
+                    <input
+                        id="maxPurchasePrice"
+                        name="maxPurchasePrice"
+                        type="number"
+                        min="0"
+                        step="0.01"
+                        disabled>
+                </div>
+
+                <div class="settings-field">
+                    <label for="purchaseSource">
+                        Preferred Music Store
+                    </label>
+
+                    <select id="purchaseSource"
+                            name="purchaseSource"
+                            disabled>
+                        <option value="itunes">iTunes Store</option>
+                    </select>
+                </div>
+
+                <p>
+                    Automatic purchasing requires an authorized
+                    supplier integration. Manual iTunes purchasing
+                    remains the intended initial workflow.
+                </p>
+
+            </section>
+
+            <section class="settings-panel">
+
+                <h2>REQUEST LIMITS</h2>
+
+                <div class="settings-field">
+                    <label for="dailyRequestLimit">
+                        Maximum Requests Per Day
+                    </label>
+
+                    <input
+                        id="dailyRequestLimit"
+                        name="dailyRequestLimit"
+                        type="number"
+                        min="1"
+                        step="1"
+                        disabled>
+                </div>
+
+                <div class="settings-field">
+                    <label for="duplicateRequestWindow">
+                        Duplicate Request Window (Hours)
+                    </label>
+
+                    <input
+                        id="duplicateRequestWindow"
+                        name="duplicateRequestWindow"
+                        type="number"
+                        min="0"
+                        step="1"
+                        disabled>
+                </div>
+
+            </section>
+
+            <section class="settings-panel">
+
+                <h2>NOTIFICATIONS</h2>
+
+                <label class="settings-toggle">
+                    <input type="checkbox"
+                           id="notifyNewRequest"
+                           name="notifyNewRequest"
+                           disabled>
+
+                    <span>
+                        <strong>New Request Notifications</strong>
+                        <small>
+                            Notify the administrator when
+                            a verified request arrives.
+                        </small>
+                    </span>
+                </label>
+
+                <label class="settings-toggle">
+                    <input type="checkbox"
+                           id="notifyPurchase"
+                           name="notifyPurchase"
+                           disabled>
+
+                    <span>
+                        <strong>Purchase Approval Notifications</strong>
+                        <small>
+                            Notify the administrator when
+                            a recording needs acquisition.
+                        </small>
+                    </span>
+                </label>
+
+                <label class="settings-toggle">
+                    <input type="checkbox"
+                           id="notifyRefund"
+                           name="notifyRefund"
+                           disabled>
+
+                    <span>
+                        <strong>Refund Notifications</strong>
+                        <small>
+                            Notify the administrator about
+                            refunded or disputed requests.
+                        </small>
+                    </span>
+                </label>
+
+            </section>
+
+        </div>
+
+        <div class="settings-actions">
+
+            <button
+                type="submit"
+                id="saveJukeboxSettings"
+                class="jb-btn jb-btn-primary"
+                disabled>
+                SAVE SETTINGS
+            </button>
+
+            <a href="/jukebox/pages/admin.html"
+               class="jb-btn jb-btn-secondary">
+                BACK TO ADMIN
+            </a>
+
+        </div>
+
+        <p id="settingsStatus" role="status" aria-live="polite">
+            Settings are locked until administrator
+            authentication is connected.
+        </p>
+
+    </form>
+
+</section>
+
+</main>
+
+<footer class="jb-footer">
+    <p>BOARDWALK SKATE RADIO</p>
+    <p>Keep It Simple. Keep It Rolling.</p>
+    <a href="/jukebox/">BACK TO JUKEBOX</a>
+</footer>
+
+</body>
+</html>
