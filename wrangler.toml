@@ -1,11 +1,19 @@
 name = "radio"
+main = "./src/index.js"
 compatibility_date = "2026-12-06"
 
 workers_dev = true
 
 [assets]
 directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
 
 [[routes]]
 pattern = "skateradio.app"
 custom_domain = true
+
+[[d1_databases]]
+binding = "db_boardwalk"
+database_name = "boardwalk"
+database_id = "339b48a7-cc43-4e0f-a117-d2977b26f4b3"
