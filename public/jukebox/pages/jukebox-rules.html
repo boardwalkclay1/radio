@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08141d">
+
+    <title>Jukebox Rules | Boardwalk Skate Radio</title>
+
+    <meta name="description"
+          content="Learn about Boardwalk Jukebox song requests, payments, music acquisition, and scheduling.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/jukebox/css/jukebox.css">
+    <script src="/jukebox/js/jukebox.js" defer></script>
+
+    <style>
+        .rules-page {
+            max-width: 1050px;
+            margin: auto;
+            padding: 70px 0 100px;
+        }
+
+        .rules-heading h1 {
+            font-size: clamp(38px, 7vw, 75px);
+            font-weight: 900;
+            line-height: 1.1;
+        }
+
+        .rules-heading h1 span {
+            color: var(--jb-cyan);
+        }
+
+        .rules-heading p {
+            max-width: 750px;
+            color: var(--jb-muted);
+        }
+
+        .rules-intro {
+            padding: 28px;
+            margin: 35px 0;
+            background: linear-gradient(135deg, #12394a, #102331);
+            border: 1px solid var(--jb-border);
+            border-radius: 18px;
+        }
+
+        .rules-intro h2 {
+            margin-top: 0;
+            color: var(--jb-green);
+        }
+
+        .rules-intro p {
+            color: var(--jb-muted);
+        }
+
+        .rules-list {
+            display: grid;
+            gap: 20px;
+        }
+
+        .rules-card {
+            padding: 30px;
+            background: var(--jb-panel);
+            border: 1px solid var(--jb-border);
+            border-radius: 18px;
+        }
+
+        .rules-card h2 {
+            margin-top: 0;
+            color: var(--jb-cyan);
+            font-size: 24px;
+        }
+
+        .rules-card p,
+        .rules-card li {
+            color: var(--jb-muted);
+            line-height: 1.8;
+        }
+
+        .rules-card ul {
+            padding-left: 22px;
+        }
+
+        .rules-notice {
+            padding: 25px;
+            margin: 35px 0;
+            border: 1px solid #a78235;
+            border-radius: 14px;
+            background: rgba(255,211,107,.06);
+        }
+
+        .rules-notice strong {
+            color: #ffd36b;
+        }
+
+        .rules-notice p {
+            color: var(--jb-muted);
+        }
+
+        .rules-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 35px;
+        }
+
+        @media (max-width: 600px) {
+            .rules-card,
+            .rules-intro {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body data-page="jukebox-rules">
+
+<header class="jb-header">
+    <a href="/jukebox/" class="jb-logo">
+        BOARDWALK <span>JUKEBOX</span>
+    </a>
+
+    <nav aria-label="Jukebox navigation">
+        <a href="/jukebox/">Home</a>
+        <a href="/jukebox/pages/search.html">Search</a>
+        <a href="/jukebox/pages/requests.html">Requests</a>
+        <a href="/jukebox/pages/library.html">Library</a>
+        <a href="/jukebox/pages/jukebox-rules.html" aria-current="page">Rules</a>
+        <a href="/">Radio</a>
+    </nav>
+</header>
+
+<main>
+
+<section class="rules-page">
+
+    <div class="rules-heading">
+        <span class="jb-eyebrow">BOARDWALK SKATE RADIO</span>
+
+        <h1>JUKEBOX <span>RULES</span></h1>
+
+        <p>
+            Understand how song requests, payments,
+            music purchases, and station scheduling work.
+        </p>
+    </div>
+
+    <div class="rules-intro">
+
+        <h2>KEEP IT SIMPLE. KEEP IT ROLLING.</h2>
+
+        <p>
+            Boardwalk Jukebox is designed to let listeners
+            support the station by requesting music.
+        </p>
+
+        <p>
+            The station maintains control over music
+            acquisition, approval, scheduling, and
+            broadcasting decisions.
+        </p>
+
+    </div>
+
+    <div class="rules-list">
+
+        <article class="rules-card">
+            <h2>1. Song Selection</h2>
+
+            <p>
+                Listeners may search the available music catalog
+                and select a specific recording.
+            </p>
+
+            <p>
+                The song title, artist, and version should be
+                reviewed before submitting a request.
+            </p>
+        </article>
+
+        <article class="rules-card">
+            <h2>2. Request Types</h2>
+
+            <p>
+                The proposed Jukebox offers:
+            </p>
+
+            <ul>
+                <li>Standard song requests</li>
+                <li>New song acquisition requests</li>
+                <li>Priority review requests</li>
+            </ul>
+
+            <p>
+                Final pricing and availability will be displayed
+                before payment becomes available.
+            </p>
+        </article>
+
+        <article class="rules-card">
+            <h2>3. Payment Processing</h2>
+
+            <p>
+                The station plans to use Payhip for song
+                request checkout.
+            </p>
+
+            <p>
+                A request will only be marked as paid after
+                payment confirmation has been verified by
+                the station's backend.
+            </p>
+        </article>
+
+        <article class="rules-card">
+            <h2>4. Music Acquisition</h2>
+
+            <p>
+                When a requested song is not already in the
+                station library, it may be reviewed for
+                purchase through iTunes.
+            </p>
+
+            <p>
+                Acquisition depends on availability, price,
+                recording accuracy, and station approval.
+            </p>
+        </article>
+
+        <article class="rules-card">
+            <h2>5. No Guaranteed Immediate Playback</h2>
+
+            <p>
+                A paid request does not guarantee that a
+                song will play immediately or at a specific time.
+            </p>
+
+            <p>
+                Requests are subject to station programming,
+                scheduling, and licensing requirements.
+            </p>
+        </article>
+
+        <article class="rules-card">
+            <h2>6. Priority Requests</h2>
+
+            <p>
+                Priority requests may receive faster review
+                than standard requests.
+            </p>
+
+            <p>
+                Priority does not override licensing restrictions
+                or guarantee immediate broadcast.
+            </p>
+        </article>
+
+        <article class="rules-card">
+            <h2>7. Unavailable Songs</h2>
+
+            <p>
+                Some songs may be unavailable for acquisition
+                or may not meet station programming requirements.
+            </p>
+
+            <p>
+                If a request cannot be fulfilled, it will be
+                handled under the published cancellation
+                or refund policy.
+            </p>
+        </article>
+
+        <article class="rules-card">
+            <h2>8. Refunds and Cancellations</h2>
+
+            <p>
+                Final refund and cancellation terms will be
+                published before payment collection begins.
+            </p>
+
+            <p>
+                The station will maintain records of payment
+                confirmations, refunds, and request outcomes.
+            </p>
+        </article>
+
+        <article class="rules-card">
+            <h2>9. Music Library Ownership</h2>
+
+            <p>
+                Music acquired by the station is maintained
+                in its own library.
+            </p>
+
+            <p>
+                Paying for a song request does not transfer
+                ownership of the recording to the listener.
+            </p>
+        </article>
+
+        <article class="rules-card">
+            <h2>10. Broadcasting Requirements</h2>
+
+            <p>
+                Songs must be lawfully acquired and meet
+                the applicable Live365 licensing and
+                metadata requirements before broadcast.
+            </p>
+        </article>
+
+        <article class="rules-card">
+            <h2>11. Request Tracking</h2>
+
+            <p>
+                Customers will be able to view verified
+                request statuses after the account and
+                tracking system is connected.
+            </p>
+
+            <p>
+                Status information must come from the
+                secure Jukebox Worker, not from unverified
+                URL parameters.
+            </p>
+        </article>
+
+        <article class="rules-card">
+            <h2>12. Station Approval</h2>
+
+            <p>
+                Boardwalk Skate Radio retains responsibility
+                for reviewing requests and determining
+                whether recordings are appropriate for
+                station programming.
+            </p>
+        </article>
+
+    </div>
+
+    <div class="rules-notice">
+
+        <strong>IMPORTANT LAUNCH NOTICE</strong>
+
+        <p>
+            These rules describe the proposed Jukebox
+            operating system. Final prices, fulfillment
+            commitments, cancellation rights, and refund
+            terms must be established before accepting
+            real payments.
+        </p>
+
+    </div>
+
+    <div class="rules-actions">
+
+        <a href="/jukebox/pages/search.html"
+           class="jb-btn jb-btn-primary">
+            SEARCH MUSIC
+        </a>
+
+        <a href="/jukebox/"
+           class="jb-btn jb-btn-secondary">
+            BACK TO JUKEBOX
+        </a>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer class="jb-footer">
+    <p>BOARDWALK SKATE RADIO</p>
+    <p>Keep It Simple. Keep It Rolling.</p>
+    <a href="/jukebox/">BACK TO JUKEBOX</a>
+</footer>
+
+</body>
+</html>
