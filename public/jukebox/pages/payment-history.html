@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08141d">
+
+    <title>Payment History | Boardwalk Jukebox</title>
+    <meta name="description" content="View your Boardwalk Jukebox payments, refunds, and song request transactions.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/jukebox/css/jukebox.css">
+    <script src="/jukebox/js/jukebox.js" defer></script>
+
+    <style>
+        .payment-page {
+            padding: 70px 0 100px;
+        }
+
+        .payment-heading h1 {
+            font-size: clamp(38px, 7vw, 75px);
+            line-height: 1.1;
+            font-weight: 900;
+        }
+
+        .payment-heading h1 span {
+            color: var(--jb-cyan);
+        }
+
+        .payment-heading p {
+            color: var(--jb-muted);
+            max-width: 750px;
+        }
+
+        .payment-stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            margin: 35px 0;
+        }
+
+        .payment-stat {
+            padding: 28px;
+            background: var(--jb-panel);
+            border: 1px solid var(--jb-border);
+            border-radius: 18px;
+        }
+
+        .payment-stat strong {
+            display: block;
+            color: var(--jb-green);
+            font-size: 36px;
+        }
+
+        .payment-stat span {
+            color: var(--jb-muted);
+            font-size: 13px;
+        }
+
+        .payment-panel {
+            padding: 30px;
+            margin-bottom: 25px;
+            background: var(--jb-panel);
+            border: 1px solid var(--jb-border);
+            border-radius: 20px;
+        }
+
+        .payment-panel h2 {
+            margin-top: 0;
+            color: var(--jb-cyan);
+        }
+
+        .payment-panel p {
+            color: var(--jb-muted);
+        }
+
+        .payment-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .payment-toolbar select,
+        .payment-toolbar input {
+            padding: 13px;
+            background: #08141d;
+            border: 1px solid var(--jb-border);
+            border-radius: 10px;
+            color: white;
+            font: inherit;
+        }
+
+        .payment-toolbar input {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .payment-table-wrap {
+            overflow-x: auto;
+        }
+
+        .payment-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        .payment-table th,
+        .payment-table td {
+            padding: 17px;
+            text-align: left;
+            border-bottom: 1px solid var(--jb-border);
+        }
+
+        .payment-table th {
+            color: var(--jb-green);
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+
+        .payment-table td {
+            color: var(--jb-muted);
+        }
+
+        .payment-badge {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            background: rgba(89,229,255,.1);
+            color: var(--jb-cyan);
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .payment-empty {
+            padding: 30px;
+            text-align: center;
+            color: var(--jb-muted);
+        }
+
+        .payment-notice {
+            padding: 25px;
+            background: rgba(89,229,255,.06);
+            border: 1px solid var(--jb-border);
+            border-radius: 14px;
+        }
+
+        #paymentHistoryStatus {
+            color: var(--jb-cyan);
+            min-height: 24px;
+        }
+
+        @media (max-width: 700px) {
+            .payment-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .payment-panel {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body data-page="payment-history">
+
+<header class="jb-header">
+    <a href="/jukebox/" class="jb-logo">
+        BOARDWALK <span>JUKEBOX</span>
+    </a>
+
+    <nav aria-label="Jukebox navigation">
+        <a href="/jukebox/">Home</a>
+        <a href="/jukebox/pages/requests.html">Requests</a>
+        <a href="/jukebox/pages/payment-history.html" aria-current="page">Payments</a>
+        <a href="/jukebox/pages/library.html">Library</a>
+        <a href="/">Radio</a>
+    </nav>
+</header>
+
+<main>
+
+<section class="payment-page">
+
+    <div class="payment-heading">
+        <span class="jb-eyebrow">YOUR JUKEBOX ACCOUNT</span>
+
+        <h1>PAYMENT <span>HISTORY</span></h1>
+
+        <p>
+            Review verified song request purchases,
+            payment confirmations, refunds, and
+            transaction history.
+        </p>
+    </div>
+
+    <section class="payment-stats">
+
+        <article class="payment-stat">
+            <strong id="paymentTotal">—</strong>
+            <span>Total Payments</span>
+        </article>
+
+        <article class="payment-stat">
+            <strong id="paymentSpent">—</strong>
+            <span>Total Paid</span>
+        </article>
+
+        <article class="payment-stat">
+            <strong id="paymentRefunded">—</strong>
+            <span>Total Refunded</span>
+        </article>
+
+    </section>
+
+    <section class="payment-panel">
+
+        <h2>YOUR TRANSACTIONS</h2>
+
+        <p>
+            Payments must be verified by the Jukebox Worker
+            before they appear in your history.
+        </p>
+
+        <div class="payment-toolbar">
+
+            <label for="paymentFilter" class="jb-sr-only">
+                Filter payments
+            </label>
+
+            <select id="paymentFilter" disabled>
+                <option value="all">All Payments</option>
+                <option value="paid">Completed</option>
+                <option value="pending">Pending</option>
+                <option value="refunded">Refunded</option>
+                <option value="failed">Failed</option>
+            </select>
+
+            <label for="paymentSearch" class="jb-sr-only">
+                Search transactions
+            </label>
+
+            <input
+                id="paymentSearch"
+                type="search"
+                placeholder="Search song or transaction..."
+                disabled>
+
+        </div>
+
+        <p id="paymentHistoryStatus" role="status" aria-live="polite">
+            Sign in to view your payment history.
+        </p>
+
+        <div class="payment-table-wrap">
+
+            <table class="payment-table">
+
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Song Request</th>
+                        <th>Amount</th>
+                        <th>Payment Provider</th>
+                        <th>Status</th>
+                        <th>Receipt</th>
+                    </tr>
+                </thead>
+
+                <tbody id="paymentHistoryRows">
+                    <tr>
+                        <td colspan="6" class="payment-empty">
+                            No payment records are available
+                            without account verification.
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <section class="payment-panel">
+
+        <h2>PAYMENT INFORMATION</h2>
+
+        <div class="payment-notice">
+
+            <p>
+                Boardwalk Jukebox plans to process song
+                request payments through Payhip.
+            </p>
+
+            <p>
+                Your payment information and transaction
+                status will be retrieved securely from
+                the connected payment system.
+            </p>
+
+            <p>
+                Refunds and payment disputes will follow
+                the published Jukebox purchase policy.
+            </p>
+
+            <p>
+                This page does not store credit card
+                numbers or payment credentials.
+            </p>
+
+        </div>
+
+    </section>
+
+    <a href="/jukebox/pages/requests.html"
+       class="jb-btn jb-btn-primary">
+        VIEW MY REQUESTS
+    </a>
+
+</section>
+
+</main>
+
+<footer class="jb-footer">
+    <p>BOARDWALK SKATE RADIO</p>
+    <p>Keep It Simple. Keep It Rolling.</p>
+    <a href="/jukebox/">BACK TO JUKEBOX</a>
+</footer>
+
+</body>
+</html>
