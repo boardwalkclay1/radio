@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08141d">
+
+    <title>Music Purchase Queue | Boardwalk Jukebox</title>
+    <meta name="robots" content="noindex,nofollow">
+
+    <link rel="stylesheet" href="/jukebox/css/jukebox.css">
+    <script src="/jukebox/js/jukebox.js" defer></script>
+
+    <style>
+        .queue-page {
+            padding: 70px 0 100px;
+        }
+
+        .queue-heading h1 {
+            font-size: clamp(38px, 7vw, 75px);
+            line-height: 1.1;
+            font-weight: 900;
+        }
+
+        .queue-heading h1 span {
+            color: var(--jb-cyan);
+        }
+
+        .queue-heading p {
+            color: var(--jb-muted);
+            max-width: 750px;
+        }
+
+        .queue-stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 15px;
+            margin: 35px 0;
+        }
+
+        .queue-stat {
+            padding: 25px;
+            background: var(--jb-panel);
+            border: 1px solid var(--jb-border);
+            border-radius: 16px;
+        }
+
+        .queue-stat strong {
+            display: block;
+            color: var(--jb-green);
+            font-size: 36px;
+        }
+
+        .queue-stat span {
+            color: var(--jb-muted);
+            font-size: 13px;
+        }
+
+        .queue-panel {
+            padding: 30px;
+            margin-bottom: 25px;
+            background: var(--jb-panel);
+            border: 1px solid var(--jb-border);
+            border-radius: 18px;
+        }
+
+        .queue-panel h2 {
+            margin-top: 0;
+            color: var(--jb-cyan);
+        }
+
+        .queue-panel p {
+            color: var(--jb-muted);
+        }
+
+        .queue-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .queue-toolbar select,
+        .queue-toolbar input {
+            padding: 13px;
+            border: 1px solid var(--jb-border);
+            border-radius: 10px;
+            background: #08141d;
+            color: white;
+            font: inherit;
+        }
+
+        .queue-toolbar input {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .queue-list {
+            display: grid;
+            gap: 18px;
+        }
+
+        .queue-empty {
+            padding: 35px;
+            background: #08141d;
+            border: 1px dashed var(--jb-border);
+            border-radius: 14px;
+            text-align: center;
+            color: var(--jb-muted);
+        }
+
+        .queue-workflow {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .queue-workflow article {
+            padding: 22px;
+            background: #08141d;
+            border: 1px solid var(--jb-border);
+            border-radius: 14px;
+        }
+
+        .queue-workflow b {
+            color: var(--jb-green);
+            font-size: 28px;
+        }
+
+        .queue-workflow h3 {
+            margin: 10px 0;
+        }
+
+        .queue-warning {
+            padding: 22px;
+            margin: 25px 0;
+            border: 1px solid #a78235;
+            border-radius: 14px;
+            background: rgba(255,211,107,.06);
+        }
+
+        .queue-warning strong {
+            color: #ffd36b;
+        }
+
+        .queue-warning p {
+            margin-bottom: 0;
+        }
+
+        #purchaseQueueStatus {
+            color: var(--jb-cyan);
+            min-height: 24px;
+        }
+
+        @media (max-width: 900px) {
+            .queue-stats,
+            .queue-workflow {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .queue-stats,
+            .queue-workflow {
+                grid-template-columns: 1fr;
+            }
+
+            .queue-panel {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body data-page="purchase-queue">
+
+<header class="jb-header">
+    <a href="/jukebox/" class="jb-logo">
+        BOARDWALK <span>JUKEBOX</span>
+    </a>
+
+    <nav aria-label="Jukebox administration">
+        <a href="/jukebox/pages/admin.html">Admin</a>
+        <a href="/jukebox/pages/purchase-queue.html" aria-current="page">Purchase Queue</a>
+        <a href="/jukebox/pages/add-song.html">Add Song</a>
+        <a href="/jukebox/pages/library.html">Library</a>
+        <a href="/">Radio</a>
+    </nav>
+</header>
+
+<main>
+
+<section class="queue-page">
+
+    <div class="queue-heading">
+        <span class="jb-eyebrow">ADMINISTRATOR MUSIC ACQUISITION</span>
+
+        <h1>PURCHASE <span>QUEUE</span></h1>
+
+        <p>
+            Review requested songs that aren't already
+            available in the station's library.
+            Confirm payment, locate the recording,
+            and approve acquisitions.
+        </p>
+    </div>
+
+    <div class="queue-warning" role="status">
+        <strong>ADMINISTRATOR ACCESS REQUIRED</strong>
+        <p>
+            Purchase details, customer information, and
+            approval actions require verified administrator
+            authorization through the Jukebox Worker.
+        </p>
+    </div>
+
+    <section class="queue-stats">
+
+        <article class="queue-stat">
+            <strong id="queuePending">—</strong>
+            <span>Awaiting Review</span>
+        </article>
+
+        <article class="queue-stat">
+            <strong id="queueApproved">—</strong>
+            <span>Approved Purchases</span>
+        </article>
+
+        <article class="queue-stat">
+            <strong id="queuePurchased">—</strong>
+            <span>Acquired Recordings</span>
+        </article>
+
+        <article class="queue-stat">
+            <strong id="queueUnavailable">—</strong>
+            <span>Unavailable Songs</span>
+        </article>
+
+    </section>
+
+    <section class="queue-panel">
+
+        <h2>SONGS AWAITING PURCHASE</h2>
+
+        <p>
+            The purchase queue will display verified requests,
+            catalog matches, acquisition costs, and iTunes
+            purchase links once the secure Worker is connected.
+        </p>
+
+        <div class="queue-toolbar">
+
+            <label for="queueFilter" class="jb-sr-only">
+                Filter purchase queue
+            </label>
+
+            <select id="queueFilter" disabled>
+                <option value="all">All Requests</option>
+                <option value="pending">Pending Review</option>
+                <option value="approved">Approved</option>
+                <option value="purchased">Purchased</option>
+                <option value="unavailable">Unavailable</option>
+            </select>
+
+            <label for="queueSearch" class="jb-sr-only">
+                Search purchase queue
+            </label>
+
+            <input
+                id="queueSearch"
+                type="search"
+                placeholder="Search song or artist..."
+                disabled>
+
+            <button id="refreshPurchaseQueue"
+                    type="button"
+                    class="jb-btn jb-btn-secondary"
+                    disabled>
+                REFRESH
+            </button>
+
+        </div>
+
+        <p id="purchaseQueueStatus" role="status" aria-live="polite">
+            Administrator authentication is required.
+        </p>
+
+        <div id="purchaseQueueList" class="queue-list">
+            <div class="queue-empty">
+                No purchase records are available without
+                administrator authorization.
+            </div>
+        </div>
+
+    </section>
+
+    <section class="queue-panel">
+
+        <h2>ACQUISITION WORKFLOW</h2>
+
+        <div class="queue-workflow">
+
+            <article>
+                <b>01</b>
+                <h3>Verify Payment</h3>
+                <p>Confirm the Payhip transaction belongs to the request.</p>
+            </article>
+
+            <article>
+                <b>02</b>
+                <h3>Review Recording</h3>
+                <p>Check the artist, title, version, and availability.</p>
+            </article>
+
+            <article>
+                <b>03</b>
+                <h3>Purchase on iTunes</h3>
+                <p>Complete an authorized purchase through your Apple Account.</p>
+            </article>
+
+            <article>
+                <b>04</b>
+                <h3>Add to Library</h3>
+                <p>Record acquisition details and approve for station use.</p>
+            </article>
+
+        </div>
+
+    </section>
+
+    <section class="queue-panel">
+
+        <h2>MANUAL PURCHASE CONTROL</h2>
+
+        <p>
+            Automatic iTunes purchasing is not enabled.
+            Every acquisition must be confirmed before
+            the recording is marked as purchased.
+        </p>
+
+        <a href="/jukebox/pages/add-song.html"
+           class="jb-btn jb-btn-primary">
+            REGISTER PURCHASED SONG
+        </a>
+
+        <a href="/jukebox/pages/admin.html"
+           class="jb-btn jb-btn-secondary">
+            RETURN TO ADMIN
+        </a>
+
+    </section>
+
+</section>
+
+</main>
+
+<footer class="jb-footer">
+    <p>BOARDWALK SKATE RADIO</p>
+    <p>Keep It Simple. Keep It Rolling.</p>
+    <a href="/jukebox/">BACK TO JUKEBOX</a>
+</footer>
+
+</body>
+</html>
