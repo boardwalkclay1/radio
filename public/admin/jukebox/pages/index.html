@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08141d">
+
+    <title>Jukebox Administration | Boardwalk Skate Radio</title>
+
+    <meta name="robots" content="noindex,nofollow">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="/jukebox/css/jukebox.css">
+
+    <style>
+        .admin-heading {
+            padding: 70px 0 40px;
+        }
+
+        .admin-heading h1 {
+            font-size: clamp(38px, 7vw, 75px);
+            line-height: 1.1;
+            font-weight: 900;
+        }
+
+        .admin-heading h1 span {
+            color: var(--jb-cyan);
+        }
+
+        .admin-heading p {
+            color: var(--jb-muted);
+            max-width: 800px;
+        }
+
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .admin-stat {
+            padding: 25px;
+            background: var(--jb-panel);
+            border: 1px solid var(--jb-border);
+            border-radius: 16px;
+        }
+
+        .admin-stat strong {
+            display: block;
+            color: var(--jb-green);
+            font-size: 36px;
+        }
+
+        .admin-stat span {
+            color: var(--jb-muted);
+            font-size: 13px;
+        }
+
+        .admin-panel {
+            padding: 30px;
+            margin-bottom: 25px;
+            background: var(--jb-panel);
+            border: 1px solid var(--jb-border);
+            border-radius: 18px;
+        }
+
+        .admin-panel h2 {
+            margin-top: 0;
+            color: var(--jb-cyan);
+        }
+
+        .admin-panel p {
+            color: var(--jb-muted);
+        }
+
+        .admin-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .admin-toolbar button {
+            border: 1px solid var(--jb-border);
+            border-radius: 10px;
+            padding: 12px 18px;
+            background: var(--jb-panel-light);
+            color: white;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .admin-toolbar button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        .admin-list {
+            display: grid;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .admin-placeholder {
+            padding: 25px;
+            background: #08141d;
+            border: 1px dashed var(--jb-border);
+            border-radius: 12px;
+            color: var(--jb-muted);
+        }
+
+        .admin-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .admin-warning {
+            margin-bottom: 35px;
+            padding: 22px;
+            border: 1px solid #a78235;
+            background: rgba(255, 211, 107, .07);
+            border-radius: 13px;
+        }
+
+        .admin-warning strong {
+            color: #ffd36b;
+        }
+
+        .admin-warning p {
+            color: var(--jb-muted);
+            margin-bottom: 0;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .admin-actions .jb-btn:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 900px) {
+            .admin-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .admin-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .admin-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-panel {
+                padding: 20px;
+            }
+        }
+    </style>
+
+    <script src="/jukebox/js/jukebox.js" defer></script>
+</head>
+
+<body data-page="admin">
+
+<header class="jb-header">
+    <a href="/jukebox/" class="jb-logo">
+        BOARDWALK <span>JUKEBOX</span>
+    </a>
+
+    <nav aria-label="Jukebox navigation">
+        <a href="/jukebox/">Jukebox</a>
+        <a href="/jukebox/pages/requests.html">Requests</a>
+        <a href="/jukebox/pages/library.html">Library</a>
+        <a href="/">Radio</a>
+    </nav>
+</header>
+
+<main>
+
+    <section class="admin-heading">
+        <span class="jb-eyebrow">BOARDWALK SKATE RADIO</span>
+
+        <h1>JUKEBOX <span>ADMIN</span></h1>
+
+        <p>
+            Review paid requests, approve music acquisitions,
+            manage your station library, and monitor request
+            fulfillment.
+        </p>
+    </section>
+
+    <div class="admin-warning" role="status">
+        <strong>ADMINISTRATOR ACCESS REQUIRED</strong>
+        <p>
+            This interface must be protected by server-side
+            authentication and authorization before private
+            requests, customer information, or administrative
+            actions are enabled.
+        </p>
+    </div>
+
+    <section class="admin-stats" aria-label="Jukebox administration statistics">
+
+        <article class="admin-stat">
+            <strong id="adminPending">—</strong>
+            <span>Pending Reviews</span>
+        </article>
+
+        <article class="admin-stat">
+            <strong id="adminPurchases">—</strong>
+            <span>Awaiting Purchase</span>
+        </article>
+
+        <article class="admin-stat">
+            <strong id="adminApproved">—</strong>
+            <span>Approved Requests</span>
+        </article>
+
+        <article class="admin-stat">
+            <strong id="adminRevenue">—</strong>
+            <span>Verified Request Revenue</span>
+        </article>
+
+    </section>
+
+    <section class="admin-panel">
+
+        <h2>REQUEST MANAGEMENT</h2>
+
+        <p>
+            Review incoming paid song requests, verify their
+            status, and decide whether a recording can enter
+            the station's scheduling process.
+        </p>
+
+        <div class="admin-toolbar">
+            <button type="button" disabled>ALL REQUESTS</button>
+            <button type="button" disabled>PENDING REVIEW</button>
+            <button type="button" disabled>APPROVED</button>
+            <button type="button" disabled>REJECTED</button>
+        </div>
+
+        <div id="adminRequests" class="admin-list" aria-live="polite">
+            <div class="admin-placeholder">
+                Administrator authentication is required.
+            </div>
+        </div>
+
+    </section>
+
+    <div class="admin-grid">
+
+        <section class="admin-panel">
+
+            <h2>SONGS AWAITING PURCHASE</h2>
+
+            <p>
+                Review requested recordings not yet in the
+                Boardwalk music library.
+            </p>
+
+            <div id="adminPurchaseQueue" class="admin-list">
+                <div class="admin-placeholder">
+                    Purchase requests will appear after
+                    verified payment and administrator review.
+                </div>
+            </div>
+
+            <div class="admin-actions">
+                <button type="button"
+                        class="jb-btn jb-btn-primary"
+                        disabled>
+                    REVIEW PURCHASES
+                </button>
+            </div>
+
+        </section>
+
+        <section class="admin-panel">
+
+            <h2>LIBRARY MANAGEMENT</h2>
+
+            <p>
+                Maintain purchased recordings, acquisition
+                records, metadata, and broadcast eligibility.
+            </p>
+
+            <div id="adminLibrary" class="admin-list">
+                <div class="admin-placeholder">
+                    Music library management will become
+                    available after authentication.
+                </div>
+            </div>
+
+            <div class="admin-actions">
+                <button type="button"
+                        class="jb-btn jb-btn-secondary"
+                        disabled>
+                    ADD RECORDING
+                </button>
+            </div>
+
+        </section>
+
+        <section class="admin-panel">
+
+            <h2>PAYMENT MONITORING</h2>
+
+            <p>
+                Track Payhip payment confirmations, refunds,
+                and request fulfillment status.
+            </p>
+
+            <div id="adminPayments" class="admin-list">
+                <div class="admin-placeholder">
+                    No private payment records are displayed
+                    without administrator authorization.
+                </div>
+            </div>
+
+        </section>
+
+        <section class="admin-panel">
+
+            <h2>STATION SCHEDULING</h2>
+
+            <p>
+                Review approved requests before scheduling
+                them through the station's broadcasting workflow.
+            </p>
+
+            <div id="adminSchedule" class="admin-list">
+                <div class="admin-placeholder">
+                    Scheduling controls are not connected yet.
+                </div>
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+<footer class="jb-footer">
+    <p>BOARDWALK SKATE RADIO</p>
+    <p>Keep It Simple. Keep It Rolling.</p>
+    <a href="/jukebox/">BACK TO JUKEBOX</a>
+</footer>
+
+</body>
+</html>
