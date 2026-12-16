@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08141d">
+
+    <title>Request Details | Boardwalk Jukebox</title>
+
+    <meta name="description"
+          content="View the details and progress of your Boardwalk Skate Radio song request.">
+
+    <link rel="stylesheet" href="/jukebox/css/jukebox.css">
+    <script src="/jukebox/js/jukebox.js" defer></script>
+
+    <style>
+        .details-page {
+            max-width: 1050px;
+            margin: auto;
+            padding: 70px 0 100px;
+        }
+
+        .details-heading h1 {
+            font-size: clamp(38px, 7vw, 75px);
+            line-height: 1.1;
+            font-weight: 900;
+        }
+
+        .details-heading h1 span {
+            color: var(--jb-cyan);
+        }
+
+        .details-heading p {
+            color: var(--jb-muted);
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        .details-panel {
+            padding: 30px;
+            background: var(--jb-panel);
+            border: 1px solid var(--jb-border);
+            border-radius: 20px;
+            margin-bottom: 25px;
+        }
+
+        .details-panel h2 {
+            margin-top: 0;
+            color: var(--jb-cyan);
+        }
+
+        .details-song {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            padding: 20px;
+            background: #08141d;
+            border-radius: 14px;
+        }
+
+        .details-artwork {
+            width: 115px;
+            height: 115px;
+            flex-shrink: 0;
+            background: #173244;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            color: var(--jb-cyan);
+            font-size: 45px;
+            overflow: hidden;
+        }
+
+        .details-artwork img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .details-song h3 {
+            margin: 0 0 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .details-song p {
+            color: var(--jb-muted);
+            margin: 4px 0;
+        }
+
+        .details-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--jb-border);
+        }
+
+        .details-row span {
+            color: var(--jb-muted);
+        }
+
+        .details-row strong {
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .details-status {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 25px;
+            background: rgba(89,229,255,.1);
+            color: var(--jb-cyan);
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .details-timeline {
+            display: grid;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .details-timeline article {
+            display: flex;
+            gap: 15px;
+            padding: 18px;
+            background: #08141d;
+            border: 1px solid var(--jb-border);
+            border-radius: 12px;
+        }
+
+        .details-timeline article b {
+            color: var(--jb-green);
+            font-size: 22px;
+        }
+
+        .details-timeline h3 {
+            margin: 0;
+        }
+
+        .details-timeline p {
+            margin: 5px 0;
+            color: var(--jb-muted);
+            font-size: 14px;
+        }
+
+        .details-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        #requestDetailsStatus {
+            color: var(--jb-cyan);
+            min-height: 24px;
+        }
+
+        @media (max-width: 800px) {
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .details-panel {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .details-song {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .details-row {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .details-row strong {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+
+<body data-page="request-details">
+
+<header class="jb-header">
+    <a href="/jukebox/" class="jb-logo">
+        BOARDWALK <span>JUKEBOX</span>
+    </a>
+
+    <nav aria-label="Jukebox navigation">
+        <a href="/jukebox/">Home</a>
+        <a href="/jukebox/pages/search.html">Search</a>
+        <a href="/jukebox/pages/requests.html">Requests</a>
+        <a href="/jukebox/pages/library.html">Library</a>
+        <a href="/">Radio</a>
+    </nav>
+</header>
+
+<main>
+
+<section class="details-page">
+
+    <div class="details-heading">
+        <span class="jb-eyebrow">YOUR JUKEBOX REQUEST</span>
+        <h1>REQUEST <span>DETAILS</span></h1>
+        <p>Review your selected recording and its fulfillment progress.</p>
+    </div>
+
+    <p id="requestDetailsStatus" role="status" aria-live="polite">
+        Sign in to view your verified request details.
+    </p>
+
+    <div class="details-grid">
+
+        <div>
+
+            <section class="details-panel">
+                <h2>SELECTED RECORDING</h2>
+
+                <div class="details-song">
+                    <div id="detailsArtwork" class="details-artwork">
+                        ♫
+                    </div>
+
+                    <div>
+                        <h3 id="detailsSongTitle">Not available</h3>
+                        <p id="detailsArtist">Artist not available</p>
+                        <p id="detailsAlbum">Album not available</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="details-panel">
+                <h2>REQUEST PROGRESS</h2>
+
+                <span id="detailsStatusBadge" class="details-status">
+                    NOT VERIFIED
+                </span>
+
+                <div id="detailsTimeline" class="details-timeline">
+
+                    <article>
+                        <b>01</b>
+                        <div>
+                            <h3>Song Selection</h3>
+                            <p>A recording is selected for a request.</p>
+                        </div>
+                    </article>
+
+                    <article>
+                        <b>02</b>
+                        <div>
+                            <h3>Payment Verification</h3>
+                            <p>Payhip confirms the transaction to the Worker.</p>
+                        </div>
+                    </article>
+
+                    <article>
+                        <b>03</b>
+                        <div>
+                            <h3>Station Review</h3>
+                            <p>The station checks availability and eligibility.</p>
+                        </div>
+                    </article>
+
+                    <article>
+                        <b>04</b>
+                        <div>
+                            <h3>Fulfillment</h3>
+                            <p>The request is scheduled or otherwise resolved.</p>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+
+        </div>
+
+        <aside>
+
+            <section class="details-panel">
+                <h2>REQUEST INFORMATION</h2>
+
+                <div class="details-row">
+                    <span>Request ID</span>
+                    <strong id="detailsRequestId">—</strong>
+                </div>
+
+                <div class="details-row">
+                    <span>Request Type</span>
+                    <strong id="detailsRequestType">—</strong>
+                </div>
+
+                <div class="details-row">
+                    <span>Submitted</span>
+                    <strong id="detailsSubmitted">—</strong>
+                </div>
+
+                <div class="details-row">
+                    <span>Payment Status</span>
+                    <strong id="detailsPayment">Unverified</strong>
+                </div>
+
+                <div class="details-row">
+                    <span>Acquisition Status</span>
+                    <strong id="detailsAcquisition">Not confirmed</strong>
+                </div>
+
+                <div class="details-row">
+                    <span>Scheduling Status</span>
+                    <strong id="detailsScheduling">Not scheduled</strong>
+                </div>
+            </section>
+
+            <section class="details-panel">
+                <h2>NEED HELP?</h2>
+
+                <p>
+                    Request details must be retrieved securely
+                    from your account. A URL alone does not
+                    authorize access to customer information.
+                </p>
+
+                <div class="details-actions">
+                    <a href="/jukebox/pages/requests.html"
+                       class="jb-btn jb-btn-primary">
+                        MY REQUESTS
+                    </a>
+
+                    <a href="/jukebox/pages/search.html"
+                       class="jb-btn jb-btn-secondary">
+                        NEW REQUEST
+                    </a>
+                </div>
+            </section>
+
+        </aside>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer class="jb-footer">
+    <p>BOARDWALK SKATE RADIO</p>
+    <p>Keep It Simple. Keep It Rolling.</p>
+    <a href="/jukebox/">BACK TO JUKEBOX</a>
+</footer>
+
+</body>
+</html>
