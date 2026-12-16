@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08141d">
+
+    <title>Search Music | Boardwalk Jukebox</title>
+
+    <meta
+        name="description"
+        content="Search the music catalog and request your favorite songs on Boardwalk Skate Radio."
+    >
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="/jukebox/css/jukebox.css">
+
+    <style>
+        .search-page-hero {
+            padding: 80px 0 45px;
+            text-align: center;
+        }
+
+        .search-page-hero h1 {
+            margin: 15px 0;
+            font-size: clamp(40px, 7vw, 85px);
+            font-weight: 900;
+            line-height: 1.1;
+        }
+
+        .search-page-hero h1 span {
+            color: var(--jb-cyan);
+        }
+
+        .search-page-hero p {
+            max-width: 700px;
+            margin: 20px auto;
+            color: var(--jb-muted);
+            font-size: 18px;
+        }
+
+        .search-page-content {
+            padding-bottom: 90px;
+        }
+
+        .search-page-content .jb-search {
+            max-width: 950px;
+            margin: 0 auto;
+        }
+
+        .search-page-content .jb-status {
+            text-align: center;
+        }
+
+        .search-info {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            margin: 60px 0;
+        }
+
+        .search-info-card {
+            padding: 28px;
+            background: var(--jb-panel);
+            border: 1px solid var(--jb-border);
+            border-radius: 18px;
+        }
+
+        .search-info-card h3 {
+            margin-top: 0;
+            color: var(--jb-green);
+        }
+
+        .search-info-card p {
+            color: var(--jb-muted);
+        }
+
+        .search-notice {
+            margin: 40px 0;
+            padding: 25px;
+            background: rgba(89, 229, 255, .06);
+            border: 1px solid var(--jb-border);
+            border-radius: 15px;
+        }
+
+        .search-notice h2 {
+            color: var(--jb-cyan);
+        }
+
+        .search-notice p {
+            color: var(--jb-muted);
+        }
+
+        @media (max-width: 768px) {
+            .search-info {
+                grid-template-columns: 1fr;
+            }
+
+            .search-page-hero {
+                padding: 55px 0 30px;
+            }
+        }
+    </style>
+
+    <script src="/jukebox/js/jukebox.js" defer></script>
+
+</head>
+
+<body data-page="search">
+
+<header class="jb-header">
+
+    <a href="/jukebox/" class="jb-logo">
+        BOARDWALK <span>JUKEBOX</span>
+    </a>
+
+    <nav aria-label="Jukebox navigation">
+        <a href="/jukebox/">Home</a>
+        <a href="/jukebox/pages/search.html" aria-current="page">Search</a>
+        <a href="/jukebox/pages/requests.html">Requests</a>
+        <a href="/jukebox/pages/library.html">Library</a>
+        <a href="/">Radio</a>
+    </nav>
+
+</header>
+
+<main>
+
+    <section class="search-page-hero">
+
+        <span class="jb-eyebrow">
+            BOARDWALK SKATE RADIO
+        </span>
+
+        <h1>
+            FIND YOUR <span>SONG</span>
+        </h1>
+
+        <p>
+            Search for the music you love.
+
+            Discover songs, albums, and artists,
+            then select the recording you want
+            to request on Boardwalk Skate Radio.
+        </p>
+
+    </section>
+
+    <section class="search-page-content">
+
+        <form id="jukeboxSearchForm" class="jb-search">
+
+            <label for="jukeboxSearch" class="jb-sr-only">
+                Search music
+            </label>
+
+            <input
+                id="jukeboxSearch"
+                type="search"
+                name="query"
+                placeholder="Enter song title, artist, or album..."
+                minlength="2"
+                maxlength="100"
+                autocomplete="off"
+                required
+            >
+
+            <button type="submit" class="jb-btn jb-btn-primary">
+                SEARCH MUSIC
+            </button>
+
+        </form>
+
+        <p
+            id="searchStatus"
+            class="jb-status"
+            role="status"
+            aria-live="polite">
+            Enter a song title or artist to begin.
+        </p>
+
+        <div
+            id="searchResults"
+            class="jb-song-grid"
+            aria-label="Music search results">
+        </div>
+
+        <div class="search-info">
+
+            <article class="search-info-card">
+                <h3>SEARCH THE CATALOG</h3>
+
+                <p>
+                    Look up recordings by song title,
+                    artist name, or album.
+                </p>
+            </article>
+
+            <article class="search-info-card">
+                <h3>SELECT YOUR RECORDING</h3>
+
+                <p>
+                    Choose the correct song and artist
+                    before continuing to the request page.
+                </p>
+            </article>
+
+            <article class="search-info-card">
+                <h3>REQUEST YOUR SONG</h3>
+
+                <p>
+                    Submit your selection for review
+                    and payment when checkout becomes available.
+                </p>
+            </article>
+
+        </div>
+
+        <section class="search-notice">
+
+            <h2>Can't Find Your Song?</h2>
+
+            <p>
+                Some recordings may not appear in the
+                available catalog.
+
+                Search using the exact artist name,
+                song title, or album to improve your results.
+            </p>
+
+            <p>
+                Song availability, acquisition, and broadcast
+                scheduling are subject to station approval.
+            </p>
+
+        </section>
+
+    </section>
+
+</main>
+
+<footer class="jb-footer">
+
+    <p>BOARDWALK SKATE RADIO</p>
+
+    <p>Keep It Simple. Keep It Rolling.</p>
+
+    <a href="/jukebox/">
+        BACK TO JUKEBOX
+    </a>
+
+</footer>
+
+</body>
+</html>
