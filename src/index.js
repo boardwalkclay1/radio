@@ -4,6 +4,7 @@
 ============================================ */
 
 import bidWars from "./modules/bid-wars.js";
+import jukebox from "./modules/jukebox.js";
 
 export default {
     async fetch(request, env, ctx) {
@@ -22,6 +23,17 @@ export default {
         }
 
         // =====================================
+        // JUKEBOX API
+        // =====================================
+
+        if (
+            path === "/api/jukebox" ||
+            path.startsWith("/api/jukebox/")
+        ) {
+            return jukebox.fetch(request, env, ctx);
+        }
+
+        // =====================================
         // OTHER API ROUTES
         // =====================================
 
@@ -34,7 +46,8 @@ export default {
                 {
                     status: 404,
                     headers: {
-                        "Cache-Control": "no-store"
+                        "Cache-Control": "no-store",
+                        "X-Content-Type-Options": "nosniff"
                     }
                 }
             );
