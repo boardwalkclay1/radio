@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08141d">
+
+    <title>Add Song | Boardwalk Jukebox</title>
+    <meta name="robots" content="noindex,nofollow">
+
+    <link rel="stylesheet" href="/jukebox/css/jukebox.css">
+    <script src="/jukebox/js/jukebox.js" defer></script>
+
+    <style>
+        .add-song-page {
+            padding: 70px 0 100px;
+        }
+
+        .add-song-heading h1 {
+            font-size: clamp(38px, 7vw, 75px);
+            font-weight: 900;
+            line-height: 1.1;
+        }
+
+        .add-song-heading h1 span {
+            color: var(--jb-cyan);
+        }
+
+        .add-song-heading p {
+            color: var(--jb-muted);
+            max-width: 750px;
+        }
+
+        .add-song-layout {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 25px;
+            margin-top: 35px;
+            align-items: start;
+        }
+
+        .add-song-panel {
+            padding: 30px;
+            background: var(--jb-panel);
+            border: 1px solid var(--jb-border);
+            border-radius: 20px;
+        }
+
+        .add-song-panel h2 {
+            margin-top: 0;
+            color: var(--jb-cyan);
+        }
+
+        .add-song-panel p {
+            color: var(--jb-muted);
+        }
+
+        .add-song-field {
+            display: grid;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .add-song-field label {
+            font-weight: 700;
+        }
+
+        .add-song-field input,
+        .add-song-field select,
+        .add-song-field textarea {
+            width: 100%;
+            padding: 14px;
+            background: #08141d;
+            border: 1px solid var(--jb-border);
+            border-radius: 10px;
+            color: white;
+            font: inherit;
+        }
+
+        .add-song-field small {
+            color: var(--jb-muted);
+        }
+
+        .add-song-field input[type="checkbox"] {
+            width: auto;
+            accent-color: var(--jb-green);
+        }
+
+        .add-song-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .add-song-check {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            padding: 20px;
+            background: #08141d;
+            border: 1px solid var(--jb-border);
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .add-song-check label {
+            color: var(--jb-muted);
+        }
+
+        .add-song-preview {
+            padding: 20px;
+            background: #08141d;
+            border: 1px solid var(--jb-border);
+            border-radius: 14px;
+        }
+
+        .add-song-artwork {
+            display: grid;
+            place-items: center;
+            width: 100%;
+            aspect-ratio: 1;
+            max-height: 320px;
+            background: #173244;
+            border-radius: 12px;
+            color: var(--jb-cyan);
+            font-size: 100px;
+            overflow: hidden;
+        }
+
+        .add-song-artwork img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .add-song-preview h3 {
+            font-size: 25px;
+            overflow-wrap: anywhere;
+        }
+
+        .add-song-preview p {
+            color: var(--jb-muted);
+            overflow-wrap: anywhere;
+        }
+
+        .add-song-badge {
+            display: inline-block;
+            padding: 7px 12px;
+            background: rgba(183,255,104,.1);
+            color: var(--jb-green);
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .add-song-notice {
+            margin-top: 25px;
+            padding: 20px;
+            background: rgba(89,229,255,.06);
+            border: 1px solid var(--jb-border);
+            border-radius: 12px;
+        }
+
+        #addSongStatus {
+            min-height: 25px;
+            color: var(--jb-cyan);
+        }
+
+        .add-song-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .add-song-actions button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 850px) {
+            .add-song-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .add-song-row {
+                grid-template-columns: 1fr;
+            }
+
+            .add-song-panel {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body data-page="add-song">
+
+<header class="jb-header">
+    <a href="/jukebox/" class="jb-logo">
+        BOARDWALK <span>JUKEBOX</span>
+    </a>
+
+    <nav aria-label="Jukebox administration">
+        <a href="/jukebox/pages/admin.html">Admin</a>
+        <a href="/jukebox/pages/purchase-queue.html">Purchase Queue</a>
+        <a href="/jukebox/pages/add-song.html" aria-current="page">Add Song</a>
+        <a href="/jukebox/pages/library.html">Library</a>
+        <a href="/">Radio</a>
+    </nav>
+</header>
+
+<main>
+
+<section class="add-song-page">
+
+    <div class="add-song-heading">
+        <span class="jb-eyebrow">ADMINISTRATOR MUSIC LIBRARY</span>
+
+        <h1>ADD A <span>SONG</span></h1>
+
+        <p>
+            Register an acquired recording, maintain accurate
+            metadata, and document its purchase before
+            approving it for the station library.
+        </p>
+    </div>
+
+    <div class="add-song-layout">
+
+        <section class="add-song-panel">
+
+            <h2>RECORDING INFORMATION</h2>
+
+            <form id="addSongForm">
+
+                <div class="add-song-field">
+                    <label for="songTitle">Song Title *</label>
+                    <input id="songTitle"
+                           name="title"
+                           type="text"
+                           maxlength="200"
+                           required>
+                </div>
+
+                <div class="add-song-field">
+                    <label for="songArtist">Artist *</label>
+                    <input id="songArtist"
+                           name="artist"
+                           type="text"
+                           maxlength="200"
+                           required>
+                </div>
+
+                <div class="add-song-field">
+                    <label for="songAlbum">Album</label>
+                    <input id="songAlbum"
+                           name="album"
+                           type="text"
+                           maxlength="200">
+                </div>
+
+                <div class="add-song-row">
+
+                    <div class="add-song-field">
+                        <label for="songGenre">Genre</label>
+                        <input id="songGenre"
+                               name="genre"
+                               type="text"
+                               maxlength="100">
+                    </div>
+
+                    <div class="add-song-field">
+                        <label for="songYear">Release Year</label>
+                        <input id="songYear"
+                               name="year"
+                               type="number"
+                               min="1900"
+                               max="2100">
+                    </div>
+
+                </div>
+
+                <div class="add-song-row">
+
+                    <div class="add-song-field">
+                        <label for="songTrackId">iTunes Track ID</label>
+                        <input id="songTrackId"
+                               name="trackId"
+                               type="text"
+                               maxlength="50">
+                    </div>
+
+                    <div class="add-song-field">
+                        <label for="songISRC">ISRC</label>
+                        <input id="songISRC"
+                               name="isrc"
+                               type="text"
+                               maxlength="20">
+                    </div>
+
+                </div>
+
+                <div class="add-song-field">
+                    <label for="songArtwork">Artwork URL</label>
+                    <input id="songArtwork"
+                           name="artwork"
+                           type="url"
+                           placeholder="https://">
+                </div>
+
+                <div class="add-song-field">
+                    <label for="songPurchaseURL">Purchase Source URL</label>
+                    <input id="songPurchaseURL"
+                           name="purchaseUrl"
+                           type="url"
+                           placeholder="https://">
+                </div>
+
+                <div class="add-song-row">
+
+                    <div class="add-song-field">
+                        <label for="songPurchasePrice">Purchase Price (USD)</label>
+                        <input id="songPurchasePrice"
+                               name="purchasePrice"
+                               type="number"
+                               min="0"
+                               step="0.01">
+                    </div>
+
+                    <div class="add-song-field">
+                        <label for="songPurchaseDate">Purchase Date</label>
+                        <input id="songPurchaseDate"
+                               name="purchaseDate"
+                               type="date">
+                    </div>
+
+                </div>
+
+                <div class="add-song-field">
+                    <label for="songFileLocation">Audio File Location</label>
+                    <input id="songFileLocation"
+                           name="fileLocation"
+                           type="text"
+                           maxlength="500"
+                           placeholder="Private library reference">
+                    <small>
+                        Store a private file reference, not a public
+                        download link to copyrighted audio.
+                    </small>
+                </div>
+
+                <div class="add-song-field">
+                    <label for="songStatus">Library Status</label>
+
+                    <select id="songStatus" name="status">
+                        <option value="pending">Pending Review</option>
+                        <option value="acquired">Acquired</option>
+                        <option value="approved">Approved for Station</option>
+                        <option value="unavailable">Unavailable</option>
+                    </select>
+                </div>
+
+                <div class="add-song-field">
+                    <label for="songNotes">Acquisition Notes</label>
+                    <textarea id="songNotes"
+                              name="notes"
+                              rows="5"
+                              maxlength="1000"
+                              placeholder="Purchase receipt, version, metadata, or licensing notes..."></textarea>
+                </div>
+
+                <div class="add-song-check">
+                    <input type="checkbox"
+                           id="songOwnershipConfirmed"
+                           name="ownershipConfirmed"
+                           required>
+
+                    <label for="songOwnershipConfirmed">
+                        I confirm that the acquisition information is
+                        accurate and that this recording has been
+                        lawfully obtained or appropriately licensed.
+                    </label>
+                </div>
+
+                <div class="add-song-actions">
+
+                    <button type="button"
+                            id="previewSong"
+                            class="jb-btn jb-btn-secondary">
+                        PREVIEW DETAILS
+                    </button>
+
+                    <button type="submit"
+                            id="saveSong"
+                            class="jb-btn jb-btn-primary"
+                            disabled>
+                        SAVE SONG (ADMIN CONNECTION REQUIRED)
+                    </button>
+
+                </div>
+
+                <p id="addSongStatus" role="status" aria-live="polite">
+                    Administrator authentication and the secure
+                    library API are required before saving.
+                </p>
+
+            </form>
+
+        </section>
+
+        <aside>
+
+            <section class="add-song-panel">
+
+                <h2>LIBRARY PREVIEW</h2>
+
+                <div class="add-song-preview">
+
+                    <div id="addSongArtworkPreview" class="add-song-artwork">
+                        ♫
+                    </div>
+
+                    <h3 id="addSongTitlePreview">SONG TITLE</h3>
+
+                    <p id="addSongArtistPreview">Artist Name</p>
+
+                    <p id="addSongAlbumPreview">Album</p>
+
+                    <span id="addSongStatusPreview" class="add-song-badge">
+                        PENDING REVIEW
+                    </span>
+
+                </div>
+
+                <div class="add-song-notice">
+
+                    <h3>LIBRARY REQUIREMENTS</h3>
+
+                    <p>
+                        Verify the recording title, artist, album,
+                        acquisition source, and correct audio version.
+                    </p>
+
+                    <p>
+                        Accurate music metadata is important for
+                        station royalty reporting and programming.
+                    </p>
+
+                    <p>
+                        Registering a song does not automatically
+                        upload it to Live365 or schedule it for airplay.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <a href="/jukebox/pages/purchase-queue.html"
+               class="jb-btn jb-btn-secondary">
+                BACK TO PURCHASE QUEUE
+            </a>
+
+        </aside>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer class="jb-footer">
+    <p>BOARDWALK SKATE RADIO</p>
+    <p>Keep It Simple. Keep It Rolling.</p>
+    <a href="/jukebox/">BACK TO JUKEBOX</a>
+</footer>
+
+</body>
+</html>
