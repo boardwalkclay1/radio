@@ -1,6 +1,6 @@
 /* ============================================
    BOARDWALK SKATE RADIO
-   BID WARS API MODULE
+   BID WARS WORKER MODULE
 ============================================ */
 
 const API = "/api/bid-wars";
@@ -34,6 +34,14 @@ function fail(message, status = 400) {
         success: false,
         error: message
     }, status);
+}
+
+/* ============================================
+   DATABASE CONNECTION
+============================================ */
+
+function getDB(env) {
+    return env.db_boardwalk || null;
 }
 
 /* ============================================
@@ -82,7 +90,7 @@ function getDuration(rank) {
 }
 
 /* ============================================
-   DEFAULT POSITION DATA
+   DEFAULT POSITIONS
 ============================================ */
 
 function createDefaultPositions() {
@@ -119,7 +127,7 @@ function validRank(rank) {
     return (
         Number.isInteger(rank) &&
         rank >= 1 &&
-        rank <= 30
+        rank <= CONFIG.totalPositions
     );
 }
 
@@ -137,8 +145,13 @@ function normalizePosition(row) {
         throw new Error("Invalid position rank");
     }
 
-    const startingPrice = Number(row.starting_price);
-    const duration = Number(row.duration_days);
+    const startingPrice = Number(
+        row.starting_price ?? getStartingPrice(rank)
+    );
+
+    const duration = Number(
+        row.duration_days ?? getDuration(rank)
+    );
 
     if (
         !Number.isFinite(startingPrice) ||
@@ -166,7 +179,6 @@ function normalizePosition(row) {
 
     return {
         rank,
-
         starting_price: startingPrice,
         duration_days: duration,
 
@@ -185,25 +197,16 @@ function normalizePosition(row) {
 }
 
 /* ============================================
-   DATABASE CONNECTION
-============================================ */
-
-function getDB(env) {
-    return env.DB || null;
-}
-
-/* ============================================
-   HEALTH
+   HEALTH ENDPOINT
 ============================================ */
 
 function health(env) {
     return json({
         success: true,
-
         service: "Boardwalk Bid Wars",
         status: "online",
 
-        total_positions: CONFIG.totalPositions,
+        positions: CONFIG.totalPositions,
 
         database_connected: Boolean(getDB(env)),
 
@@ -217,7 +220,7 @@ function health(env) {
 }
 
 /* ============================================
-   ALL 30 POSITIONS
+   ALL ADVERTISING POSITIONS
 ============================================ */
 
 async function getPositions(env) {
@@ -249,7 +252,7 @@ async function getPositions(env) {
 
         const rows = result.results || [];
 
-        if (rows.length !== 30) {
+        if (rows.length !== CONFIG.totalPositions) {
             return fail(
                 "Database must contain exactly 30 positions",
                 503
@@ -262,7 +265,7 @@ async function getPositions(env) {
             positions.map(position => position.rank)
         );
 
-        if (ranks.size !== 30) {
+        if (ranks.size !== CONFIG.totalPositions) {
             return fail(
                 "Duplicate advertising positions",
                 503
@@ -413,14 +416,16 @@ function calculateDistribution(amount, eligible = true) {
 
     return {
         purchase_amount: cents / 100,
-
         platform_share: platformCents / 100,
         holder_reward: rewardCents / 100,
-
         eligible,
         currency: "USD"
     };
 }
+
+/* ============================================
+   PUBLIC REWARD ESTIMATE
+============================================ */
 
 function rewardEstimate(url) {
     const rawAmount = url.searchParams.get("amount");
@@ -465,7 +470,7 @@ function advertiserDashboard() {
 }
 
 /* ============================================
-   MAIN BID WARS ROUTER
+   MAIN BID WARS MODULE ROUTER
 ============================================ */
 
 const bidWars = {
@@ -475,9 +480,14 @@ const bidWars = {
         const path =
             url.pathname.replace(/\/+$/, "") || "/";
 
-        // =====================================
-        // METHOD VALIDATION
-        // =====================================
+        if (
+            path !== API &&
+            !path.startsWith(API + "/")
+        ) {
+            return fail("Endpoint not found", 404);
+        }
+
+        /* METHOD VALIDATION */
 
         if (request.method !== "GET") {
             return fail(
@@ -486,25 +496,19 @@ const bidWars = {
             );
         }
 
-        // =====================================
-        // HEALTH
-        // =====================================
+        /* HEALTH */
 
         if (path === `${API}/health`) {
             return health(env);
         }
 
-        // =====================================
-        // ALL POSITIONS
-        // =====================================
+        /* ALL POSITIONS */
 
         if (path === `${API}/positions`) {
             return getPositions(env);
         }
 
-        // =====================================
-        // INDIVIDUAL POSITION
-        // =====================================
+        /* INDIVIDUAL POSITION */
 
         const positionMatch = path.match(
             /^\/api\/bid-wars\/positions\/(\d+)$/
@@ -517,25 +521,19 @@ const bidWars = {
             );
         }
 
-        // =====================================
-        // AUCTIONS
-        // =====================================
+        /* AUCTIONS */
 
         if (path === `${API}/auctions`) {
             return getAuctions(env);
         }
 
-        // =====================================
-        // REWARD ESTIMATE
-        // =====================================
+        /* REWARD ESTIMATE */
 
         if (path === `${API}/rewards/estimate`) {
             return rewardEstimate(url);
         }
 
-        // =====================================
-        // ADVERTISER DASHBOARD
-        // =====================================
+        /* ADVERTISER DASHBOARD */
 
         if (
             path === `${API}/advertiser/dashboard`
@@ -543,14 +541,7 @@ const bidWars = {
             return advertiserDashboard();
         }
 
-        // =====================================
-        // UNKNOWN ROUTE
-        // =====================================
-
-        return fail(
-            "Bid Wars endpoint not found",
-            404
-        );
+        return fail("Bid Wars endpoint not found", 404);
     }
 };
 
