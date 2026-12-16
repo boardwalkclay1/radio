@@ -1,0 +1,407 @@
+:root {
+    --jb-bg: #08141d;
+    --jb-panel: #102331;
+    --jb-panel-light: #173244;
+    --jb-cyan: #59e5ff;
+    --jb-green: #b7ff68;
+    --jb-text: #f2f7fb;
+    --jb-muted: #a8bdca;
+    --jb-border: #294a5c;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at 75% 10%,
+            #174254,
+            transparent 45%
+        ),
+        var(--jb-bg);
+
+    color: var(--jb-text);
+    font-family: 'Outfit', sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--jb-green);
+    outline-offset: 3px;
+}
+
+.jb-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+/* HEADER */
+
+.jb-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px 5%;
+    border-bottom: 1px solid var(--jb-border);
+}
+
+.jb-logo {
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.jb-logo span {
+    color: var(--jb-green);
+}
+
+.jb-header nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.jb-header nav a {
+    color: var(--jb-muted);
+    font-weight: 600;
+}
+
+.jb-header nav a:hover {
+    color: var(--jb-cyan);
+}
+
+/* MAIN */
+
+main {
+    width: min(1350px, 92%);
+    margin: auto;
+}
+
+/* HERO */
+
+.jb-hero {
+    padding: 110px 0 90px;
+    max-width: 900px;
+}
+
+.jb-eyebrow {
+    color: var(--jb-green);
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.jb-hero h1 {
+    margin: 20px 0;
+    font-size: clamp(48px, 8vw, 110px);
+    line-height: 1.05;
+    font-weight: 900;
+    letter-spacing: -3px;
+}
+
+.jb-hero h1 span {
+    display: block;
+    color: var(--jb-cyan);
+}
+
+.jb-hero p {
+    max-width: 700px;
+    color: var(--jb-muted);
+    font-size: 19px;
+}
+
+.jb-hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+/* BUTTONS */
+
+.jb-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 48px;
+    padding: 13px 25px;
+    border: 1px solid var(--jb-border);
+    border-radius: 12px;
+    font-weight: 800;
+    text-align: center;
+    transition: .2s ease;
+}
+
+.jb-btn-primary {
+    background: var(--jb-green);
+    border-color: var(--jb-green);
+    color: #08141d;
+}
+
+.jb-btn-secondary {
+    background: var(--jb-panel-light);
+    color: white;
+}
+
+.jb-btn:hover {
+    filter: brightness(1.1);
+}
+
+/* STATISTICS */
+
+.jb-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.jb-stats article {
+    display: flex;
+    flex-direction: column;
+    padding: 25px;
+    background: var(--jb-panel);
+    border: 1px solid var(--jb-border);
+    border-radius: 18px;
+}
+
+.jb-stats strong {
+    color: var(--jb-green);
+    font-size: 38px;
+    font-weight: 900;
+}
+
+.jb-stats span {
+    color: var(--jb-muted);
+    font-size: 13px;
+}
+
+/* SECTIONS */
+
+.jb-section {
+    padding: 85px 0;
+}
+
+.jb-section-header {
+    margin-bottom: 30px;
+}
+
+.jb-section-header h2,
+.jb-feature h2 {
+    margin: 10px 0;
+    font-size: clamp(30px, 5vw, 55px);
+    font-weight: 900;
+}
+
+.jb-section-header p {
+    color: var(--jb-muted);
+}
+
+/* SEARCH */
+
+.jb-search {
+    display: flex;
+    gap: 12px;
+    max-width: 850px;
+}
+
+.jb-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 17px 20px;
+    background: var(--jb-panel);
+    border: 1px solid var(--jb-border);
+    border-radius: 12px;
+    color: white;
+}
+
+.jb-status {
+    min-height: 24px;
+    margin: 20px 0;
+    color: var(--jb-cyan);
+}
+
+/* SONG RESULTS */
+
+.jb-song-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.jb-song-card {
+    min-width: 0;
+    padding: 20px;
+    background: var(--jb-panel);
+    border: 1px solid var(--jb-border);
+    border-radius: 18px;
+}
+
+.jb-song-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 12px;
+    background: var(--jb-panel-light);
+}
+
+.jb-song-card h3 {
+    margin: 15px 0 5px;
+    overflow-wrap: anywhere;
+}
+
+.jb-song-card p {
+    margin: 5px 0;
+    color: var(--jb-muted);
+    overflow-wrap: anywhere;
+}
+
+.jb-song-card .jb-btn {
+    width: 100%;
+    margin-top: 15px;
+}
+
+/* CARDS */
+
+.jb-steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.jb-card {
+    padding: 25px;
+    background: var(--jb-panel);
+    border: 1px solid var(--jb-border);
+    border-radius: 18px;
+}
+
+.jb-card > span {
+    color: var(--jb-green);
+    font-size: 32px;
+    font-weight: 900;
+}
+
+.jb-card h3 {
+    font-size: 22px;
+}
+
+.jb-card p {
+    color: var(--jb-muted);
+}
+
+/* FEATURE */
+
+.jb-feature {
+    margin: 30px 0 90px;
+    padding: 50px;
+    background: linear-gradient(135deg, #12394a, #102331);
+    border: 1px solid var(--jb-border);
+    border-radius: 24px;
+}
+
+.jb-feature p {
+    max-width: 750px;
+    color: var(--jb-muted);
+    margin-bottom: 30px;
+}
+
+/* FOOTER */
+
+.jb-footer {
+    padding: 35px 5%;
+    text-align: center;
+    border-top: 1px solid var(--jb-border);
+}
+
+.jb-footer p {
+    margin: 5px;
+    color: var(--jb-muted);
+}
+
+.jb-footer a {
+    display: inline-block;
+    margin-top: 15px;
+    color: var(--jb-green);
+    font-weight: 800;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+    .jb-song-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .jb-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .jb-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .jb-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .jb-song-grid,
+    .jb-steps {
+        grid-template-columns: 1fr;
+    }
+
+    .jb-search {
+        flex-direction: column;
+    }
+
+    .jb-hero {
+        padding: 70px 0;
+    }
+
+    .jb-feature {
+        padding: 25px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .jb-btn {
+        transition: none;
+    }
+}
