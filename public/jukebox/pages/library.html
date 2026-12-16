@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08141d">
+
+    <title>Music Library | Boardwalk Jukebox</title>
+
+    <meta
+        name="description"
+        content="Explore the Boardwalk Skate Radio music library and discover songs available for requests."
+    >
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="/jukebox/css/jukebox.css">
+
+    <style>
+        .library-hero {
+            padding: 80px 0 50px;
+            text-align: center;
+        }
+
+        .library-hero h1 {
+            font-size: clamp(40px, 7vw, 85px);
+            font-weight: 900;
+            line-height: 1.1;
+        }
+
+        .library-hero h1 span {
+            color: var(--jb-cyan);
+        }
+
+        .library-hero p {
+            max-width: 750px;
+            margin: 20px auto;
+            color: var(--jb-muted);
+            font-size: 18px;
+        }
+
+        .library-content {
+            padding-bottom: 90px;
+        }
+
+        .library-banner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+
+            padding: 40px;
+            margin-bottom: 50px;
+
+            background: linear-gradient(
+                135deg,
+                #12394a,
+                #102331
+            );
+
+            border: 1px solid var(--jb-border);
+            border-radius: 22px;
+        }
+
+        .library-banner h2 {
+            font-size: clamp(26px, 4vw, 45px);
+        }
+
+        .library-banner p {
+            color: var(--jb-muted);
+        }
+
+        .library-banner-icon {
+            display: grid;
+            place-items: center;
+            min-height: 220px;
+            border-radius: 18px;
+            background: rgba(0, 0, 0, .25);
+            color: var(--jb-cyan);
+            font-size: clamp(70px, 10vw, 130px);
+        }
+
+        .library-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .library-toolbar h2 {
+            margin: 0;
+            font-size: 32px;
+        }
+
+        .library-toolbar p {
+            margin: 5px 0;
+            color: var(--jb-muted);
+        }
+
+        .library-status {
+            min-height: 24px;
+            margin-bottom: 25px;
+            color: var(--jb-cyan);
+        }
+
+        .library-info {
+            margin-top: 60px;
+            padding: 30px;
+            background: var(--jb-panel);
+            border: 1px solid var(--jb-border);
+            border-radius: 18px;
+        }
+
+        .library-info h2 {
+            color: var(--jb-green);
+        }
+
+        .library-info p {
+            color: var(--jb-muted);
+        }
+
+        @media (max-width: 768px) {
+            .library-banner {
+                grid-template-columns: 1fr;
+                padding: 25px;
+            }
+
+            .library-hero {
+                padding: 55px 0 30px;
+            }
+
+            .library-banner-icon {
+                min-height: 150px;
+            }
+        }
+    </style>
+
+    <script src="/jukebox/js/jukebox.js" defer></script>
+
+</head>
+
+<body data-page="library">
+
+<header class="jb-header">
+
+    <a href="/jukebox/" class="jb-logo">
+        BOARDWALK <span>JUKEBOX</span>
+    </a>
+
+    <nav aria-label="Jukebox navigation">
+        <a href="/jukebox/">Home</a>
+        <a href="/jukebox/pages/search.html">Search</a>
+        <a href="/jukebox/pages/requests.html">Requests</a>
+        <a href="/jukebox/pages/library.html" aria-current="page">Library</a>
+        <a href="/">Radio</a>
+    </nav>
+
+</header>
+
+<main>
+
+    <section class="library-hero">
+
+        <span class="jb-eyebrow">
+            BOARDWALK SKATE RADIO
+        </span>
+
+        <h1>
+            THE MUSIC <span>LIBRARY</span>
+        </h1>
+
+        <p>
+            Explore the growing collection of music
+            acquired for Boardwalk Skate Radio.
+
+            Discover recordings already in the station's
+            library and find your next request.
+        </p>
+
+    </section>
+
+    <section class="library-content">
+
+        <div class="library-banner">
+
+            <div>
+
+                <span class="jb-eyebrow">
+                    KEEP THE MUSIC ROLLING
+                </span>
+
+                <h2>
+                    A Library Built by Music Lovers
+                </h2>
+
+                <p>
+                    Every approved new recording helps expand
+                    the music collection available to
+                    Boardwalk Skate Radio.
+                </p>
+
+                <p>
+                    Search the library to discover existing
+                    songs, or visit the music search page
+                    to request something new.
+                </p>
+
+                <a
+                    href="/jukebox/pages/search.html"
+                    class="jb-btn jb-btn-primary">
+                    FIND A SONG
+                </a>
+
+            </div>
+
+            <div class="library-banner-icon" aria-hidden="true">
+                ♫
+            </div>
+
+        </div>
+
+        <div class="library-toolbar">
+
+            <div>
+                <h2>AVAILABLE RECORDINGS</h2>
+                <p>Music cataloged in the station library.</p>
+            </div>
+
+            <a
+                href="/jukebox/pages/search.html"
+                class="jb-btn jb-btn-secondary">
+                REQUEST MUSIC
+            </a>
+
+        </div>
+
+        <p
+            id="libraryStatus"
+            class="library-status"
+            role="status"
+            aria-live="polite">
+            Loading music library...
+        </p>
+
+        <div
+            id="libraryGrid"
+            class="jb-song-grid"
+            aria-label="Station music library">
+        </div>
+
+        <section class="library-info">
+
+            <h2>How Songs Enter the Library</h2>
+
+            <p>
+                Boardwalk Skate Radio maintains its own
+                catalog of acquired music.
+            </p>
+
+            <p>
+                When a listener requests a recording
+                that isn't already available, the station
+                can review it for purchase through iTunes.
+            </p>
+
+            <p>
+                Acquired recordings must meet the station's
+                programming and licensing requirements
+                before being made available for broadcast.
+            </p>
+
+            <p>
+                Library availability does not guarantee
+                immediate playback or scheduling.
+            </p>
+
+        </section>
+
+    </section>
+
+</main>
+
+<footer class="jb-footer">
+
+    <p>BOARDWALK SKATE RADIO</p>
+
+    <p>Keep It Simple. Keep It Rolling.</p>
+
+    <a href="/jukebox/">
+        BACK TO JUKEBOX
+    </a>
+
+</footer>
+
+</body>
+</html>
