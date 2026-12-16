@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08141d">
+
+    <title>Song Request Checkout | Boardwalk Jukebox</title>
+
+    <meta name="description"
+          content="Review your song selection and request options for Boardwalk Skate Radio.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="/jukebox/css/jukebox.css">
+
+    <style>
+        .checkout-heading {
+            padding: 70px 0 40px;
+            text-align: center;
+        }
+
+        .checkout-heading h1 {
+            font-size: clamp(38px, 7vw, 75px);
+            font-weight: 900;
+            line-height: 1.1;
+        }
+
+        .checkout-heading h1 span {
+            color: var(--jb-cyan);
+        }
+
+        .checkout-heading p {
+            color: var(--jb-muted);
+            max-width: 700px;
+            margin: 15px auto;
+        }
+
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 25px;
+            padding-bottom: 90px;
+            align-items: start;
+        }
+
+        .checkout-panel {
+            background: var(--jb-panel);
+            border: 1px solid var(--jb-border);
+            border-radius: 20px;
+            padding: 30px;
+        }
+
+        .checkout-panel h2 {
+            margin-top: 0;
+            color: var(--jb-cyan);
+        }
+
+        .checkout-song {
+            background: #08141d;
+            padding: 25px;
+            border: 1px solid var(--jb-border);
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .checkout-song h2 {
+            color: white;
+            margin: 0 0 10px;
+        }
+
+        .checkout-song p {
+            color: var(--jb-muted);
+        }
+
+        .checkout-options {
+            display: grid;
+            gap: 14px;
+            margin: 25px 0;
+        }
+
+        .checkout-option {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 20px;
+            background: #08141d;
+            border: 1px solid var(--jb-border);
+            border-radius: 13px;
+            cursor: pointer;
+        }
+
+        .checkout-option:has(input:checked) {
+            border-color: var(--jb-green);
+            background: rgba(183,255,104,.06);
+        }
+
+        .checkout-option input {
+            accent-color: var(--jb-green);
+            margin-top: 6px;
+        }
+
+        .checkout-option strong {
+            display: block;
+            color: white;
+        }
+
+        .checkout-option small {
+            display: block;
+            color: var(--jb-muted);
+            margin-top: 5px;
+        }
+
+        .checkout-field {
+            display: grid;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .checkout-field label {
+            font-weight: 700;
+        }
+
+        .checkout-field input,
+        .checkout-field textarea {
+            width: 100%;
+            padding: 14px;
+            background: #08141d;
+            border: 1px solid var(--jb-border);
+            border-radius: 10px;
+            color: white;
+            font: inherit;
+        }
+
+        .checkout-summary-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--jb-border);
+        }
+
+        .checkout-summary-row span {
+            color: var(--jb-muted);
+        }
+
+        .checkout-total {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--jb-green);
+        }
+
+        .checkout-notice {
+            padding: 20px;
+            background: rgba(89,229,255,.06);
+            border: 1px solid var(--jb-border);
+            border-radius: 12px;
+            color: var(--jb-muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .checkout-panel .jb-btn {
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .checkout-panel .jb-btn:disabled {
+            opacity: .55;
+            cursor: not-allowed;
+        }
+
+        #checkoutStatus {
+            color: var(--jb-cyan);
+            min-height: 25px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 800px) {
+            .checkout-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .checkout-panel {
+                padding: 22px;
+            }
+        }
+    </style>
+
+    <script src="/jukebox/js/jukebox.js" defer></script>
+</head>
+
+<body data-page="checkout">
+
+<header class="jb-header">
+    <a href="/jukebox/" class="jb-logo">
+        BOARDWALK <span>JUKEBOX</span>
+    </a>
+
+    <nav aria-label="Jukebox navigation">
+        <a href="/jukebox/">Home</a>
+        <a href="/jukebox/pages/search.html">Search</a>
+        <a href="/jukebox/pages/requests.html">Requests</a>
+        <a href="/jukebox/pages/library.html">Library</a>
+        <a href="/">Radio</a>
+    </nav>
+</header>
+
+<main>
+
+    <section class="checkout-heading">
+        <span class="jb-eyebrow">BOARDWALK JUKEBOX</span>
+
+        <h1>SONG <span>CHECKOUT</span></h1>
+
+        <p>
+            Review your recording, choose a request option,
+            and prepare your submission for Boardwalk Skate Radio.
+        </p>
+    </section>
+
+    <div class="checkout-layout">
+
+        <section class="checkout-panel">
+
+            <h2>YOUR SELECTED SONG</h2>
+
+            <div id="checkoutSong" class="checkout-song">
+                <p>Loading selected recording...</p>
+            </div>
+
+            <h2>REQUEST TYPE</h2>
+
+            <div class="checkout-options">
+
+                <label class="checkout-option">
+                    <input type="radio"
+                           name="requestType"
+                           value="standard"
+                           checked>
+
+                    <span>
+                        <strong>STANDARD REQUEST</strong>
+                        <small>
+                            Regular review and scheduling priority.
+                            Final price is determined by the server.
+                        </small>
+                    </span>
+                </label>
+
+                <label class="checkout-option">
+                    <input type="radio"
+                           name="requestType"
+                           value="new">
+
+                    <span>
+                        <strong>NEW SONG REQUEST</strong>
+                        <small>
+                            For a recording that may need to be purchased
+                            and added to the station library.
+                        </small>
+                    </span>
+                </label>
+
+                <label class="checkout-option">
+                    <input type="radio"
+                           name="requestType"
+                           value="priority">
+
+                    <span>
+                        <strong>PRIORITY REQUEST</strong>
+                        <small>
+                            Higher review priority, subject to availability.
+                            Immediate playback is not guaranteed.
+                        </small>
+                    </span>
+                </label>
+
+            </div>
+
+            <form id="jukeboxCheckoutForm">
+
+                <div class="checkout-field">
+                    <label for="requesterName">Your Name</label>
+                    <input
+                        id="requesterName"
+                        name="requesterName"
+                        type="text"
+                        maxlength="100"
+                        autocomplete="name"
+                        required>
+                </div>
+
+                <div class="checkout-field">
+                    <label for="requesterEmail">Email Address</label>
+                    <input
+                        id="requesterEmail"
+                        name="requesterEmail"
+                        type="email"
+                        autocomplete="email"
+                        required>
+                </div>
+
+                <div class="checkout-field">
+                    <label for="requestMessage">Dedication or Message (Optional)</label>
+                    <textarea
+                        id="requestMessage"
+                        name="message"
+                        rows="4"
+                        maxlength="300"
+                        placeholder="A special dedication or note for the station..."></textarea>
+                </div>
+
+                <button
+                    type="submit"
+                    id="jukeboxCheckoutButton"
+                    class="jb-btn jb-btn-primary"
+                    disabled>
+                    PAYHIP CHECKOUT COMING SOON
+                </button>
+
+            </form>
+
+            <p id="checkoutStatus" role="status" aria-live="polite">
+                Payhip checkout is not connected yet.
+                No payment has been initiated.
+            </p>
+
+        </section>
+
+        <aside class="checkout-panel">
+
+            <h2>REQUEST SUMMARY</h2>
+
+            <div class="checkout-summary-row">
+                <span>Request</span>
+                <strong>Song Selection</strong>
+            </div>
+
+            <div class="checkout-summary-row">
+                <span>Payment Provider</span>
+                <strong>Payhip</strong>
+            </div>
+
+            <div class="checkout-summary-row">
+                <span>Purchase Source</span>
+                <strong>iTunes</strong>
+            </div>
+
+            <div class="checkout-summary-row">
+                <span>Total</span>
+                <strong class="checkout-total">Pending</strong>
+            </div>
+
+            <div class="checkout-notice">
+                <strong>Important Information</strong>
+
+                <p>
+                    Payment does not guarantee immediate airplay.
+                    Every request must meet station scheduling,
+                    acquisition, and licensing requirements.
+                </p>
+
+                <p>
+                    If a requested recording cannot be fulfilled,
+                    the station will follow its published
+                    cancellation or refund policy.
+                </p>
+
+                <p>
+                    Your request is not confirmed until the
+                    payment provider verifies the transaction.
+                </p>
+            </div>
+
+            <a href="/jukebox/pages/search.html"
+               class="jb-btn jb-btn-secondary">
+                CHANGE SONG
+            </a>
+
+        </aside>
+
+    </div>
+
+</main>
+
+<footer class="jb-footer">
+    <p>BOARDWALK SKATE RADIO</p>
+    <p>Keep It Simple. Keep It Rolling.</p>
+    <a href="/jukebox/">BACK TO JUKEBOX</a>
+</footer>
+
+</body>
+</html>
