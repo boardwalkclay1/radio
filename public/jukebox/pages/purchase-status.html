@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08141d">
+
+    <title>Request Status | Boardwalk Jukebox</title>
+
+    <meta name="description"
+          content="View your Boardwalk Jukebox song request status.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="/jukebox/css/jukebox.css">
+
+    <style>
+        .status-page {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 90px 0;
+        }
+
+        .status-heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .status-heading h1 {
+            font-size: clamp(38px, 7vw, 70px);
+            font-weight: 900;
+            line-height: 1.1;
+        }
+
+        .status-heading h1 span {
+            color: var(--jb-cyan);
+        }
+
+        .status-heading p {
+            color: var(--jb-muted);
+        }
+
+        .status-panel {
+            padding: 35px;
+            background: var(--jb-panel);
+            border: 1px solid var(--jb-border);
+            border-radius: 20px;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            padding: 9px 15px;
+            border-radius: 25px;
+            background: rgba(89,229,255,.1);
+            color: var(--jb-cyan);
+            font-weight: 800;
+            font-size: 13px;
+        }
+
+        .status-panel h2 {
+            margin: 20px 0 10px;
+            font-size: 30px;
+        }
+
+        .status-panel p {
+            color: var(--jb-muted);
+        }
+
+        .status-detail {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--jb-border);
+        }
+
+        .status-detail span {
+            color: var(--jb-muted);
+        }
+
+        .status-detail strong {
+            text-align: right;
+        }
+
+        .status-timeline {
+            margin-top: 40px;
+        }
+
+        .status-timeline h3 {
+            color: var(--jb-green);
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 20px;
+            padding: 18px 0;
+            border-bottom: 1px solid var(--jb-border);
+        }
+
+        .timeline-number {
+            display: grid;
+            place-items: center;
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: var(--jb-panel-light);
+            color: var(--jb-green);
+            font-weight: 900;
+        }
+
+        .timeline-item h4 {
+            margin: 0;
+        }
+
+        .timeline-item p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+
+        .status-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 35px;
+        }
+
+        .status-notice {
+            padding: 20px;
+            margin-top: 30px;
+            border: 1px solid var(--jb-border);
+            border-radius: 12px;
+            background: #08141d;
+            color: var(--jb-muted);
+        }
+
+        @media (max-width: 600px) {
+            .status-page {
+                padding: 55px 0;
+            }
+
+            .status-panel {
+                padding: 22px;
+            }
+
+            .status-detail {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .status-detail strong {
+                text-align: left;
+            }
+        }
+    </style>
+
+    <script src="/jukebox/js/jukebox.js" defer></script>
+</head>
+
+<body data-page="purchase-status">
+
+<header class="jb-header">
+    <a href="/jukebox/" class="jb-logo">
+        BOARDWALK <span>JUKEBOX</span>
+    </a>
+
+    <nav aria-label="Jukebox navigation">
+        <a href="/jukebox/">Home</a>
+        <a href="/jukebox/pages/search.html">Search</a>
+        <a href="/jukebox/pages/requests.html">Requests</a>
+        <a href="/jukebox/pages/library.html">Library</a>
+        <a href="/">Radio</a>
+    </nav>
+</header>
+
+<main>
+
+    <section class="status-page">
+
+        <div class="status-heading">
+            <span class="jb-eyebrow">BOARDWALK JUKEBOX</span>
+
+            <h1>REQUEST <span>STATUS</span></h1>
+
+            <p>
+                Follow the progress of your selected song request.
+            </p>
+        </div>
+
+        <div class="status-panel">
+
+            <span id="purchaseStatusBadge" class="status-indicator">
+                NOT VERIFIED
+            </span>
+
+            <h2 id="purchaseStatusTitle">
+                Request Verification
+            </h2>
+
+            <p id="purchaseStatusMessage" role="status" aria-live="polite">
+                Payment and request status have not been verified.
+                A completed checkout alone does not confirm fulfillment.
+            </p>
+
+            <div class="status-detail">
+                <span>Request Reference</span>
+                <strong id="purchaseRequestId">Not available</strong>
+            </div>
+
+            <div class="status-detail">
+                <span>Song</span>
+                <strong id="purchaseSongTitle">Not available</strong>
+            </div>
+
+            <div class="status-detail">
+                <span>Artist</span>
+                <strong id="purchaseSongArtist">Not available</strong>
+            </div>
+
+            <div class="status-detail">
+                <span>Payment Status</span>
+                <strong id="purchasePaymentStatus">Unverified</strong>
+            </div>
+
+            <div class="status-detail">
+                <span>Request Status</span>
+                <strong id="purchaseFulfillmentStatus">Not confirmed</strong>
+            </div>
+
+            <div class="status-timeline">
+
+                <h3>REQUEST PROCESS</h3>
+
+                <div class="timeline-item">
+                    <span class="timeline-number">1</span>
+                    <div>
+                        <h4>Song Selected</h4>
+                        <p>The listener chooses a specific recording.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="timeline-number">2</span>
+                    <div>
+                        <h4>Payment Confirmation</h4>
+                        <p>Payhip confirms payment to the station's Worker.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="timeline-number">3</span>
+                    <div>
+                        <h4>Acquisition and Review</h4>
+                        <p>The station verifies availability and suitability.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="timeline-number">4</span>
+                    <div>
+                        <h4>Scheduling or Resolution</h4>
+                        <p>The request is fulfilled or resolved according to station policy.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="status-notice">
+                <strong>Important</strong>
+                <p>
+                    Request details must be retrieved securely from
+                    the Jukebox Worker. This page does not treat
+                    URL parameters or a checkout redirect as proof
+                    of payment.
+                </p>
+            </div>
+
+            <div class="status-actions">
+                <a href="/jukebox/pages/requests.html"
+                   class="jb-btn jb-btn-primary">
+                    VIEW REQUESTS
+                </a>
+
+                <a href="/jukebox/pages/search.html"
+                   class="jb-btn jb-btn-secondary">
+                    FIND ANOTHER SONG
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="jb-footer">
+    <p>BOARDWALK SKATE RADIO</p>
+    <p>Keep It Simple. Keep It Rolling.</p>
+    <a href="/jukebox/">BACK TO JUKEBOX</a>
+</footer>
+
+</body>
+</html>
