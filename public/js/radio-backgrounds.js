@@ -1,32 +1,28 @@
 /*
 ==================================================
 BOARDWALK SKATE RADIO
-BACKGROUND SYSTEM
+BACKGROUND VIDEO SYSTEM
 
-IMAGE BACKGROUNDS:
-30 seconds per image
+JSON:
+  /data/backgrounds.json
+  /data/backgrounds2.json
 
-VIDEO BACKGROUNDS:
-Play entire video
-
-TRANSITIONS:
-10-second crossfade
-
-SEQUENCE:
-IMAGE → VIDEO → IMAGE → VIDEO
-
-JSON FILES:
-/data/radio-backgrounds.json
-/data/backgrounds2.json
-
-BOOMBOX WIDGET REMAINS UNTOUCHED
+FEATURES:
+  - Both longboard video collections
+  - Continuous shuffled playback
+  - 3-second crossfade before video ends
+  - Two overlapping video layers
+  - Muted videos
+  - Full Video mode
+  - Centered radio in normal mode
+  - Mini radio bottom-right in Full Video mode
+  - Click boombox body to restore
+  - Live365 audio remains independent
 ==================================================
 */
 
 class RadioBackgrounds {
-
     constructor() {
-
         if (window.radioBackgrounds) {
             return window.radioBackgrounds;
         }
@@ -40,53 +36,61 @@ class RadioBackgrounds {
             return;
         }
 
-        /* =====================================
-           JSON SOURCES
-        ===================================== */
+        this.sources = [
+            "/data/backgrounds.json",
+            "/data/backgrounds2.json"
+        ];
 
-        this.imageJSON = "/data/radio-backgrounds.json";
-        this.videoJSON = "/data/backgrounds2.json";
-
-        /* =====================================
-           COLLECTIONS
-        ===================================== */
-
-        this.images = [];
         this.videos = [];
+        this.queue = [];
+        this.queueIndex = 0;
 
-        this.imageIndex = 0;
-        this.videoIndex = 0;
+        this.layers = [];
+        this.activeIndex = 0;
 
-        this.shuffle = true;
-
-        /* =====================================
-           TIMING
-        ===================================== */
-
-        this.interval = 30000;
-        this.fadeDuration = 10000;
-
-        /* =====================================
-           STATE
-        ===================================== */
-
-        this.currentType = "image";
-
-        this.activeElement = null;
-
-        this.timer = null;
-        this.transitionTimer = null;
-
+        this.fadeDuration = 3000;
         this.transitioning = false;
         this.destroyed = false;
         this.paused = false;
+        this.fullMode = false;
 
-        this.videoEndHandler = null;
-        this.videoErrorHandler = null;
+        this.transitionTimer = null;
+        this.retryTimer = null;
 
-        this.init();
+        this.widget = null;
+        this.visualButton = null;
+
+        this.currentItem = null;
+        this.lastPlayedSrc = null;
+
+        this.onVisualToggle = () => this.toggleFullMode();
+        this.onWidgetClick = event => {
+            if (!this.fullMode) return;
+
+            if (
+                event.target.closest(
+                    "button, a, iframe, input"
+                )
+            ) {
+                return;
+            }
+
+            this.restoreRadio();
+        };
+
+        this.onVisibilityChange = () => {
+            if (document.hidden || this.paused) return;
+
+            const video = this.layers[this.activeIndex];
+
+            if (video && video.paused && !this.transitioning) {
+                video.play().catch(() => {});
+            }
+        };
 
         window.radioBackgrounds = this;
+
+        this.init();
     }
 
     /* =====================================
@@ -94,208 +98,204 @@ class RadioBackgrounds {
     ===================================== */
 
     async init() {
+        this.setupContainer();
+        this.createLayers();
+        this.installStyles();
+        this.bindControls();
 
-        try {
+        await this.loadBackgrounds();
 
-            await this.loadBackgrounds();
-
-            if (this.destroyed) {
-                return;
-            }
-
-            if (
-                !this.images.length &&
-                !this.videos.length
-            ) {
-
-                console.warn(
-                    "RadioBackgrounds: No backgrounds available."
-                );
-
-                return;
-            }
-
-            this.setupContainer();
-
-            if (this.images.length) {
-
-                this.currentType = "image";
-
-                await this.showFirstImage();
-
-            } else {
-
-                this.currentType = "video";
-
-                await this.showFirstVideo();
-
-            }
-
-            console.log(
-                "Boardwalk Skate Radio Backgrounds Ready"
+        if (this.destroyed || !this.videos.length) {
+            console.warn(
+                "RadioBackgrounds: No playable videos loaded."
             );
-
-        } catch (error) {
-
-            console.error(
-                "RadioBackgrounds initialization:",
-                error
-            );
-
+            return;
         }
 
+        this.shuffleQueue();
+        await this.startFirstVideo();
     }
 
     /* =====================================
-       LOAD BOTH JSON FILES
+       LOAD BOTH JSON COLLECTIONS
     ===================================== */
 
     async loadBackgrounds() {
-
-        const results = await Promise.allSettled([
-
-            fetch(this.imageJSON),
-
-            fetch(this.videoJSON)
-
-        ]);
-
-        /* =====================================
-           ORIGINAL IMAGE JSON
-        ===================================== */
-
-        if (results[0].status === "fulfilled") {
-
-            try {
-
-                const response = results[0].value;
+        const results = await Promise.allSettled(
+            this.sources.map(async source => {
+                const response = await fetch(source, {
+                    cache: "no-store"
+                });
 
                 if (!response.ok) {
                     throw new Error(
-                        "Image background JSON unavailable."
+                        `${source}: HTTP ${response.status}`
                     );
                 }
 
-                const config = await response.json();
-
-                if (
-                    config.enabled !== false &&
-                    Array.isArray(config.images)
-                ) {
-
-                    this.images = config.images.filter(
-                        image =>
-                            typeof image === "string" &&
-                            image.trim().length > 0
-                    );
-
-                    this.shuffle = config.shuffle !== false;
-
-                }
-
-            } catch (error) {
-
-                console.warn(
-                    "Image backgrounds:",
-                    error
-                );
-
-            }
-
-        }
-
-        /* =====================================
-           VIDEO JSON
-        ===================================== */
-
-        if (results[1].status === "fulfilled") {
-
-            try {
-
-                const response = results[1].value;
-
-                if (!response.ok) {
-                    throw new Error(
-                        "Video background JSON unavailable."
-                    );
-                }
-
-                const config = await response.json();
-
-                if (
-                    config.enabled !== false &&
-                    Array.isArray(config.backgrounds)
-                ) {
-
-                    this.videos = config.backgrounds.filter(
-                        video =>
-                            video &&
-                            typeof video.src === "string" &&
-                            video.src.trim().length > 0
-                    );
-
-                }
-
-            } catch (error) {
-
-                console.warn(
-                    "Video backgrounds:",
-                    error
-                );
-
-            }
-
-        }
-
-        /* =====================================
-           SHUFFLE COLLECTIONS
-        ===================================== */
-
-        if (this.shuffle) {
-
-            this.shuffleArray(this.images);
-            this.shuffleArray(this.videos);
-
-        }
-
-        console.log(
-            "Radio images loaded:",
-            this.images.length
+                return response.json();
+            })
         );
 
-        console.log(
-            "Radio videos loaded:",
-            this.videos.length
-        );
+        const combined = [];
 
+        results.forEach((result, index) => {
+            if (result.status !== "fulfilled") {
+                console.warn(
+                    "Background JSON failed:",
+                    this.sources[index],
+                    result.reason
+                );
+                return;
+            }
+
+            const config = result.value;
+
+            if (config.enabled === false) return;
+
+            const entries = Array.isArray(config)
+                ? config
+                : Array.isArray(config.videos)
+                    ? config.videos
+                    : Array.isArray(config.backgrounds)
+                        ? config.backgrounds
+                        : [];
+
+            entries.forEach(entry => {
+                const src = typeof entry === "string"
+                    ? entry
+                    : entry?.src;
+
+                if (
+                    typeof src !== "string" ||
+                    !src.trim()
+                ) {
+                    return;
+                }
+
+                let url;
+
+                try {
+                    url = new URL(src, window.location.origin);
+
+                    if (
+                        url.protocol !== "https:" &&
+                        url.protocol !== "http:"
+                    ) {
+                        return;
+                    }
+                } catch {
+                    return;
+                }
+
+                combined.push({
+                    src: url.href,
+                    title: typeof entry === "object"
+                        ? entry.title || entry.name || "Longboard Performance"
+                        : "Longboard Performance"
+                });
+            });
+        });
+
+        const seen = new Set();
+
+        this.videos = combined.filter(item => {
+            if (seen.has(item.src)) return false;
+
+            seen.add(item.src);
+            return true;
+        });
+
+        console.log(
+            `Boardwalk Radio: ${this.videos.length} background videos loaded.`
+        );
     }
 
     /* =====================================
-       CONTAINER SETUP
+       CONTAINER
     ===================================== */
 
     setupContainer() {
-
         Object.assign(this.container.style, {
-
             position: "fixed",
             inset: "0",
-
             width: "100%",
             height: "100%",
-
             overflow: "hidden",
-
             pointerEvents: "none",
-
-            zIndex: "0",
-
-            backgroundColor: "#000"
-
+            backgroundColor: "#080e18",
+            zIndex: "0"
         });
 
         this.container.replaceChildren();
+    }
 
+    /* =====================================
+       TWO VIDEO LAYERS
+    ===================================== */
+
+    createLayers() {
+        for (let index = 0; index < 2; index++) {
+            const video = document.createElement("video");
+
+            video.className = "bsr-background-video";
+
+            video.muted = true;
+            video.defaultMuted = true;
+            video.autoplay = false;
+            video.loop = false;
+            video.playsInline = true;
+            video.preload = "auto";
+            video.controls = false;
+            video.disablePictureInPicture = true;
+
+            video.setAttribute("muted", "");
+            video.setAttribute("playsinline", "");
+            video.setAttribute("webkit-playsinline", "");
+            video.setAttribute("aria-hidden", "true");
+
+            Object.assign(video.style, {
+                position: "absolute",
+                inset: "0",
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                objectPosition: "center",
+                opacity: "0",
+                pointerEvents: "none",
+                transition: "none"
+            });
+
+            video.addEventListener("timeupdate", () => {
+                if (
+                    index === this.activeIndex &&
+                    !this.transitioning
+                ) {
+                    this.checkVideoEnd();
+                }
+            });
+
+            video.addEventListener("ended", () => {
+                if (
+                    index === this.activeIndex &&
+                    !this.transitioning
+                ) {
+                    this.next(true);
+                }
+            });
+
+            video.addEventListener("error", () => {
+                if (
+                    index === this.activeIndex &&
+                    !this.transitioning
+                ) {
+                    this.next(true);
+                }
+            });
+
+            this.container.appendChild(video);
+            this.layers.push(video);
+        }
     }
 
     /* =====================================
@@ -303,238 +303,81 @@ class RadioBackgrounds {
     ===================================== */
 
     shuffleArray(array) {
-
         for (let i = array.length - 1; i > 0; i--) {
-
-            const j = Math.floor(
-                Math.random() * (i + 1)
-            );
+            const j = Math.floor(Math.random() * (i + 1));
 
             [array[i], array[j]] = [
-                array[j],
-                array[i]
+                array[j], array[i]
             ];
+        }
+    }
 
+    shuffleQueue() {
+        this.queue = [...this.videos];
+
+        this.shuffleArray(this.queue);
+
+        if (
+            this.queue.length > 1 &&
+            this.queue[0].src === this.lastPlayedSrc
+        ) {
+            const first = this.queue.shift();
+            this.queue.push(first);
         }
 
+        this.queueIndex = 0;
+    }
+
+    getNextVideo() {
+        if (!this.queue.length) return null;
+
+        if (this.queueIndex >= this.queue.length) {
+            this.shuffleQueue();
+        }
+
+        return this.queue[this.queueIndex++];
     }
 
     /* =====================================
-       COMMON MEDIA STYLING
+       VIDEO PREPARATION
     ===================================== */
 
-    styleMedia(element) {
-
-        Object.assign(element.style, {
-
-            position: "absolute",
-
-            inset: "0",
-
-            width: "100%",
-            height: "100%",
-
-            objectFit: "cover",
-            objectPosition: "center",
-
-            opacity: "0",
-
-            transition:
-                `opacity ${this.fadeDuration}ms ease-in-out`,
-
-            pointerEvents: "none",
-
-            zIndex: "0"
-
-        });
-
-        return element;
-
-    }
-
-    /* =====================================
-       CREATE IMAGE
-    ===================================== */
-
-    createImage(src) {
-
-        const image = document.createElement("img");
-
-        image.alt = "";
-        image.decoding = "async";
-
-        this.styleMedia(image);
-
-        image.src = src;
-
-        return image;
-
-    }
-
-    /* =====================================
-       LOAD IMAGE
-    ===================================== */
-
-    loadImage(src) {
-
+    prepareVideo(video, item) {
         return new Promise((resolve, reject) => {
-
-            const image = this.createImage(src);
-
-            image.onload = () => {
-                resolve(image);
-            };
-
-            image.onerror = () => {
-
-                reject(
-                    new Error(
-                        `Background image failed: ${src}`
-                    )
-                );
-
-            };
-
-            if (image.complete) {
-
-                if (image.naturalWidth > 0) {
-                    resolve(image);
-                }
-
-            }
-
-        });
-
-    }
-
-    /* =====================================
-       CREATE VIDEO
-    ===================================== */
-
-    createVideo(config) {
-
-        const video = document.createElement("video");
-
-        video.muted = true;
-        video.defaultMuted = true;
-
-        video.autoplay = false;
-        video.loop = false;
-
-        video.playsInline = true;
-
-        video.preload = "auto";
-
-        video.controls = false;
-
-        video.disablePictureInPicture = true;
-
-        video.setAttribute("playsinline", "");
-        video.setAttribute("webkit-playsinline", "");
-        video.setAttribute("muted", "");
-
-        this.styleMedia(video);
-
-        const source = document.createElement("source");
-
-        source.src = config.src;
-
-        source.type =
-            config.type ||
-            (config.src.toLowerCase().includes(".mov")
-                ? "video/quicktime"
-                : "video/mp4");
-
-        video.appendChild(source);
-
-        return video;
-
-    }
-
-    /* =====================================
-       LOAD VIDEO
-    ===================================== */
-
-    loadVideo(config) {
-
-        return new Promise((resolve, reject) => {
-
-            const video = this.createVideo(config);
-
             let settled = false;
 
-            const timeout = setTimeout(() => {
-
-                fail(
-                    new Error(
-                        `Video loading timed out: ${config.src}`
-                    )
-                );
-
-            }, 20000);
-
             const cleanup = () => {
-
                 clearTimeout(timeout);
 
                 video.removeEventListener(
-                    "loadeddata",
-                    ready
+                    "loadeddata", ready
                 );
 
                 video.removeEventListener(
-                    "error",
-                    fail
+                    "error", failed
                 );
-
-                video.querySelectorAll("source").forEach(
-                    source => {
-                        source.removeEventListener(
-                            "error",
-                            fail
-                        );
-                    }
-                );
-
             };
 
             const ready = () => {
-
                 if (settled) return;
-
                 settled = true;
-
                 cleanup();
-
-                resolve(video);
-
+                resolve();
             };
 
-            const fail = error => {
-
+            const failed = () => {
                 if (settled) return;
-
                 settled = true;
-
                 cleanup();
-
-                video.removeAttribute("src");
-
-                video.querySelectorAll("source").forEach(
-                    source => source.removeAttribute("src")
-                );
-
-                video.load();
-
                 reject(
-                    error instanceof Error
-                        ? error
-                        : new Error(
-                            `Video failed: ${config.src}`
-                        )
+                    new Error(`Video failed: ${item.src}`)
                 );
-
             };
+
+            const timeout = setTimeout(
+                failed,
+                20000
+            );
 
             video.addEventListener(
                 "loadeddata",
@@ -543,759 +386,444 @@ class RadioBackgrounds {
 
             video.addEventListener(
                 "error",
-                fail
+                failed
             );
 
-            video.querySelectorAll("source").forEach(
-                source => {
-                    source.addEventListener(
-                        "error",
-                        fail
-                    );
-                }
-            );
+            video.pause();
+            video.muted = true;
+            video.style.transition = "none";
+            video.style.opacity = "0";
 
+            video.src = item.src;
             video.load();
-
         });
-
-    }
-
-    /* =====================================
-       FIRST IMAGE
-    ===================================== */
-
-    async showFirstImage() {
-
-        for (
-            let attempts = 0;
-            attempts < this.images.length;
-            attempts++
-        ) {
-
-            try {
-
-                const image = await this.loadImage(
-                    this.images[this.imageIndex]
-                );
-
-                if (this.destroyed) return;
-
-                image.style.transition = "none";
-                image.style.opacity = "1";
-
-                this.container.appendChild(image);
-
-                this.activeElement = image;
-                this.currentType = "image";
-
-                this.startImageTimer();
-
-                return;
-
-            } catch (error) {
-
-                console.warn(error.message);
-
-                this.advanceImageIndex();
-
-            }
-
-        }
-
-        if (this.videos.length) {
-
-            await this.showFirstVideo();
-
-        }
-
     }
 
     /* =====================================
        FIRST VIDEO
     ===================================== */
 
-    async showFirstVideo() {
+    async startFirstVideo() {
+        const video = this.layers[0];
 
-        for (
-            let attempts = 0;
-            attempts < this.videos.length;
-            attempts++
-        ) {
+        for (let attempt = 0; attempt < this.videos.length; attempt++) {
+            const item = this.getNextVideo();
 
             try {
-
-                const video = await this.loadVideo(
-                    this.videos[this.videoIndex]
-                );
+                await this.prepareVideo(video, item);
 
                 if (this.destroyed) return;
 
-                video.style.transition = "none";
+                this.currentItem = item;
+                this.lastPlayedSrc = item.src;
+                this.activeIndex = 0;
+
+                await video.play();
+
                 video.style.opacity = "1";
 
-                this.container.appendChild(video);
-
-                this.activeElement = video;
-                this.currentType = "video";
-
-                await this.startVideo(video);
+                console.log(
+                    "Now showing:", item.title
+                );
 
                 return;
 
             } catch (error) {
-
                 console.warn(error.message);
-
-                this.advanceVideoIndex();
-
             }
-
         }
 
-        if (this.images.length) {
-
-            await this.showFirstImage();
-
-        }
-
+        console.error(
+            "RadioBackgrounds: Unable to start any video."
+        );
     }
 
     /* =====================================
-       IMAGE TIMER
-       30 SECONDS
+       CHECK FOR 3 SECONDS REMAINING
     ===================================== */
 
-    startImageTimer() {
-
-        this.stopTimer();
-
-        if (
-            this.destroyed ||
-            this.paused
-        ) {
-            return;
-        }
-
-        this.timer = setTimeout(() => {
-
-            this.next();
-
-        }, this.interval);
-
-    }
-
-    /* =====================================
-       START VIDEO
-       PLAY UNTIL FINISHED
-    ===================================== */
-
-    async startVideo(video) {
-
+    checkVideoEnd() {
         if (
             this.destroyed ||
             this.paused ||
-            !video
+            this.transitioning
         ) {
             return;
         }
 
-        this.removeVideoListeners();
-
-        this.videoEndHandler = () => {
-
-            if (
-                this.destroyed ||
-                this.transitioning
-            ) {
-                return;
-            }
-
-            console.log(
-                "Background video finished."
-            );
-
-            this.next();
-
-        };
-
-        this.videoErrorHandler = () => {
-
-            if (
-                this.destroyed ||
-                this.transitioning
-            ) {
-                return;
-            }
-
-            console.warn(
-                "Background video playback failed."
-            );
-
-            this.next();
-
-        };
-
-        video.addEventListener(
-            "ended",
-            this.videoEndHandler,
-            { once: true }
-        );
-
-        video.addEventListener(
-            "error",
-            this.videoErrorHandler,
-            { once: true }
-        );
-
-        try {
-
-            await video.play();
-
-            console.log(
-                "Playing background video:",
-                this.videos[this.videoIndex]?.name
-            );
-
-        } catch (error) {
-
-            console.warn(
-                "Background video could not start:",
-                error
-            );
-
-            this.removeVideoListeners();
-
-            this.next();
-
-        }
-
-    }
-
-    /* =====================================
-       REMOVE VIDEO LISTENERS
-    ===================================== */
-
-    removeVideoListeners() {
+        const current = this.layers[this.activeIndex];
 
         if (
-            this.activeElement instanceof HTMLVideoElement
+            !current ||
+            !Number.isFinite(current.duration) ||
+            current.duration <= 0
         ) {
-
-            if (this.videoEndHandler) {
-
-                this.activeElement.removeEventListener(
-                    "ended",
-                    this.videoEndHandler
-                );
-
-            }
-
-            if (this.videoErrorHandler) {
-
-                this.activeElement.removeEventListener(
-                    "error",
-                    this.videoErrorHandler
-                );
-
-            }
-
+            return;
         }
 
-        this.videoEndHandler = null;
-        this.videoErrorHandler = null;
+        const remaining =
+            current.duration - current.currentTime;
 
+        if (
+            remaining <= 3 &&
+            remaining > 0
+        ) {
+            this.next(false);
+        }
     }
 
     /* =====================================
-       NEXT BACKGROUND
+       CROSSFADE TO NEXT VIDEO
     ===================================== */
 
-    async next() {
-
+    async next(immediate = false) {
         if (
             this.destroyed ||
+            this.paused ||
             this.transitioning ||
-            this.paused
+            !this.videos.length
         ) {
             return;
         }
-
-        this.stopTimer();
 
         this.transitioning = true;
 
-        let nextType;
+        clearTimeout(this.transitionTimer);
 
-        /* =====================================
-           ALTERNATE IMAGE / VIDEO
-        ===================================== */
+        const outgoingIndex = this.activeIndex;
+        const incomingIndex = 1 - outgoingIndex;
 
-        if (
-            this.currentType === "image" &&
-            this.videos.length
-        ) {
+        const outgoing = this.layers[outgoingIndex];
+        const incoming = this.layers[incomingIndex];
 
-            nextType = "video";
+        let item = null;
+        let ready = false;
 
-        } else if (
-            this.currentType === "video" &&
-            this.images.length
-        ) {
-
-            nextType = "image";
-
-        } else {
-
-            nextType = this.currentType;
-
-        }
-
-        let nextElement = null;
-
-        /* =====================================
-           LOAD NEXT VIDEO
-        ===================================== */
-
-        if (nextType === "video") {
-
-            for (
-                let attempts = 0;
-                attempts < this.videos.length;
-                attempts++
-            ) {
-
-                this.advanceVideoIndex();
-
-                try {
-
-                    nextElement = await this.loadVideo(
-                        this.videos[this.videoIndex]
-                    );
-
-                    break;
-
-                } catch (error) {
-
-                    console.warn(error.message);
-
-                }
-
-            }
-
-        }
-
-        /* =====================================
-           LOAD NEXT IMAGE
-        ===================================== */
-
-        if (nextType === "image") {
-
-            for (
-                let attempts = 0;
-                attempts < this.images.length;
-                attempts++
-            ) {
-
-                this.advanceImageIndex();
-
-                try {
-
-                    nextElement = await this.loadImage(
-                        this.images[this.imageIndex]
-                    );
-
-                    break;
-
-                } catch (error) {
-
-                    console.warn(error.message);
-
-                }
-
-            }
-
-        }
-
-        if (this.destroyed) return;
-
-        /* =====================================
-           FAILED MEDIA FALLBACK
-        ===================================== */
-
-        if (!nextElement) {
-
-            console.warn(
-                "Unable to load next background."
-            );
-
-            this.transitioning = false;
-
-            if (
-                this.currentType === "image"
-            ) {
-
-                this.startImageTimer();
-
-            } else if (
-                this.activeElement instanceof HTMLVideoElement
-            ) {
-
-                this.activeElement.currentTime = 0;
-
-                await this.startVideo(
-                    this.activeElement
-                );
-
-            }
-
-            return;
-
-        }
-
-        /* =====================================
-           CROSSFADE
-        ===================================== */
-
-        const previousElement = this.activeElement;
-
-        nextElement.style.zIndex = "1";
-
-        if (previousElement) {
-
-            previousElement.style.zIndex = "0";
-
-        }
-
-        this.container.appendChild(nextElement);
-
-        /* =====================================
-           START VIDEO DURING FADE
-        ===================================== */
-
-        if (
-            nextElement instanceof HTMLVideoElement
-        ) {
-
-            nextElement.muted = true;
+        for (let attempt = 0; attempt < this.videos.length; attempt++) {
+            item = this.getNextVideo();
 
             try {
-
-                await nextElement.play();
-
-            } catch (error) {
-
-                console.warn(
-                    "Unable to start incoming video:",
-                    error
-                );
-
-                nextElement.remove();
-
-                this.transitioning = false;
-
-                if (this.currentType === "image") {
-                    this.startImageTimer();
-                }
-
-                return;
-
-            }
-
-        }
-
-        /* =====================================
-           10-SECOND FADE
-        ===================================== */
-
-        requestAnimationFrame(() => {
-
-            requestAnimationFrame(() => {
+                await this.prepareVideo(incoming, item);
 
                 if (this.destroyed) return;
 
-                nextElement.style.opacity = "1";
+                await incoming.play();
 
-            });
+                ready = true;
+                break;
 
-        });
+            } catch (error) {
+                console.warn(
+                    "Unable to play incoming video:",
+                    error
+                );
+            }
+        }
 
-        await new Promise(resolve => {
+        if (!ready) {
+            this.transitioning = false;
 
-            this.transitionTimer = setTimeout(
-                resolve,
-                this.fadeDuration
-            );
-
-        });
-
-        if (this.destroyed) return;
-
-        /* =====================================
-           REMOVE PREVIOUS BACKGROUND
-        ===================================== */
-
-        this.removeVideoListeners();
-
-        if (previousElement) {
-
-            if (
-                previousElement instanceof HTMLVideoElement
-            ) {
-
-                previousElement.pause();
-
-                previousElement.removeAttribute("src");
-
-                previousElement
-                    .querySelectorAll("source")
-                    .forEach(source => {
-                        source.removeAttribute("src");
-                    });
-
-                previousElement.load();
-
+            if (outgoing.ended) {
+                this.retryTimer = setTimeout(
+                    () => this.next(true),
+                    2000
+                );
             }
 
-            previousElement.remove();
-
+            return;
         }
 
-        nextElement.style.zIndex = "0";
+        const fadeTime = immediate
+            ? 350
+            : this.fadeDuration;
 
-        this.activeElement = nextElement;
-        this.currentType = nextType;
+        incoming.style.zIndex = "2";
+        outgoing.style.zIndex = "1";
 
-        this.transitioning = false;
+        incoming.style.transition =
+            `opacity ${fadeTime}ms ease-in-out`;
 
-        /* =====================================
-           CONTINUE PLAYBACK
-        ===================================== */
+        outgoing.style.transition =
+            `opacity ${fadeTime}ms ease-in-out`;
 
-        if (nextType === "image") {
+        // Apply the initial styles before fading.
 
-            this.startImageTimer();
+        void incoming.offsetWidth;
 
-        } else {
+        incoming.style.opacity = "1";
+        outgoing.style.opacity = "0";
 
-            this.removeVideoListeners();
+        this.transitionTimer = setTimeout(() => {
+            outgoing.pause();
+            outgoing.removeAttribute("src");
+            outgoing.load();
 
-            this.videoEndHandler = () => {
+            outgoing.style.transition = "none";
+            outgoing.style.opacity = "0";
 
-                if (
-                    this.destroyed ||
-                    this.transitioning
-                ) {
-                    return;
-                }
+            this.activeIndex = incomingIndex;
 
-                this.next();
+            this.currentItem = item;
+            this.lastPlayedSrc = item.src;
 
-            };
+            this.transitioning = false;
 
-            this.videoErrorHandler = () => {
-
-                if (
-                    this.destroyed ||
-                    this.transitioning
-                ) {
-                    return;
-                }
-
-                this.next();
-
-            };
-
-            nextElement.addEventListener(
-                "ended",
-                this.videoEndHandler,
-                { once: true }
+            console.log(
+                "Now showing:", item.title
             );
 
-            nextElement.addEventListener(
-                "error",
-                this.videoErrorHandler,
-                { once: true }
-            );
-
-            /* Video may finish during crossfade */
-
-            if (nextElement.ended) {
-
-                this.next();
-
+            if (incoming.ended) {
+                this.next(true);
             }
 
-        }
-
+        }, fadeTime);
     }
 
     /* =====================================
-       IMAGE INDEX
-    ===================================== */
-
-    advanceImageIndex() {
-
-        if (!this.images.length) return;
-
-        this.imageIndex =
-            (this.imageIndex + 1) %
-            this.images.length;
-
-        if (
-            this.shuffle &&
-            this.imageIndex === 0
-        ) {
-
-            this.shuffleArray(this.images);
-
-        }
-
-    }
-
-    /* =====================================
-       VIDEO INDEX
-    ===================================== */
-
-    advanceVideoIndex() {
-
-        if (!this.videos.length) return;
-
-        this.videoIndex =
-            (this.videoIndex + 1) %
-            this.videos.length;
-
-        if (
-            this.shuffle &&
-            this.videoIndex === 0
-        ) {
-
-            this.shuffleArray(this.videos);
-
-        }
-
-    }
-
-    /* =====================================
-       STOP TIMER
-    ===================================== */
-
-    stopTimer() {
-
-        if (this.timer !== null) {
-
-            clearTimeout(this.timer);
-
-            this.timer = null;
-
-        }
-
-    }
-
-    /* =====================================
-       PAUSE
+       PAUSE / RESUME
     ===================================== */
 
     pause() {
-
         this.paused = true;
 
-        this.stopTimer();
-
-        if (
-            this.activeElement instanceof HTMLVideoElement
-        ) {
-
-            this.activeElement.pause();
-
-        }
-
+        this.layers.forEach(video => {
+            video.pause();
+        });
     }
 
-    /* =====================================
-       RESUME
-    ===================================== */
-
     resume() {
-
         if (this.destroyed) return;
 
         this.paused = false;
 
-        if (this.transitioning) return;
+        const current = this.layers[this.activeIndex];
 
-        if (
-            this.currentType === "video" &&
-            this.activeElement instanceof HTMLVideoElement
-        ) {
-
-            this.activeElement.play().catch(
-                error => console.warn(error)
-            );
-
-        } else {
-
-            this.startImageTimer();
-
+        if (current && !this.transitioning) {
+            current.play().catch(error => {
+                console.warn(
+                    "Background resume failed:",
+                    error
+                );
+            });
         }
-
     }
 
     /* =====================================
-       DESTROY
+       FULL VIDEO MODE
+    ===================================== */
+
+    bindControls() {
+        this.widget = document.getElementById(
+            "boardwalk-radio-widget"
+        );
+
+        if (this.widget) {
+            this.widget.addEventListener(
+                "click",
+                this.onWidgetClick
+            );
+
+            this.createVisualButton();
+        }
+
+        window.addEventListener(
+            "radio:toggle-visuals",
+            this.onVisualToggle
+        );
+
+        document.addEventListener(
+            "visibilitychange",
+            this.onVisibilityChange
+        );
+    }
+
+    createVisualButton() {
+        if (!this.widget) return;
+
+        let button = this.widget.querySelector(
+            ".bsr-visuals-toggle"
+        );
+
+        if (!button) {
+            button = document.createElement("button");
+
+            button.type = "button";
+            button.className = "bsr-visuals-toggle";
+
+            this.widget.appendChild(button);
+        }
+
+        this.visualButton = button;
+
+        this.updateVisualButton();
+
+        button.addEventListener("click", event => {
+            event.stopPropagation();
+            this.toggleFullMode();
+        });
+    }
+
+    toggleFullMode() {
+        if (this.destroyed) return;
+
+        this.fullMode = !this.fullMode;
+
+        document.body.classList.toggle(
+            "bsr-full-video-mode",
+            this.fullMode
+        );
+
+        this.widget?.classList.toggle(
+            "bsr-widget-mini",
+            this.fullMode
+        );
+
+        this.updateVisualButton();
+
+        window.dispatchEvent(
+            new CustomEvent("radio:visual-mode", {
+                detail: {
+                    fullVideo: this.fullMode
+                }
+            })
+        );
+    }
+
+    restoreRadio() {
+        if (this.fullMode) {
+            this.toggleFullMode();
+        }
+    }
+
+    updateVisualButton() {
+        if (!this.visualButton) return;
+
+        this.visualButton.textContent =
+            this.fullMode
+                ? "SHOW RADIO"
+                : "FULL VIDEO";
+
+        this.visualButton.setAttribute(
+            "aria-pressed",
+            String(this.fullMode)
+        );
+    }
+
+    /* =====================================
+       ADDITIONAL STYLES
+    ===================================== */
+
+    installStyles() {
+        if (
+            document.getElementById(
+                "radio-background-controller-styles"
+            )
+        ) {
+            return;
+        }
+
+        const style = document.createElement("style");
+
+        style.id = "radio-background-controller-styles";
+
+        style.textContent = `
+            #bgCycle {
+                position: fixed;
+                inset: 0;
+                overflow: hidden;
+                pointer-events: none;
+                background: #080e18;
+            }
+
+            #bgCycle .bsr-background-video {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center;
+                pointer-events: none;
+            }
+
+            #boardwalk-radio-widget {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            body.bsr-full-video-mode #bgCycle {
+                z-index: 50 !important;
+            }
+
+            body.bsr-full-video-mode #boardwalk-radio-widget {
+                position: fixed !important;
+                right: 18px !important;
+                bottom: 18px !important;
+                left: auto !important;
+                top: auto !important;
+                width: min(280px, 42vw) !important;
+                z-index: 9999 !important;
+                margin: 0 !important;
+            }
+
+            @media (max-width: 600px) {
+                body.bsr-full-video-mode #boardwalk-radio-widget {
+                    width: min(190px, 48vw) !important;
+                    right: 10px !important;
+                    bottom: 10px !important;
+                }
+            }
+        `;
+
+        document.head.appendChild(style);
+    }
+
+    /* =====================================
+       CLEANUP
     ===================================== */
 
     destroy() {
-
         this.destroyed = true;
 
-        this.stopTimer();
+        clearTimeout(this.transitionTimer);
+        clearTimeout(this.retryTimer);
 
-        if (this.transitionTimer !== null) {
-
-            clearTimeout(this.transitionTimer);
-
-            this.transitionTimer = null;
-
-        }
-
-        this.removeVideoListeners();
-
-        this.container
-            ?.querySelectorAll("video")
-            .forEach(video => {
-
-                video.pause();
-
-                video.removeAttribute("src");
-
-                video
-                    .querySelectorAll("source")
-                    .forEach(source => {
-                        source.removeAttribute("src");
-                    });
-
-                video.load();
-
-            });
+        this.layers.forEach(video => {
+            video.pause();
+            video.removeAttribute("src");
+            video.load();
+        });
 
         this.container?.replaceChildren();
 
-        this.activeElement = null;
+        this.visualButton?.remove();
 
-        this.images = [];
-        this.videos = [];
+        this.widget?.removeEventListener(
+            "click",
+            this.onWidgetClick
+        );
 
-        if (
-            window.radioBackgrounds === this
-        ) {
+        window.removeEventListener(
+            "radio:toggle-visuals",
+            this.onVisualToggle
+        );
 
+        document.removeEventListener(
+            "visibilitychange",
+            this.onVisibilityChange
+        );
+
+        document.body.classList.remove(
+            "bsr-full-video-mode"
+        );
+
+        this.widget?.classList.remove(
+            "bsr-widget-mini"
+        );
+
+        if (window.radioBackgrounds === this) {
             delete window.radioBackgrounds;
-
         }
-
     }
-
 }
 
 /* =====================================
@@ -1303,28 +831,19 @@ class RadioBackgrounds {
 ===================================== */
 
 function initializeRadioBackgrounds() {
-
     if (!window.radioBackgrounds) {
-
-        window.radioBackgrounds =
-            new RadioBackgrounds();
-
+        new RadioBackgrounds();
     }
-
 }
 
 if (document.readyState === "loading") {
-
     document.addEventListener(
         "DOMContentLoaded",
         initializeRadioBackgrounds,
         { once: true }
     );
-
 } else {
-
     initializeRadioBackgrounds();
-
 }
 
 export default RadioBackgrounds;
