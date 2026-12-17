@@ -1,6 +1,17 @@
 /* ============================================
    BOARDWALK SKATE RADIO
    BACKGROUND VIDEO CONTROLLER
+
+   SOURCES:
+   /data/backgrounds.json
+   /data/backgrounds2.json
+
+   - iPhone and desktop playback
+   - Continuous shuffled performances
+   - Muted, inline video
+   - 3-second crossfades
+   - Full Video mode
+   - Existing boombox and buttons preserved
 ============================================ */
 
 class RadioBackgrounds {
@@ -24,28 +35,28 @@ class RadioBackgrounds {
         this.videos = [];
         this.queue = [];
         this.queueIndex = 0;
+        this.lastPlayedSrc = null;
+        this.failedVideos = new Set();
 
         this.layers = [];
         this.activeIndex = 0;
+        this.currentItem = null;
 
         this.fadeDuration = 3000;
         this.transitioning = false;
         this.destroyed = false;
         this.paused = false;
         this.fullMode = false;
-
-        this.widget = null;
-        this.visualButton = null;
-
-        this.currentItem = null;
-        this.lastPlayedSrc = null;
+        this.started = false;
 
         this.fadeTimer = null;
         this.retryTimer = null;
         this.monitorTimer = null;
-
         this.transitionToken = 0;
-        this.failedVideos = new Set();
+
+        this.widget = null;
+        this.visualButton = null;
+        this.buttonObserver = null;
 
         this.onVisualToggle = () => this.toggleFullMode();
 
@@ -54,9 +65,7 @@ class RadioBackgrounds {
 
             if (event.target.closest(
                 "button, a, iframe, input"
-            )) {
-                return;
-            }
+            )) return;
 
             this.restoreRadio();
         };
@@ -66,18 +75,22 @@ class RadioBackgrounds {
 
             const video = this.layers[this.activeIndex];
 
-            if (video && video.paused && !this.transitioning) {
-                this.tryPlay(video);
+            if (!video) return;
+
+            if (video.paused && !this.transitioning) {
+                this.tryPlay(video).then(success => {
+                    if (success) {
+                        video.style.opacity = "1";
+                        this.started = true;
+                        this.startMonitor();
+                    }
+                });
             }
         };
 
         this.onVisibilityChange = () => {
-            if (document.hidden || this.paused) return;
-
-            const video = this.layers[this.activeIndex];
-
-            if (video && video.paused && !this.transitioning) {
-                this.tryPlay(video);
+            if (!document.hidden) {
+                this.onUserInteraction();
             }
         };
 
@@ -96,11 +109,9 @@ class RadioBackgrounds {
 
         await this.loadBackgrounds();
 
-        if (this.destroyed) return;
-
-        if (!this.videos.length) {
+        if (this.destroyed || !this.videos.length) {
             console.error(
-                "RadioBackgrounds: No videos found in JSON files."
+                "RadioBackgrounds: No playable videos found."
             );
             return;
         }
@@ -110,7 +121,7 @@ class RadioBackgrounds {
     }
 
     /* =====================================
-       LOAD BOTH PLAYLISTS
+       LOAD BOTH JSON FILES
     ===================================== */
 
     async loadBackgrounds() {
@@ -164,14 +175,14 @@ class RadioBackgrounds {
                 }
 
                 try {
-                    const url = new URL(src, location.origin);
+                    const url = new URL(
+                        src,
+                        window.location.origin
+                    );
 
-                    if (
-                        url.protocol !== "https:" &&
-                        url.protocol !== "http:"
-                    ) {
-                        return;
-                    }
+                    if (!["https:", "http:"].includes(
+                        url.protocol
+                    )) return;
 
                     combined.push({
                         src: url.href,
@@ -192,7 +203,6 @@ class RadioBackgrounds {
 
         this.videos = combined.filter(item => {
             if (seen.has(item.src)) return false;
-
             seen.add(item.src);
             return true;
         });
@@ -222,7 +232,7 @@ class RadioBackgrounds {
     }
 
     /* =====================================
-       TWO VIDEO LAYERS
+       CREATE VIDEO LAYERS
     ===================================== */
 
     createLayers() {
@@ -236,7 +246,7 @@ class RadioBackgrounds {
             video.autoplay = true;
             video.loop = false;
             video.playsInline = true;
-            video.preload = "metadata";
+            video.preload = "auto";
             video.controls = false;
             video.disablePictureInPicture = true;
 
@@ -249,6 +259,7 @@ class RadioBackgrounds {
             Object.assign(video.style, {
                 position: "absolute",
                 inset: "0",
+                display: "block",
                 width: "100%",
                 height: "100%",
                 objectFit: "cover",
@@ -282,6 +293,12 @@ class RadioBackgrounds {
                     index === this.activeIndex &&
                     !this.transitioning
                 ) {
+                    console.error(
+                        "Video playback error:",
+                        video.error?.code,
+                        video.currentSrc
+                    );
+
                     if (this.currentItem) {
                         this.failedVideos.add(
                             this.currentItem.src
@@ -298,7 +315,7 @@ class RadioBackgrounds {
     }
 
     /* =====================================
-       SHUFFLE PLAYLIST
+       SHUFFLE
     ===================================== */
 
     shuffleArray(array) {
@@ -341,8 +358,7 @@ class RadioBackgrounds {
     }
 
     /* =====================================
-       PREPARE VIDEO
-       MOBILE COMPATIBLE
+       LOAD VIDEO
     ===================================== */
 
     prepareVideo(video, item) {
@@ -382,11 +398,9 @@ class RadioBackgrounds {
                 settled = true;
                 cleanup();
 
-                reject(
-                    new Error(
-                        `Video failed: ${item.src}`
-                    )
-                );
+                reject(new Error(
+                    `Video failed to load: ${item.src}`
+                ));
             };
 
             const timeout = setTimeout(
@@ -411,10 +425,10 @@ class RadioBackgrounds {
 
             video.pause();
             video.muted = true;
-
             video.style.transition = "none";
             video.style.opacity = "0";
 
+            video.removeAttribute("src");
             video.src = item.src;
             video.load();
 
@@ -435,12 +449,15 @@ class RadioBackgrounds {
 
         try {
             video.muted = true;
+            video.playsInline = true;
+
             await video.play();
+
             return true;
 
         } catch (error) {
             console.warn(
-                "Background playback waiting:",
+                "Video playback blocked or unavailable:",
                 error
             );
 
@@ -449,7 +466,7 @@ class RadioBackgrounds {
     }
 
     /* =====================================
-       FIRST VIDEO
+       START FIRST VIDEO
     ===================================== */
 
     async startFirstVideo() {
@@ -473,17 +490,20 @@ class RadioBackgrounds {
                 this.currentItem = item;
                 this.lastPlayedSrc = item.src;
 
-                video.style.opacity = "1";
-
                 const started = await this.tryPlay(video);
 
                 if (started) {
+                    video.style.opacity = "1";
+                    this.started = true;
+                    this.startMonitor();
+
                     console.log(
                         "Now showing:",
                         item.title
                     );
-
-                    this.startMonitor();
+                } else {
+                    // Keep video ready for the next user tap.
+                    video.style.opacity = "1";
                 }
 
                 return;
@@ -495,7 +515,7 @@ class RadioBackgrounds {
         }
 
         console.error(
-            "Unable to start any background video."
+            "RadioBackgrounds: All video attempts failed."
         );
     }
 
@@ -511,9 +531,7 @@ class RadioBackgrounds {
                 this.destroyed ||
                 this.paused ||
                 this.transitioning
-            ) {
-                return;
-            }
+            ) return;
 
             this.checkVideoEnd();
 
@@ -527,9 +545,7 @@ class RadioBackgrounds {
             !current ||
             !Number.isFinite(current.duration) ||
             current.duration <= 0
-        ) {
-            return;
-        }
+        ) return;
 
         const remaining =
             current.duration - current.currentTime;
@@ -540,7 +556,7 @@ class RadioBackgrounds {
     }
 
     /* =====================================
-       CROSSFADE TO NEXT VIDEO
+       THREE-SECOND CROSSFADE
     ===================================== */
 
     async next(immediate = false) {
@@ -548,9 +564,7 @@ class RadioBackgrounds {
             this.destroyed ||
             this.paused ||
             this.transitioning
-        ) {
-            return;
-        }
+        ) return;
 
         this.transitioning = true;
 
@@ -583,9 +597,7 @@ class RadioBackgrounds {
                 if (
                     this.destroyed ||
                     token !== this.transitionToken
-                ) {
-                    return;
-                }
+                ) return;
 
                 ready = await this.tryPlay(incoming);
 
@@ -631,9 +643,7 @@ class RadioBackgrounds {
             if (
                 this.destroyed ||
                 token !== this.transitionToken
-            ) {
-                return;
-            }
+            ) return;
 
             outgoing.pause();
             outgoing.removeAttribute("src");
@@ -645,13 +655,9 @@ class RadioBackgrounds {
             this.activeIndex = incomingIndex;
             this.currentItem = item;
             this.lastPlayedSrc = item.src;
-
             this.transitioning = false;
 
-            console.log(
-                "Now showing:",
-                item.title
-            );
+            console.log("Now showing:", item.title);
 
             if (incoming.ended) {
                 this.next(true);
@@ -676,21 +682,11 @@ class RadioBackgrounds {
         if (this.destroyed) return;
 
         this.paused = false;
-
-        const current = this.layers[this.activeIndex];
-
-        if (current && !this.transitioning) {
-            this.tryPlay(current).then(started => {
-                if (started) {
-                    this.startMonitor();
-                }
-            });
-        }
+        this.onUserInteraction();
     }
 
     /* =====================================
        VISUALS BUTTON
-       INSIDE BOOMBOX
     ===================================== */
 
     bindControls() {
@@ -704,7 +700,7 @@ class RadioBackgrounds {
                 this.onWidgetClick
             );
 
-            this.createVisualButton();
+            this.observeWidget();
         }
 
         window.addEventListener(
@@ -729,22 +725,34 @@ class RadioBackgrounds {
         );
     }
 
+    observeWidget() {
+        this.createVisualButton();
+
+        if (this.visualButton) return;
+
+        this.buttonObserver = new MutationObserver(() => {
+            this.createVisualButton();
+
+            if (this.visualButton) {
+                this.buttonObserver.disconnect();
+                this.buttonObserver = null;
+            }
+        });
+
+        this.buttonObserver.observe(this.widget, {
+            childList: true,
+            subtree: true
+        });
+    }
+
     createVisualButton() {
-        if (!this.widget) return;
+        if (!this.widget || this.visualButton) return;
 
         const boombox = this.widget.querySelector(
             ".bsr-widget"
         );
 
-        if (!boombox) {
-            // Widget may initialize after backgrounds.
-            window.addEventListener(
-                "load",
-                () => this.createVisualButton(),
-                { once: true }
-            );
-            return;
-        }
+        if (!boombox) return;
 
         let button = boombox.querySelector(
             ".bsr-visuals-toggle"
@@ -838,6 +846,8 @@ class RadioBackgrounds {
         clearTimeout(this.retryTimer);
         clearInterval(this.monitorTimer);
 
+        this.buttonObserver?.disconnect();
+
         this.layers.forEach(video => {
             video.pause();
             video.removeAttribute("src");
@@ -887,7 +897,7 @@ class RadioBackgrounds {
 }
 
 /* =====================================
-   INITIALIZE ONCE
+   INITIALIZE
 ===================================== */
 
 function initializeRadioBackgrounds() {
