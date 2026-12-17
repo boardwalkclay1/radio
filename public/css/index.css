@@ -1,0 +1,114 @@
+/* BOARDWALK SKATE RADIO - INDEX BACKGROUND */
+
+html,
+body {
+    margin: 0;
+    width: 100%;
+    min-height: 100%;
+}
+
+html {
+    background: #08141d;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    background: transparent;
+    color: white;
+    font-family: 'Outfit', sans-serif;
+}
+
+/* VIDEO BACKGROUND */
+
+#bgCycle {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    overflow: hidden !important;
+    background: #08141d;
+    z-index: 0 !important;
+    pointer-events: none;
+}
+
+#bgCycle video,
+#bgCycle .bsr-background-video {
+    position: absolute !important;
+    inset: 0 !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    visibility: visible !important;
+    pointer-events: none;
+    -webkit-transform: translateZ(0);
+}
+
+/* PAGE CONTENT ABOVE VIDEOS */
+
+.widget-container {
+    position: relative;
+    z-index: 5;
+    width: min(1400px, 95vw);
+    min-height: 100dvh;
+    margin: 0 auto;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#boardwalk-radio-widget {
+    position: relative;
+    width: min(100%, 900px);
+    margin: 0 auto;
+    z-index: 10;
+}
+
+#radioClock {
+    z-index: 6;
+}
+
+/* FULL VIDEO MODE */
+
+body.bsr-full-video-mode #bgCycle {
+    z-index: 50 !important;
+}
+
+body.bsr-full-video-mode #boardwalk-radio-widget {
+    position: fixed !important;
+    right: 12px !important;
+    bottom: 12px !important;
+    left: auto !important;
+    top: auto !important;
+    width: min(280px, 42vw) !important;
+    z-index: 9999 !important;
+    margin: 0 !important;
+}
+
+body.bsr-full-video-mode #radioClock {
+    visibility: hidden;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+    .widget-container {
+        width: 100%;
+        padding: 10px;
+    }
+
+    #boardwalk-radio-widget {
+        width: 100%;
+    }
+
+    body.bsr-full-video-mode #boardwalk-radio-widget {
+        width: min(190px, 48vw) !important;
+        right: 10px !important;
+        bottom: 10px !important;
+    }
+}
