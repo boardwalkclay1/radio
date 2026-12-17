@@ -1,6 +1,6 @@
 /* =====================================
    BOARDWALK SKATE RADIO
-   BOOMBOX WIDGET
+   BOOMBOX WIDGET + VIDEO VISUALS
 ===================================== */
 
 .bsr-widget {
@@ -51,18 +51,40 @@
     --menu-width: 8%;
     --menu-height: 7%;
 
-    /* LARGE BOTTOM BUTTON 1 */
+    /* LARGE BOTTOM BUTTON 1 - SHARE */
     --large-one-top: 77%;
     --large-one-left: 33%;
     --large-one-width: 15.5%;
     --large-one-height: 11.5%;
 
-    /* LARGE BOTTOM BUTTON 2 */
+    /* LARGE BOTTOM BUTTON 2 - JUKEBOX */
     --large-two-top: 77%;
     --large-two-left: 53%;
     --large-two-width: 15.5%;
     --large-two-height: 11.5%;
 }
+
+/* =====================================
+   CENTER RADIO ON ALL PAGES
+===================================== */
+
+#boardwalk-radio-widget {
+    position: relative;
+    display: block;
+    width: min(100%, 900px);
+    max-width: 900px;
+    margin: 0 auto;
+    z-index: 20;
+}
+
+#boardwalk-radio-widget .bsr-widget {
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* =====================================
+   BOOMBOX IMAGE
+===================================== */
 
 .bsr-boombox {
     width: 100%;
@@ -89,6 +111,7 @@
     justify-content: center;
     align-items: center;
 
+    padding: 0 3px;
     text-align: center;
     overflow: hidden;
 
@@ -102,9 +125,9 @@
     border-radius: 6px;
 
     box-shadow:
-        inset 0 3px 8px rgba(0,0,0,.95),
-        inset 0 0 12px rgba(0,255,90,.15),
-        0 0 8px rgba(0,255,90,.2);
+        inset 0 3px 8px rgba(0, 0, 0, .95),
+        inset 0 0 12px rgba(0, 255, 90, .15),
+        0 0 8px rgba(0, 255, 90, .2);
 
     color: #8aff9e;
     isolation: isolate;
@@ -118,7 +141,7 @@
 
     background: linear-gradient(
         160deg,
-        rgba(255,255,255,.12),
+        rgba(255, 255, 255, .12),
         transparent 38%
     );
 
@@ -135,7 +158,7 @@
         0deg,
         transparent 0px,
         transparent 3px,
-        rgba(0,0,0,.12) 4px
+        rgba(0, 0, 0, .12) 4px
     );
 
     pointer-events: none;
@@ -148,7 +171,7 @@
     font-weight: 700;
     line-height: 1.1;
     margin-bottom: 2px;
-    text-shadow: 0 0 6px rgba(255,40,40,.7);
+    text-shadow: 0 0 6px rgba(255, 40, 40, .7);
 }
 
 .bsr-song {
@@ -164,8 +187,8 @@
     white-space: nowrap;
 
     text-shadow:
-        0 0 5px rgba(0,255,90,.65),
-        0 0 12px rgba(0,255,90,.3);
+        0 0 5px rgba(0, 255, 90, .65),
+        0 0 12px rgba(0, 255, 90, .3);
 }
 
 .bsr-artist {
@@ -200,10 +223,10 @@
 
     box-shadow:
         0 0 0 2px #07141c,
-        0 0 0 3px rgba(95,165,185,.35),
-        0 0 18px rgba(83,223,255,.2),
-        inset 0 0 15px rgba(0,0,0,.9),
-        0 5px 12px rgba(0,0,0,.55);
+        0 0 0 3px rgba(95, 165, 185, .35),
+        0 0 18px rgba(83, 223, 255, .2),
+        inset 0 0 15px rgba(0, 0, 0, .9),
+        0 5px 12px rgba(0, 0, 0, .55);
 
     isolation: isolate;
     z-index: 100;
@@ -216,8 +239,8 @@
     border-radius: 6px;
 
     box-shadow:
-        inset 0 2px 3px rgba(255,255,255,.15),
-        inset 0 -3px 6px rgba(0,0,0,.7);
+        inset 0 2px 3px rgba(255, 255, 255, .15),
+        inset 0 -3px 6px rgba(0, 0, 0, .7);
 
     pointer-events: none;
     z-index: 2;
@@ -260,11 +283,7 @@
         transform .15s ease;
 }
 
-/* =====================================
-   FIVE SMALL BUTTONS
-===================================== */
-
-/* 1 - SUPPORT */
+/* FIVE SMALL BUTTONS */
 
 .bsr-support {
     top: var(--support-top);
@@ -273,16 +292,12 @@
     height: var(--support-height);
 }
 
-/* 2 - ABOUT */
-
 .bsr-about {
     top: var(--about-top);
     left: var(--about-left);
     width: var(--about-width);
     height: var(--about-height);
 }
-
-/* 3 - OPEN RADIO */
 
 .bsr-radio {
     top: var(--radio-top);
@@ -291,16 +306,12 @@
     height: var(--radio-height);
 }
 
-/* 4 - PLAY / PAUSE */
-
 .bsr-play {
     top: var(--play-top);
     left: var(--play-left);
     width: var(--play-width);
     height: var(--play-height);
 }
-
-/* 5 - MENU */
 
 .bsr-menu {
     top: var(--menu-top);
@@ -309,9 +320,7 @@
     height: var(--menu-height);
 }
 
-/* =====================================
-   TWO LARGE BOTTOM BUTTONS
-===================================== */
+/* TWO LARGE BOTTOM BUTTONS */
 
 .bsr-large-one {
     top: var(--large-one-top);
@@ -327,18 +336,16 @@
     height: var(--large-two-height);
 }
 
-/* =====================================
-   BUTTON INTERACTIONS
-===================================== */
+/* BUTTON INTERACTIONS */
 
 .bsr-button:hover,
 .bsr-menu:hover,
 .bsr-large-one:hover,
 .bsr-large-two:hover {
-    background: rgba(83,223,255,.12);
+    background: rgba(83, 223, 255, .12);
 
     box-shadow:
-        inset 0 0 10px rgba(83,223,255,.25);
+        inset 0 0 10px rgba(83, 223, 255, .25);
 
     transform: translateY(1px);
 }
@@ -347,11 +354,11 @@
 .bsr-menu:active,
 .bsr-large-one:active,
 .bsr-large-two:active {
-    background: rgba(83,223,255,.22);
+    background: rgba(83, 223, 255, .22);
     transform: translateY(3px);
 
     box-shadow:
-        inset 0 3px 8px rgba(0,0,0,.5);
+        inset 0 3px 8px rgba(0, 0, 0, .5);
 }
 
 .bsr-button:focus-visible,
@@ -363,9 +370,138 @@
 }
 
 /* =====================================
-   POSITIONING GUIDES
-   Change false to true in JS by adding
-   the class bsr-debug to .bsr-widget
+   LONGBOARD VIDEO BACKGROUND
+===================================== */
+
+#boardwalk-visual-background {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    overflow: hidden;
+    background: #080e18;
+    pointer-events: none;
+}
+
+#boardwalk-visual-background video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+#boardwalk-visual-background::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, .32);
+    pointer-events: none;
+}
+
+/* Keep existing page content above video */
+
+body:has(#boardwalk-visual-background) > :not(
+    #boardwalk-visual-background
+) {
+    position: relative;
+    z-index: 1;
+}
+
+/* =====================================
+   VISUAL MODE BUTTON
+===================================== */
+
+#boardwalk-radio-widget .bsr-visuals-toggle {
+    display: block;
+    position: relative;
+    z-index: 1000;
+
+    width: fit-content;
+    min-height: 44px;
+    margin: 12px auto 0;
+    padding: 11px 22px;
+
+    background: rgba(8, 20, 29, .95);
+    border: 2px solid #b7ff68;
+    border-radius: 12px;
+
+    color: #b7ff68;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(183, 255, 104, .18);
+}
+
+#boardwalk-radio-widget .bsr-visuals-toggle:hover {
+    background: #b7ff68;
+    color: #08141d;
+}
+
+#boardwalk-radio-widget .bsr-visuals-toggle:focus-visible {
+    outline: 3px solid #53dfff;
+    outline-offset: 3px;
+}
+
+/* =====================================
+   FULL VIDEO MODE
+===================================== */
+
+body.bsr-full-video-mode #boardwalk-visual-background {
+    z-index: 50;
+}
+
+body.bsr-full-video-mode #boardwalk-visual-background::after {
+    background: rgba(0, 0, 0, .08);
+}
+
+/* Hide regular page content in visual mode */
+
+body.bsr-full-video-mode > :not(
+    #boardwalk-visual-background
+) {
+    z-index: auto;
+}
+
+/* Mini radio in bottom right */
+
+body.bsr-full-video-mode #boardwalk-radio-widget {
+    position: fixed !important;
+    right: 18px !important;
+    bottom: 18px !important;
+    left: auto !important;
+    top: auto !important;
+
+    width: min(280px, 42vw) !important;
+    max-width: 280px !important;
+
+    margin: 0 !important;
+    z-index: 9999 !important;
+
+    transform: none !important;
+}
+
+/* Keep boombox proportional */
+
+body.bsr-full-video-mode #boardwalk-radio-widget .bsr-widget {
+    width: 100%;
+    max-width: 100%;
+}
+
+/* Restore button remains accessible */
+
+body.bsr-full-video-mode .bsr-visuals-toggle {
+    width: 100% !important;
+    margin: 6px auto 0 !important;
+    font-size: 11px !important;
+    padding: 9px 10px !important;
+}
+
+/* =====================================
+   DEBUG POSITIONING
 ===================================== */
 
 .bsr-widget.bsr-debug .bsr-screen,
@@ -377,7 +513,7 @@
 .bsr-widget.bsr-debug .bsr-menu,
 .bsr-widget.bsr-debug .bsr-large-one,
 .bsr-widget.bsr-debug .bsr-large-two {
-    background: rgba(255,0,0,.25);
+    background: rgba(255, 0, 0, .25);
     outline: 2px dashed #ff3333;
 }
 
@@ -387,6 +523,11 @@
 
 @media (max-width: 768px) {
     .bsr-widget {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    #boardwalk-radio-widget {
         width: 100%;
         max-width: 100%;
     }
@@ -405,6 +546,12 @@
 
     .bsr-artist {
         font-size: clamp(4px, 1vw, 7px);
+    }
+
+    body.bsr-full-video-mode #boardwalk-radio-widget {
+        width: min(190px, 48vw) !important;
+        right: 10px !important;
+        bottom: 10px !important;
     }
 }
 
