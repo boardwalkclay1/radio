@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#08141d">
@@ -18,79 +17,72 @@
         rel="stylesheet"
     >
 
-    <!-- EXISTING WIDGET CSS -->
+    <!-- EXISTING RADIO WIDGET CSS -->
     <link rel="stylesheet" href="/css/radio-widget.css">
 
     <style>
-
         * {
             box-sizing: border-box;
         }
 
         html {
             min-height: 100%;
+            background: #08141d;
         }
 
         body {
             margin: 0;
             min-height: 100vh;
+            min-height: 100dvh;
 
-            background:
-                radial-gradient(
-                    circle at center,
-                    #0d2532 0%,
-                    #08141d 35%,
-                    #03090d 100%
-                );
+            background: #08141d;
+            color: #ffffff;
 
             font-family: 'Outfit', sans-serif;
 
             overflow-x: hidden;
+            isolation: isolate;
         }
 
         /* =====================================
-           ANIMATED BACKGROUND
+           VIDEO BACKGROUND
         ===================================== */
 
         #bgCycle {
             position: fixed;
             inset: 0;
 
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+
             overflow: hidden;
             pointer-events: none;
 
             background: #08141d;
 
-            z-index: 0;
+            z-index: -1;
+            transform: translateZ(0);
         }
 
-        #bgCycle img {
+        #bgCycle video,
+        #bgCycle img,
+        #bgCycle .bsr-background-video {
             position: absolute;
             inset: 0;
 
+            display: block;
             width: 100%;
             height: 100%;
 
             object-fit: cover;
+            object-position: center;
+
+            pointer-events: none;
         }
 
         /* =====================================
-           WIDGET CONTAINER
-           SAME LAYOUT AS WORKING TEST PAGE
-        ===================================== */
-
-        .widget-container {
-            position: relative;
-            z-index: 1;
-
-            width: min(1400px, 95vw);
-
-            margin: 0 auto;
-            padding: 20px 40px 40px;
-        }
-
-        /* =====================================
-           RADIO CLOCK CONTAINER
+           RADIO CLOCK
         ===================================== */
 
         #radioClock {
@@ -104,119 +96,155 @@
             padding: 8px 18px;
 
             color: #59e5ff;
-
-            font-size: 0.9rem;
+            font-size: .9rem;
             font-weight: 700;
             text-align: center;
 
-            background: rgba(0, 0, 0, 0.45);
-
-            border: 1px solid rgba(89, 229, 255, 0.25);
+            background: rgba(0, 0, 0, .45);
+            border: 1px solid rgba(89, 229, 255, .25);
             border-radius: 999px;
 
             backdrop-filter: blur(10px);
         }
 
         /* =====================================
-           RESPONSIVE
+           CENTERED RADIO WIDGET
+        ===================================== */
+
+        .widget-container {
+            position: relative;
+            z-index: 5;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            width: min(1400px, 95vw);
+            min-height: calc(100dvh - 75px);
+
+            margin: 0 auto;
+            padding: 20px 40px 40px;
+        }
+
+        #boardwalk-radio-widget {
+            position: relative;
+
+            display: block;
+            width: min(100%, 900px);
+            max-width: 900px;
+
+            margin: 0 auto;
+            z-index: 10;
+        }
+
+        /* =====================================
+           FULL VIDEO MODE
+        ===================================== */
+
+        body.bsr-full-video-mode #bgCycle {
+            z-index: 50 !important;
+        }
+
+        body.bsr-full-video-mode .widget-container {
+            position: static;
+            min-height: 0;
+            padding: 0;
+        }
+
+        body.bsr-full-video-mode #boardwalk-radio-widget {
+            position: fixed !important;
+
+            top: auto !important;
+            left: auto !important;
+            right: 18px !important;
+            bottom: 18px !important;
+
+            width: min(280px, 42vw) !important;
+            max-width: 280px !important;
+
+            margin: 0 !important;
+            z-index: 9999 !important;
+        }
+
+        body.bsr-full-video-mode #radioClock {
+            visibility: hidden;
+        }
+
+        /* =====================================
+           MOBILE
         ===================================== */
 
         @media (max-width: 768px) {
-
             .widget-container {
                 width: 100%;
+                min-height: calc(100dvh - 60px);
                 padding: 15px 10px 30px;
             }
 
+            #boardwalk-radio-widget {
+                width: 100%;
+                max-width: 100%;
+            }
+
             #radioClock {
-                font-size: 0.75rem;
+                font-size: .75rem;
                 padding: 6px 12px;
             }
 
+            #bgCycle video {
+                object-position: center;
+            }
+
+            body.bsr-full-video-mode
+            #boardwalk-radio-widget {
+                width: min(190px, 48vw) !important;
+                max-width: 190px !important;
+
+                right: 10px !important;
+                bottom: 10px !important;
+            }
         }
 
         @media (max-width: 480px) {
-
             .widget-container {
                 padding: 10px 5px 25px;
             }
-
         }
-
     </style>
-
 </head>
 
 <body>
 
-    <!-- =====================================
-         ANIMATED BACKGROUND
-         EXISTING JS LOADS ITS JSON
-    ===================================== -->
+    <!-- CONTINUOUS LONGBOARD VIDEO BACKGROUND -->
 
-    <div id="bgCycle"></div>
+    <div id="bgCycle" aria-hidden="true"></div>
 
-    <!-- =====================================
-         RADIO CLOCK
-    ===================================== -->
+    <!-- RADIO CLOCK -->
 
     <div id="radioClock"></div>
 
-    <!-- =====================================
-         ORIGINAL WORKING BOOMBOX WIDGET
-    ===================================== -->
+    <!-- CENTERED RADIO WIDGET -->
 
     <main class="widget-container">
-
         <div id="boardwalk-radio-widget"></div>
-
     </main>
 
-    <!-- =====================================
-         EXISTING RADIO JS
-    ===================================== -->
+    <!-- EXISTING RADIO CONTROLLERS -->
 
-    <script
-        type="module"
-        src="/js/radio.js"
-    ></script>
+    <script type="module" src="/js/radio.js"></script>
 
-    <!-- =====================================
-         BACKGROUND JS
-         LOADS EXISTING JSON CONFIGURATION
-    ===================================== -->
+    <script type="module" src="/js/radio-backgrounds.js"></script>
 
-    <script
-        type="module"
-        src="/js/radio-backgrounds.js"
-    ></script>
+    <script type="module" src="/js/radio-clock.js"></script>
 
-    <!-- =====================================
-         RADIO CLOCK
-    ===================================== -->
+    <script type="module" src="/js/radio-widget.js"></script>
 
-    <script
-        type="module"
-        src="/js/radio-clock.js"
-    ></script>
+    <script type="module" src="/js/radio-menu.js"></script>
 
-    <!-- =====================================
-         ORIGINAL BOOMBOX WIDGET
-    ===================================== -->
+    <!-- SHARE CONTROLLER -->
 
-    <script
-        type="module"
-        src="/js/radio-widget.js"
-    ></script>
-
-    <!-- =====================================
-         RADIO MENU
-    ===================================== -->
-
-    <script
-        type="module"
-        src="/js/radio-menu.js"
-    ></script>
+    <script src="/js/radio-share.js" defer></script>
 
 </body>
 </html>
