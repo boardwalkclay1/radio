@@ -1,6 +1,13 @@
+/* ============================================
+   BOARDWALK SKATE RADIO
+   BOOMBOX RADIO WIDGET
+============================================ */
+
 class BoardwalkRadioWidget {
     constructor() {
-        this.container = document.getElementById('boardwalk-radio-widget');
+        this.container = document.getElementById(
+            'boardwalk-radio-widget'
+        );
 
         if (!this.container) return;
 
@@ -13,10 +20,19 @@ class BoardwalkRadioWidget {
         this.audio = null;
         this.connectedAudio = null;
 
+        this.streamURL = 'https://streaming.live365.com/a50095';
+
+        this.playerURL =
+            'https://live365.com/embeds/v1/player/a50095?s=md&m=dark&c=mp3';
+
         this.build();
         this.bindEvents();
         this.startTicker();
     }
+
+    /* =====================================
+       BUILD WIDGET
+    ===================================== */
 
     build() {
         this.container.innerHTML = `
@@ -40,42 +56,44 @@ class BoardwalkRadioWidget {
                     </div>
 
                     <div class="bsr-song" id="bsrSong">
-                        ${this.state.song}
+                        BOARDWALK SKATE RADIO
                     </div>
 
                     <div class="bsr-artist" id="bsrArtist">
-                        ${this.state.artist}
+                        Keep It Simple. Keep It Rolling.
                     </div>
 
                 </div>
 
-                <!-- FIVE SMALL BUTTONS -->
+                <!-- BUTTON 1: SUPPORT -->
 
-                <!-- SUPPORT -->
                 <button
                     type="button"
                     class="bsr-button bsr-support"
-                    aria-label="Support"
+                    aria-label="Support Boardwalk Skate Radio"
                     title="Support"
                 ></button>
 
-                <!-- ABOUT -->
+                <!-- BUTTON 2: ABOUT -->
+
                 <button
                     type="button"
                     class="bsr-button bsr-about"
-                    aria-label="About"
+                    aria-label="About Boardwalk Skate Radio"
                     title="About"
                 ></button>
 
-                <!-- OPEN RADIO -->
+                <!-- BUTTON 3: OPEN RADIO -->
+
                 <button
                     type="button"
                     class="bsr-button bsr-radio"
-                    aria-label="Open Radio"
+                    aria-label="Open Radio Homepage"
                     title="Open Radio"
                 ></button>
 
-                <!-- PLAY / PAUSE -->
+                <!-- BUTTON 4: PLAY / PAUSE -->
+
                 <button
                     type="button"
                     class="bsr-button bsr-play paused"
@@ -84,14 +102,14 @@ class BoardwalkRadioWidget {
                     aria-pressed="false"
                 ></button>
 
-                <!-- MENU -->
+                <!-- BUTTON 5: MENU -->
+
                 <button
                     type="button"
                     class="bsr-button bsr-menu"
-                    aria-label="Open Menu"
+                    aria-label="Open Radio Menu"
                     title="Open Menu"
                     aria-expanded="false"
-                    aria-controls="radioDrawer"
                 ></button>
 
                 <!-- LIVE365 PLAYER -->
@@ -99,15 +117,16 @@ class BoardwalkRadioWidget {
                 <div class="bsr-player">
 
                     <iframe
-                        src="https://live365.com/embeds/v1/player/a50095?s=md&amp;m=dark&amp;c=mp3"
+                        src="${this.playerURL.replace(/&/g, '&amp;')}"
                         title="Boardwalk Skate Radio Live365 Player"
                         loading="lazy"
                         allow="autoplay"
+                        referrerpolicy="strict-origin-when-cross-origin"
                     ></iframe>
 
                 </div>
 
-                <!-- LARGE LEFT BUTTON - SHARE -->
+                <!-- LARGE LEFT BUTTON: SHARE -->
 
                 <button
                     type="button"
@@ -116,22 +135,42 @@ class BoardwalkRadioWidget {
                     title="Share Radio"
                 ></button>
 
-                <!-- LARGE RIGHT BUTTON - JUKEBOX -->
+                <!-- LARGE RIGHT BUTTON: JUKEBOX -->
 
                 <button
                     type="button"
                     class="bsr-button bsr-large-two"
-                    aria-label="Open Jukebox"
+                    aria-label="Open Boardwalk Jukebox"
                     title="Jukebox"
                 ></button>
 
             </div>
         `;
 
-        this.widget = this.container.querySelector('.bsr-widget');
-        this.playButton = this.container.querySelector('.bsr-play');
-        this.menuButton = this.container.querySelector('.bsr-menu');
+        this.widget = this.container.querySelector(
+            '.bsr-widget'
+        );
+
+        this.playButton = this.container.querySelector(
+            '.bsr-play'
+        );
+
+        this.menuButton = this.container.querySelector(
+            '.bsr-menu'
+        );
+
+        this.songElement = this.container.querySelector(
+            '#bsrSong'
+        );
+
+        this.artistElement = this.container.querySelector(
+            '#bsrArtist'
+        );
     }
+
+    /* =====================================
+       BUTTON EVENTS
+    ===================================== */
 
     bindEvents() {
         const bind = (selector, handler) => {
@@ -140,31 +179,31 @@ class BoardwalkRadioWidget {
                 ?.addEventListener('click', handler);
         };
 
-        // BUTTON 1 - SUPPORT
+        // SUPPORT
 
         bind('.bsr-support', () => {
             window.location.href = '/pages/support.html';
         });
 
-        // BUTTON 2 - ABOUT
+        // ABOUT
 
         bind('.bsr-about', () => {
             window.location.href = '/pages/about.html';
         });
 
-        // BUTTON 3 - OPEN RADIO
+        // RADIO HOMEPAGE
 
         bind('.bsr-radio', () => {
             window.location.href = '/';
         });
 
-        // BUTTON 4 - PLAY / PAUSE
+        // PLAY / PAUSE
 
         bind('.bsr-play', () => {
             this.togglePlay();
         });
 
-        // BUTTON 5 - RADIO MENU
+        // MENU
 
         bind('.bsr-menu', () => {
             window.dispatchEvent(
@@ -172,7 +211,8 @@ class BoardwalkRadioWidget {
             );
         });
 
-        // LARGE LEFT BUTTON - COMPLETE SHARE PANEL
+        // SHARE
+        // Handled by /js/radio-share.js
 
         bind('.bsr-large-one', () => {
             window.dispatchEvent(
@@ -180,13 +220,13 @@ class BoardwalkRadioWidget {
             );
         });
 
-        // LARGE RIGHT BUTTON - JUKEBOX
+        // JUKEBOX
 
         bind('.bsr-large-two', () => {
-            window.location.href = '/pages/jukebox.html';
+            window.location.href = '/jukebox/index.html';
         });
 
-        // CONNECT EXISTING RADIO AUDIO
+        // EXISTING RADIO AUDIO
 
         if (window.radio?.audio) {
             this.connectAudioEvents(window.radio.audio);
@@ -230,19 +270,23 @@ class BoardwalkRadioWidget {
         );
     }
 
-    // =====================================
-    // RADIO AUDIO
-    // =====================================
+    /* =====================================
+       RADIO AUDIO
+    ===================================== */
 
     getAudio() {
+        // Reuse the existing radio audio player
+        // when one is available.
+
         if (window.radio?.audio) {
             return window.radio.audio;
         }
 
+        // Otherwise create one shared audio
+        // element for this widget.
+
         if (!this.audio) {
-            this.audio = new Audio(
-                'https://streaming.live365.com/a50095'
-            );
+            this.audio = new Audio(this.streamURL);
 
             this.audio.preload = 'none';
         }
@@ -259,6 +303,7 @@ class BoardwalkRadioWidget {
             try {
                 await audio.play();
                 this.setPlaying(true);
+
             } catch (error) {
                 console.error(
                     'Boardwalk Skate Radio playback failed:',
@@ -267,14 +312,21 @@ class BoardwalkRadioWidget {
 
                 this.setPlaying(false);
             }
+
         } else {
             audio.pause();
             this.setPlaying(false);
         }
     }
 
+    /* =====================================
+       AUDIO EVENTS
+    ===================================== */
+
     connectAudioEvents(audio) {
-        if (this.connectedAudio === audio) return;
+        if (!audio || this.connectedAudio === audio) {
+            return;
+        }
 
         this.connectedAudio = audio;
 
@@ -297,62 +349,80 @@ class BoardwalkRadioWidget {
         this.setPlaying(!audio.paused);
     }
 
+    /* =====================================
+       PLAY BUTTON STATE
+    ===================================== */
+
     setPlaying(playing) {
-        this.state.playing = playing;
+        this.state.playing = Boolean(playing);
 
         if (!this.playButton) return;
 
         this.playButton.classList.toggle(
             'playing',
-            playing
+            this.state.playing
         );
 
         this.playButton.classList.toggle(
             'paused',
-            !playing
+            !this.state.playing
         );
 
         this.playButton.setAttribute(
             'aria-pressed',
-            String(playing)
+            String(this.state.playing)
         );
 
         this.playButton.setAttribute(
             'aria-label',
-            playing ? 'Pause Radio' : 'Play Radio'
+            this.state.playing
+                ? 'Pause Radio'
+                : 'Play Radio'
         );
 
-        this.playButton.title = playing
+        this.playButton.title = this.state.playing
             ? 'Pause Radio'
             : 'Play Radio';
     }
 
-    // =====================================
-    // RADIO DISPLAY
-    // =====================================
+    /* =====================================
+       RADIO DISPLAY
+    ===================================== */
 
     updateSong(song, artist) {
-        const songElement = this.container.querySelector('#bsrSong');
-        const artistElement = this.container.querySelector('#bsrArtist');
+        this.state.song =
+            song || 'BOARDWALK SKATE RADIO';
 
-        if (songElement) {
-            songElement.textContent = song;
+        this.state.artist =
+            artist || 'Keep It Simple. Keep It Rolling.';
+
+        if (this.songElement) {
+            this.songElement.textContent = this.state.song;
         }
 
-        if (artistElement) {
-            artistElement.textContent = artist;
+        if (this.artistElement) {
+            this.artistElement.textContent = this.state.artist;
         }
     }
+
+    /* =====================================
+       NOW PLAYING TICKER
+    ===================================== */
 
     startTicker() {
-        // Reserved for future Live365 now-playing metadata.
+        // Reserved for Live365 now-playing metadata.
+        // No unnecessary polling until the metadata
+        // source is connected.
     }
 
-    // =====================================
-    // CLEANUP
-    // =====================================
+    /* =====================================
+       CLEANUP
+    ===================================== */
 
     destroy() {
+        // Only stop audio created by this widget.
+        // Never destroy the main radio's audio.
+
         if (this.audio) {
             this.audio.pause();
             this.audio.removeAttribute('src');
@@ -375,6 +445,8 @@ class BoardwalkRadioWidget {
             this.handleMenuClose
         );
 
+        this.connectedAudio = null;
+
         this.container.replaceChildren();
 
         delete this.container.dataset.bsrInitialized;
@@ -385,28 +457,32 @@ class BoardwalkRadioWidget {
     }
 }
 
-// =====================================
-// GLOBAL ACCESS
-// =====================================
+/* ============================================
+   GLOBAL ACCESS
+============================================ */
 
 window.BoardwalkRadioWidget = BoardwalkRadioWidget;
 
-// =====================================
-// INITIALIZE
-// =====================================
+/* ============================================
+   INITIALIZATION
+============================================ */
 
 function initializeBoardwalkRadioWidget() {
     const container = document.getElementById(
         'boardwalk-radio-widget'
     );
 
-    if (!container || container.dataset.bsrInitialized) {
+    if (
+        !container ||
+        container.dataset.bsrInitialized === 'true'
+    ) {
         return;
     }
 
     container.dataset.bsrInitialized = 'true';
 
-    window.boardwalkRadioWidget = new BoardwalkRadioWidget();
+    window.boardwalkRadioWidget =
+        new BoardwalkRadioWidget();
 }
 
 if (document.readyState === 'loading') {
