@@ -1,58 +1,181 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#051118">
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Boardwalk Skate Radio</title>
 
-<title>About Boardwalk Skate Radio</title>
+    <meta name="description"
+        content="Discover Boardwalk Skate Radio, the exclusive home of Boardwalk Clay's official longboard performances, music, and interactive Jukebox experience.">
 
-<meta name="description" content="Boardwalk Skate Radio was built by a skater for skaters. Learn the story behind the station and the mission driving it forward.">
+    <link rel="canonical"
+        href="https://boardwalkclay.party/pages/about.html">
 
-<meta property="og:site_name" content="Boardwalk Skate Radio">
-<meta property="og:title" content="About Boardwalk Skate Radio">
-<meta property="og:description" content="Built by a skater. Built for skaters. Learn why Boardwalk Skate Radio exists.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://boardwalkclay.party/pages/about.html">
-<meta property="og:image" content="https://boardwalkclay.party/img/brw-logo.png">
+    <meta property="og:site_name" content="Boardwalk Skate Radio">
+    <meta property="og:title" content="About Boardwalk Skate Radio">
+    <meta property="og:description"
+        content="Built by a skater, for skaters. Official longboard performances, nonstop music, and the Boardwalk Jukebox.">
+    <meta property="og:type" content="website">
+    <meta property="og:url"
+        content="https://boardwalkclay.party/pages/about.html">
+    <meta property="og:image"
+        content="https://boardwalkclay.party/img/brw-logo.png">
 
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="About Boardwalk Skate Radio">
-<meta name="twitter:description" content="Built by a skater for skaters. A station dedicated to the ride.">
-<meta name="twitter:image" content="https://boardwalkclay.party/img/brw-logo.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="About Boardwalk Skate Radio">
+    <meta name="twitter:description"
+        content="The official home for Boardwalk Clay's longboard performances and skate radio.">
+    <meta name="twitter:image"
+        content="https://boardwalkclay.party/img/brw-logo.png">
 
-<link rel="stylesheet" href="/css/pages.css">
+    <link rel="stylesheet" href="/css/pages.css">
 
+    <style>
+        .about-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            margin: 25px auto 35px;
+        }
+
+        .about-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 48px;
+            padding: 13px 25px;
+
+            background: rgba(5, 17, 24, .88);
+            border: 1px solid rgba(89, 229, 255, .45);
+            border-radius: 999px;
+
+            color: #59e5ff;
+            font: inherit;
+            font-weight: 800;
+            text-align: center;
+            text-decoration: none;
+
+            transition:
+                background .2s ease,
+                transform .2s ease;
+        }
+
+        .about-button:hover {
+            background: rgba(89, 229, 255, .15);
+            transform: translateY(-2px);
+        }
+
+        .about-button:focus-visible {
+            outline: 3px solid #fff;
+            outline-offset: 4px;
+        }
+
+        .about-highlight {
+            color: #59e5ff;
+            font-weight: 800;
+        }
+
+        .about-founder-image {
+            display: block;
+            width: 500px;
+            max-width: 100%;
+            height: auto;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+
+            margin: 30px auto;
+            border: 4px solid rgba(89, 229, 255, .35);
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .35);
+        }
+
+        .about-feature {
+            padding: 25px;
+            margin: 25px 0;
+
+            background: linear-gradient(
+                145deg,
+                rgba(0, 180, 216, .12),
+                rgba(5, 17, 24, .9)
+            );
+
+            border: 1px solid rgba(89, 229, 255, .25);
+            border-radius: 20px;
+        }
+
+        .about-feature h3 {
+            color: #59e5ff;
+        }
+
+        .about-note {
+            color: #bfd9e0;
+            font-size: .9rem;
+        }
+
+        .about-closing {
+            text-align: center;
+            padding-bottom: 40px;
+        }
+
+        @media (max-width: 600px) {
+            .about-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .about-feature {
+                padding: 18px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .about-button {
+                transition: none;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
 <main class="page-container">
 
+    <!-- BACK TO RADIO -->
+
+    <nav class="about-actions" aria-label="Page navigation">
+        <a href="/" class="about-button">
+            ← Back to Boardwalk Skate Radio
+        </a>
+    </nav>
+
+    <!-- HERO -->
+
     <section class="page-hero">
+        <span class="page-tag">OUR STORY</span>
 
-        <span class="page-tag">
-            OUR STORY
-        </span>
-
-        <h1>
-            THE FIRST RADIO BUILT FOR THE RIDE
-        </h1>
+        <h1>THE FIRST RADIO BUILT FOR THE RIDE</h1>
 
         <p>
-            Skaters have always had music. We just never had a station of our own.
+            Skaters have always had music.
+            We just never had a station of our own.
         </p>
 
+        <p>
+            Boardwalk Skate Radio brings together
+            music, longboard performances,
+            and an experience built around skate culture.
+        </p>
     </section>
 
+    <!-- WHY I BUILT IT -->
+
     <section class="page-section">
+        <h2>Why I Built Boardwalk Skate Radio</h2>
 
-        <h2>
-            Why I Built Boardwalk Skate Radio
-        </h2>
-
-        <p>
-            Every skater knows the feeling.
-        </p>
+        <p>Every skater knows the feeling.</p>
 
         <p>
             You're ready to ride.
@@ -61,9 +184,7 @@
             The only thing missing is music.
         </p>
 
-        <p>
-            Then comes the search.
-        </p>
+        <p>Then comes the search.</p>
 
         <p>
             You scroll through playlists.
@@ -74,72 +195,134 @@
         </p>
 
         <p>
-            Before long you've spent more time looking for music than actually skating.
+            Before long, you've spent more time
+            looking for music than actually skating.
         </p>
+
+        <p>I got tired of that.</p>
+
+        <p>So I built Boardwalk Skate Radio.</p>
 
         <p>
-            I got tired of that.
+            But there was another reason,
+            one that came directly from my experience
+            sharing my longboard performances online.
         </p>
-
-        <p>
-            So I built Boardwalk Skate Radio.
-        </p>
-
     </section>
 
-    <section class="page-section">
+    <!-- SOCIAL MEDIA AND OFFICIAL PERFORMANCES -->
 
-        <h2>
-            Meet The Founder
-        </h2>
+    <section class="page-section">
+        <span class="page-tag">THE OFFICIAL PERFORMANCE HOME</span>
+
+        <h2>Why I Needed My Own Platform</h2>
+
+        <p>
+            Music has always been part of my longboard dancing.
+            The rhythm, the movement, and the song
+            come together to create the performance.
+        </p>
+
+        <p>
+            But when I posted my skating videos on social media,
+            some of those performances were muted.
+        </p>
+
+        <p>
+            That meant people could watch the movement,
+            but they couldn't experience the performance
+            the way I intended.
+        </p>
+
+        <p>
+            I wanted a home for my work
+            where I could build the viewing experience
+            around my skating, my music,
+            and my own creative direction.
+        </p>
+
+        <p>
+            So I created my own platform.
+        </p>
+
+        <div class="about-feature">
+            <h3>My Official Longboard Performances</h3>
+
+            <p>
+                <span class="about-highlight">
+                    Boardwalk Skate Radio is the exclusive
+                    platform I use for my official
+                    longboard performances.
+                </span>
+            </p>
+
+            <p>
+                This is where I bring my skating visuals
+                and the radio experience together.
+                Visitors can watch my longboard videos
+                while listening to the station,
+                or switch into Full Video mode
+                to enjoy the visuals.
+            </p>
+
+            <p>
+                My official performance platform
+                is directly accessible at:
+            </p>
+
+            <div class="about-actions">
+                <a
+                    class="about-button"
+                    href="https://boardwalkclay.party/"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    Visit BoardwalkClay.party →
+                </a>
+            </div>
+        </div>
+
+        <p>
+            It's more than a place to upload videos.
+            It's a home for the performances
+            and the skate culture behind them.
+        </p>
+    </section>
+
+    <!-- FOUNDER -->
+
+    <section class="page-section">
+        <h2>Meet The Founder</h2>
 
         <img
             src="/img/backgrounds/me-profile.jpeg"
             alt="Boardwalk Clay"
-            loading="lazy"
+            class="about-founder-image"
             width="500"
             height="500"
-            style="
-                width:500px;
-                max-width:100%;
-                height:500px;
-                object-fit:cover;
-                border-radius:24px;
-                display:block;
-                margin:30px auto;
-                border:4px solid rgba(89,229,255,.35);
-                box-shadow:0 20px 60px rgba(0,0,0,.35);
-            "
-        >
+            loading="lazy">
 
-        <h3>
-            Boardwalk Clay
-        </h3>
+        <h3>Boardwalk Clay</h3>
 
         <p>
-            Boardwalk Skate Radio was founded by Clayvonte Broach,
+            Boardwalk Skate Radio was founded by
+            Clayvonte Broach,
             better known as Boardwalk Clay.
         </p>
 
         <p>
             Clay is a professional longboard dancer,
-            performer,
-            creator,
-            entrepreneur,
+            performer, creator, entrepreneur,
             and lifelong lover of music.
         </p>
 
         <p>
             Throughout years of skating,
-            traveling,
-            performing,
+            traveling, performing,
             and meeting other riders,
             one thing became obvious:
         </p>
 
-        <p>
-            Music is part of skateboarding culture.
-        </p>
+        <p>Music is part of skateboarding culture.</p>
 
         <p>
             It influences our style.
@@ -150,70 +333,222 @@
         </p>
 
         <p>
-            Boardwalk Skate Radio was created to give that culture a station it could finally call home.
+            Boardwalk Skate Radio was created
+            to give that culture a station
+            it could finally call home.
         </p>
-
     </section>
 
-    <section class="page-section">
+    <!-- MORE THAN MUSIC -->
 
-        <h2>
-            More Than Just Music
-        </h2>
+    <section class="page-section">
+        <h2>More Than Just Music</h2>
 
         <p>
             This isn't just another internet radio station.
         </p>
 
         <p>
-            It's a project built specifically around skate culture.
+            It's a project built specifically
+            around skate culture.
         </p>
 
         <p>
             Whether you're a longboard dancer,
-            cruiser,
-            street skater,
-            downhill rider,
-            beginner,
-            or veteran,
-            the station was designed to give you something you can turn on and immediately enjoy.
+            cruiser, street skater,
+            downhill rider, beginner, or veteran,
+            the station was designed to give you
+            something you can turn on
+            and immediately enjoy.
         </p>
-
     </section>
 
-    <section class="page-section">
+    <!-- REAL USE -->
 
-        <h2>
-            Built For Real Use
-        </h2>
+    <section class="page-section">
+        <h2>Built For Real Use</h2>
 
         <p>
             Boardwalk Skate Radio isn't just for solo rides.
         </p>
 
         <p>
-            Imagine showing up to a group ride and everyone tuning into the same station.
+            Imagine showing up to a group ride
+            and everyone tuning into the same station.
         </p>
 
         <p>
-            Imagine arriving at a skate meetup and having instant music ready for the entire group.
+            Imagine arriving at a skate meetup
+            and having instant music ready
+            for the entire group.
         </p>
 
         <p>
-            Imagine hosting an event and not needing someone to babysit a playlist all day.
+            Imagine hosting an event
+            and not needing someone to babysit
+            a playlist all day.
         </p>
 
-        <p>
-            That's part of the vision.
-        </p>
-
+        <p>That's part of the vision.</p>
     </section>
 
-    <section class="page-section">
+    <!-- JUKEBOX -->
 
-        <h2>
-            Building The Future
-        </h2>
+    <section class="page-section" id="jukebox">
+        <span class="page-tag">THE BOARDWALK JUKEBOX</span>
+
+        <h2>A Jukebox With Real Rewards</h2>
+
+        <p>
+            The Boardwalk Jukebox is being developed
+            as more than a way to participate
+            in the station's music experience.
+        </p>
+
+        <p>
+            It's also planned as a community experience
+            where listeners can schedule music,
+            take part in special milestones,
+            and have opportunities to win prizes.
+        </p>
+
+        <div class="about-feature">
+            <h3>Milestone Prize Giveaways</h3>
+
+            <p>
+                Special Jukebox participation numbers
+                will be designated as prize milestones.
+            </p>
+
+            <p>
+                For example, the 20th, 100th,
+                or 300th qualifying participation
+                could earn a designated prize.
+            </p>
+
+            <p>
+                These will be standing milestones.
+                Each prize opportunity remains available
+                until a qualifying participant
+                reaches that position.
+            </p>
+
+            <p>
+                The Jukebox system will track participation
+                and order so the milestones
+                can be determined fairly.
+            </p>
+        </div>
+
+        <div class="about-feature">
+            <h3>Scheduling Music</h3>
+
+            <p>
+                Listeners will be able to schedule
+                Jukebox selections up to one week ahead.
+            </p>
+
+            <p>
+                The schedule will have a rolling cutoff,
+                preventing bookings beyond that window.
+            </p>
+
+            <p>
+                As scheduled songs play,
+                their slots will become available again,
+                allowing new selections to enter
+                the Jukebox schedule.
+            </p>
+        </div>
+
+        <div class="about-feature">
+            <h3>Midnight Player Reveal</h3>
+
+            <p>
+                The Jukebox will track participating players
+                and their order throughout the day.
+            </p>
+
+            <p>
+                At 12:00 midnight, the system will publish
+                the usernames of that day's participants,
+                creating a daily record of participation.
+            </p>
+
+            <p>
+                The Jukebox will continue operating
+                while the new day's participation
+                is tracked separately.
+            </p>
+
+            <p class="about-note">
+                Public participation records will use
+                usernames, not private contact
+                or shipping information.
+            </p>
+        </div>
+
+        <div class="about-feature">
+            <h3>Prizes And Winner Verification</h3>
+
+            <p>
+                When a qualifying player reaches
+                a prize milestone, the system
+                will identify the potential winner.
+            </p>
+
+            <p>
+                Winners will be contacted privately
+                to verify eligibility and provide
+                the shipping details needed
+                to receive their prize.
+            </p>
+
+            <p>
+                Mailing addresses and personal information
+                will not appear on public Jukebox lists.
+            </p>
+
+            <p>
+                The full Jukebox system will include
+                player tracking, scheduling,
+                prize records, and winner management.
+            </p>
+        </div>
+
+        <p>
+            Proceeds from the Boardwalk Jukebox
+            will help support the radio station
+            and expand its music catalog.
+        </p>
+
+        <p>
+            Full rules, prize details,
+            scheduling information,
+            and participation instructions
+            will be available in the Jukebox section.
+        </p>
+
+        <div class="about-actions">
+            <a
+                class="about-button"
+                href="/jukebox/index.html">
+                Explore The Boardwalk Jukebox →
+            </a>
+        </div>
+
+        <p class="about-note">
+            The prize and scheduling features described here
+            are planned features. Official eligibility,
+            prize terms, and participation rules
+            will be published before giveaways begin.
+        </p>
+    </section>
+
+    <!-- FUTURE -->
+
+    <section class="page-section">
+        <h2>Building The Future</h2>
 
         <p>
             Boardwalk Skate Radio is just getting started.
@@ -224,7 +559,9 @@
             introducing listener participation,
             developing the Boardwalk Jukebox,
             creating sponsorship opportunities,
-            and building new tools that make the station even more useful to the skate community.
+            and building new tools that make
+            the station even more useful
+            to the skate community.
         </p>
 
         <p>
@@ -232,40 +569,43 @@
         </p>
 
         <p>
-            Give skaters a station they can call their own.
+            Give skaters a station
+            they can call their own.
         </p>
-
     </section>
 
+    <!-- MISSION -->
+
     <section class="page-section">
+        <h2>The Mission</h2>
 
-        <h2>
-            The Mission
-        </h2>
+        <p>Keep great music playing.</p>
+        <p>Support skate culture.</p>
+        <p>Encourage creativity.</p>
+        <p>Bring people together.</p>
+        <p>Give performances a home.</p>
+        <p>Keep rolling.</p>
+    </section>
 
+    <!-- BACK -->
+
+    <section class="page-section about-closing">
         <p>
-            Keep great music playing.
+            <strong class="about-highlight">
+                Keep It Simple. Keep It Rolling.
+            </strong>
         </p>
 
-        <p>
-            Support skate culture.
-        </p>
-
-        <p>
-            Encourage creativity.
-        </p>
-
-        <p>
-            Bring people together.
-        </p>
-
-        <p>
-            Keep rolling.
-        </p>
-
+        <div class="about-actions">
+            <a href="/" class="about-button">
+                ← Back to Boardwalk Skate Radio
+            </a>
+        </div>
     </section>
 
 </main>
+
+<script type="module" src="/js/radio-menu.js"></script>
 
 </body>
 </html>
