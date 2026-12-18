@@ -1,6 +1,6 @@
 /* ============================================
    BOARDWALK SKATE RADIO
-   BOOMBOX WIDGET + VIDEO BACKGROUNDS
+   BOOMBOX WIDGET + FULL VIDEO MODE
 ============================================ */
 
 :root {
@@ -10,8 +10,17 @@
 }
 
 /* =====================================
-   BOOMBOX POSITION VARIABLES
+   RADIO WIDGET
 ===================================== */
+
+#boardwalk-radio-widget {
+    position: relative;
+    display: block;
+    width: min(100%, 900px);
+    max-width: 900px;
+    margin: 0 auto;
+    z-index: 20;
+}
 
 .bsr-widget {
     position: relative;
@@ -75,98 +84,6 @@
 }
 
 /* =====================================
-   BACKGROUND VIDEO CONTAINER
-   ACTUAL ID USED BY RADIO-BACKGROUNDS.JS
-===================================== */
-
-#bgCycle {
-    position: fixed !important;
-    inset: 0;
-
-    width: 100%;
-    height: 100vh;
-    height: 100dvh;
-
-    overflow: hidden;
-    pointer-events: none;
-
-    background: #08141d;
-    z-index: 0 !important;
-
-    isolation: isolate;
-}
-
-/* BOTH CROSSFADE VIDEO LAYERS */
-
-#bgCycle video,
-#bgCycle .bsr-background-video {
-    position: absolute;
-    inset: 0;
-
-    display: block;
-    width: 100%;
-    height: 100%;
-
-    object-fit: cover;
-    object-position: center;
-
-    pointer-events: none;
-    backface-visibility: hidden;
-}
-
-/* No dark overlay hiding the videos */
-
-#bgCycle::before,
-#bgCycle::after {
-    content: none;
-}
-
-/* =====================================
-   PAGE CONTENT ABOVE BACKGROUND
-===================================== */
-
-body > .widget-container {
-    position: relative;
-    z-index: 5;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    width: min(1400px, 95vw);
-    min-height: calc(100dvh - 75px);
-
-    margin: 0 auto;
-    padding: 20px 40px 40px;
-}
-
-#radioClock {
-    position: relative;
-    z-index: 6;
-}
-
-/* =====================================
-   CENTERED RADIO WIDGET
-===================================== */
-
-#boardwalk-radio-widget {
-    position: relative;
-    display: block;
-
-    width: min(100%, 900px);
-    max-width: 900px;
-
-    margin: 0 auto;
-    z-index: 20;
-}
-
-#boardwalk-radio-widget .bsr-widget {
-    width: 100%;
-    margin: 0 auto;
-}
-
-/* =====================================
    BOOMBOX IMAGE
 ===================================== */
 
@@ -174,7 +91,6 @@ body > .widget-container {
     display: block;
     width: 100%;
     height: auto;
-
     user-select: none;
     pointer-events: none;
     -webkit-user-drag: none;
@@ -186,7 +102,6 @@ body > .widget-container {
 
 .bsr-screen {
     position: absolute;
-
     top: var(--screen-top);
     left: var(--screen-left);
     width: var(--screen-width);
@@ -224,13 +139,11 @@ body > .widget-container {
     content: "";
     position: absolute;
     inset: 0;
-
     background: linear-gradient(
         160deg,
         rgba(255,255,255,.12),
         transparent 38%
     );
-
     pointer-events: none;
     z-index: 2;
 }
@@ -239,14 +152,12 @@ body > .widget-container {
     content: "";
     position: absolute;
     inset: 0;
-
     background: repeating-linear-gradient(
         0deg,
         transparent 0px,
         transparent 3px,
         rgba(0,0,0,.12) 4px
     );
-
     pointer-events: none;
     z-index: 3;
 }
@@ -257,7 +168,6 @@ body > .widget-container {
     font-weight: 700;
     line-height: 1.1;
     margin-bottom: 2px;
-
     text-shadow: 0 0 6px rgba(255,40,40,.7);
 }
 
@@ -267,7 +177,6 @@ body > .widget-container {
     font-weight: 900;
     line-height: 1.1;
     text-transform: uppercase;
-
     max-width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -283,7 +192,6 @@ body > .widget-container {
     font-size: clamp(5px, .7vw, 9px);
     line-height: 1.1;
     margin-top: 2px;
-
     max-width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -296,7 +204,6 @@ body > .widget-container {
 
 .bsr-player {
     position: absolute;
-
     top: var(--player-top);
     left: var(--player-left);
     width: var(--player-width);
@@ -304,7 +211,6 @@ body > .widget-container {
 
     overflow: hidden;
     background: #050b10;
-
     border: 3px solid #263e49;
     border-radius: 9px;
 
@@ -324,11 +230,9 @@ body > .widget-container {
     position: absolute;
     inset: 0;
     border-radius: 6px;
-
     box-shadow:
         inset 0 2px 3px rgba(255,255,255,.15),
         inset 0 -3px 6px rgba(0,0,0,.7);
-
     pointer-events: none;
     z-index: 2;
 }
@@ -337,32 +241,24 @@ body > .widget-container {
     display: block;
     width: 100%;
     height: 100%;
-
     border: none;
     border-radius: 5px;
     background: #050b10;
 }
 
 /* =====================================
-   PHYSICAL BUTTONS
+   SEVEN ORIGINAL BUTTONS
 ===================================== */
 
-.bsr-button,
-.bsr-menu,
-.bsr-large-one,
-.bsr-large-two {
+.bsr-widget .bsr-button:not(.bsr-visuals-toggle) {
     position: absolute;
-
     padding: 0;
     margin: 0;
-
     background: transparent;
     border: none;
     border-radius: 4px;
-
     color: transparent;
     font-size: 0;
-
     cursor: pointer;
     z-index: 999;
 
@@ -371,8 +267,6 @@ body > .widget-container {
         box-shadow .15s ease,
         transform .15s ease;
 }
-
-/* FIVE SMALL BUTTONS */
 
 .bsr-support {
     top: var(--support-top);
@@ -409,8 +303,6 @@ body > .widget-container {
     height: var(--menu-height);
 }
 
-/* TWO LARGE BUTTONS */
-
 .bsr-large-one {
     top: var(--large-one-top);
     left: var(--large-one-left);
@@ -425,67 +317,58 @@ body > .widget-container {
     height: var(--large-two-height);
 }
 
-/* =====================================
-   BUTTON INTERACTIONS
-===================================== */
-
-.bsr-button:hover,
-.bsr-menu:hover,
-.bsr-large-one:hover,
-.bsr-large-two:hover {
+.bsr-widget .bsr-button:not(.bsr-visuals-toggle):hover {
     background: rgba(83,223,255,.12);
-
-    box-shadow:
-        inset 0 0 10px rgba(83,223,255,.25);
-
+    box-shadow: inset 0 0 10px rgba(83,223,255,.25);
     transform: translateY(1px);
 }
 
-.bsr-button:active,
-.bsr-menu:active,
-.bsr-large-one:active,
-.bsr-large-two:active {
+.bsr-widget .bsr-button:not(.bsr-visuals-toggle):active {
     background: rgba(83,223,255,.22);
     transform: translateY(3px);
-
-    box-shadow:
-        inset 0 3px 8px rgba(0,0,0,.5);
 }
 
-.bsr-button:focus-visible,
-.bsr-menu:focus-visible,
-.bsr-large-one:focus-visible,
-.bsr-large-two:focus-visible {
-    outline: 2px solid #53dfff;
+.bsr-widget .bsr-button:focus-visible {
+    outline: 2px solid var(--bsr-cyan);
     outline-offset: 2px;
 }
 
 /* =====================================
-   FULL VIDEO BUTTON
+   TOP-RIGHT VISUALS ICON BUTTON
 ===================================== */
 
 #boardwalk-radio-widget .bsr-visuals-toggle {
-    display: block;
-    position: relative;
-    z-index: 1000;
+    position: absolute !important;
+    top: 8% !important;
+    right: 8% !important;
+    left: auto !important;
 
-    width: fit-content;
-    min-height: 44px;
+    display: grid;
+    place-items: center;
 
-    margin: 12px auto 0;
-    padding: 11px 22px;
+    width: clamp(28px, 5%, 46px) !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1;
 
-    background: rgba(8,20,29,.95);
-    border: 2px solid var(--bsr-green);
-    border-radius: 12px;
+    min-height: 0;
+    margin: 0 !important;
+    padding: 5px !important;
 
+    background: rgba(8,20,29,.92);
     color: var(--bsr-green);
-    font-size: 13px;
-    font-weight: 900;
-    letter-spacing: 1px;
+
+    border: 2px solid var(--bsr-green);
+    border-radius: 6px;
 
     cursor: pointer;
-    box-shadow: 0 0 15px rgba(183,255,104,.18);
+    z-index: 1200;
+    box-shadow: 0 0 12px rgba(183,255,104,.25);
+}
+
+#boardwalk-radio-widget .bsr-visuals-toggle svg {
+    display: block;
+    width: 100%;
+    height: 100%;
 }
 
 #boardwalk-radio-widget .bsr-visuals-toggle:hover {
@@ -493,9 +376,25 @@ body > .widget-container {
     color: var(--bsr-dark);
 }
 
-#boardwalk-radio-widget .bsr-visuals-toggle:focus-visible {
+#boardwalk-radio-widget .bsr-visuals-toggle:focus-visible,
+#boardwalk-radio-widget .bsr-mini-restore:focus-visible {
     outline: 3px solid var(--bsr-cyan);
     outline-offset: 3px;
+}
+
+/* =====================================
+   MINI RESTORE BUTTON
+===================================== */
+
+#boardwalk-radio-widget .bsr-mini-restore {
+    display: none;
+}
+
+#boardwalk-radio-widget .bsr-mini-restore img {
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
 }
 
 /* =====================================
@@ -507,54 +406,55 @@ body.bsr-full-video-mode #bgCycle {
 }
 
 body.bsr-full-video-mode > .widget-container {
-    position: static;
+    position: static !important;
     width: 100%;
-    min-height: 0;
-    padding: 0;
+    min-height: 0 !important;
     margin: 0;
+    padding: 0 !important;
 }
 
 body.bsr-full-video-mode #radioClock {
     visibility: hidden;
 }
 
-/* MINI BOOMBOX */
-
 body.bsr-full-video-mode #boardwalk-radio-widget {
     position: fixed !important;
-
     top: auto !important;
     left: auto !important;
-    right: 18px !important;
-    bottom: 18px !important;
+    right: 14px !important;
+    bottom: 14px !important;
 
-    width: min(280px, 42vw) !important;
-    max-width: 280px !important;
+    width: min(260px, 42vw) !important;
+    max-width: 260px !important;
 
     margin: 0 !important;
     z-index: 9999 !important;
-
     transform: none !important;
 }
 
-body.bsr-full-video-mode #boardwalk-radio-widget .bsr-widget {
-    width: 100%;
-    max-width: 100%;
+body.bsr-full-video-mode
+#boardwalk-radio-widget .bsr-widget {
+    display: none !important;
 }
 
 body.bsr-full-video-mode
-#boardwalk-radio-widget .bsr-visuals-toggle {
+#boardwalk-radio-widget .bsr-mini-restore {
+    display: block;
     width: 100%;
-    min-height: 36px;
+    margin: 0;
+    padding: 0;
 
-    margin: 6px auto 0;
-    padding: 8px 10px;
+    background: var(--bsr-dark);
+    border: 2px solid var(--bsr-green);
+    border-radius: 12px;
+    overflow: hidden;
 
-    font-size: 11px;
+    cursor: pointer;
+    box-shadow: 0 0 22px rgba(0,0,0,.6);
 }
 
 /* =====================================
-   DEBUG POSITIONING
+   DEBUG MODE
 ===================================== */
 
 .bsr-widget.bsr-debug .bsr-screen,
@@ -562,10 +462,7 @@ body.bsr-full-video-mode
     outline: 2px dashed #00ff66;
 }
 
-.bsr-widget.bsr-debug .bsr-button,
-.bsr-widget.bsr-debug .bsr-menu,
-.bsr-widget.bsr-debug .bsr-large-one,
-.bsr-widget.bsr-debug .bsr-large-two {
+.bsr-widget.bsr-debug .bsr-button {
     background: rgba(255,0,0,.25);
     outline: 2px dashed #ff3333;
 }
@@ -575,23 +472,6 @@ body.bsr-full-video-mode
 ===================================== */
 
 @media (max-width: 768px) {
-    #bgCycle {
-        width: 100%;
-        height: 100vh;
-        height: 100dvh;
-    }
-
-    #bgCycle video {
-        object-fit: cover;
-        object-position: center;
-    }
-
-    body > .widget-container {
-        width: 100%;
-        min-height: calc(100dvh - 60px);
-        padding: 15px 10px 30px;
-    }
-
     #boardwalk-radio-widget,
     .bsr-widget {
         width: 100%;
@@ -603,37 +483,4 @@ body.bsr-full-video-mode
     }
 
     .bsr-live {
-        font-size: clamp(4px, 1vw, 7px);
-    }
-
-    .bsr-song {
-        font-size: clamp(5px, 1.4vw, 9px);
-    }
-
-    .bsr-artist {
-        font-size: clamp(4px, 1vw, 7px);
-    }
-
-    body.bsr-full-video-mode #boardwalk-radio-widget {
-        width: min(190px, 48vw) !important;
-        max-width: 190px !important;
-
-        right: 10px !important;
-        bottom: 10px !important;
-    }
-}
-
-@media (max-width: 480px) {
-    body > .widget-container {
-        padding: 10px 5px 25px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .bsr-button,
-    .bsr-menu,
-    .bsr-large-one,
-    .bsr-large-two {
-        transition: none;
-    }
-}
+        font-size: clamp(4px, 1vw
