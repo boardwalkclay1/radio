@@ -5,11 +5,9 @@
 
 /* =====================================
    MAIN ADJUSTMENT CONTROLS
-   EDIT THESE VALUES
 ===================================== */
 
 #boardwalk-radio-widget {
-
     /* FULL RADIO SIZE */
     --widget-width: 900px;
 
@@ -17,7 +15,7 @@
     --widget-top: 0px;
     --widget-left: 0px;
 
-    /* VISUALS ICON POSITION AND SIZE */
+    /* VISUALS IMAGE BUTTON */
     --visuals-top: 24%;
     --visuals-right: 9.8%;
     --visuals-size: 58px;
@@ -34,10 +32,8 @@
 
     position: relative;
     display: block;
-
     width: min(100%, var(--widget-width));
     max-width: var(--widget-width);
-
     margin: 0 auto;
     z-index: 20;
 
@@ -279,7 +275,7 @@
    ORIGINAL SEVEN BUTTONS
 ===================================== */
 
-.bsr-widget .bsr-button:not(.bsr-visuals-toggle) {
+.bsr-widget .bsr-button {
     position: absolute;
     padding: 0;
     margin: 0;
@@ -290,11 +286,6 @@
     font-size: 0;
     cursor: pointer;
     z-index: 999;
-
-    transition:
-        background .15s ease,
-        box-shadow .15s ease,
-        transform .15s ease;
 }
 
 .bsr-support {
@@ -346,15 +337,9 @@
     height: var(--large-two-height);
 }
 
-.bsr-widget .bsr-button:not(.bsr-visuals-toggle):hover {
+.bsr-widget .bsr-button:hover {
     background: rgba(83,223,255,.12);
     box-shadow: inset 0 0 10px rgba(83,223,255,.25);
-    transform: translateY(1px);
-}
-
-.bsr-widget .bsr-button:not(.bsr-visuals-toggle):active {
-    background: rgba(83,223,255,.22);
-    transform: translateY(3px);
 }
 
 .bsr-widget .bsr-button:focus-visible {
@@ -363,7 +348,7 @@
 }
 
 /* =====================================
-   ADJUSTABLE VISUALS ICON
+   VISUALS IMAGE BUTTON
 ===================================== */
 
 #boardwalk-radio-widget .bsr-widget .bsr-visuals-toggle {
@@ -374,36 +359,29 @@
     left: auto !important;
     bottom: auto !important;
 
-    display: grid;
-    place-items: center;
-
+    display: block;
     width: var(--visuals-size) !important;
     height: var(--visuals-size) !important;
     min-height: 0 !important;
 
+    padding: 0 !important;
     margin: 0 !important;
-    padding: 5px !important;
 
-    background: rgba(8,20,29,.92);
-    color: var(--bsr-green);
-
-    border: 2px solid var(--bsr-green);
+    background: transparent !important;
+    border: none !important;
     border-radius: 6px;
 
+    overflow: hidden;
     cursor: pointer;
     z-index: 1200;
-    box-shadow: 0 0 12px rgba(183,255,104,.25);
 }
 
-#boardwalk-radio-widget .bsr-visuals-toggle svg {
+#boardwalk-radio-widget .bsr-visuals-toggle img {
     display: block;
     width: 100%;
     height: 100%;
-}
-
-#boardwalk-radio-widget .bsr-visuals-toggle:hover {
-    background: var(--bsr-green);
-    color: var(--bsr-dark);
+    object-fit: cover;
+    pointer-events: none;
 }
 
 #boardwalk-radio-widget .bsr-visuals-toggle:focus-visible,
@@ -413,7 +391,7 @@
 }
 
 /* =====================================
-   MINI RESTORE BUTTON
+   MINI RESTORE BOOMBOX
 ===================================== */
 
 #boardwalk-radio-widget .bsr-mini-restore {
