@@ -1,4 +1,4 @@
-/* BOARDWALK SKATE RADIO - RADIO WIDGET */
+/* BOARDWALK SKATE RADIO - ANIMATED WIDGET */
 
 class BoardwalkRadioWidget {
     constructor() {
@@ -21,6 +21,9 @@ class BoardwalkRadioWidget {
 
         this.audio = null;
         this.connectedAudio = null;
+        this.transitioning = false;
+        this.danceTimer = null;
+        this.modeTimer = null;
 
         this.streamURL =
             "https://streaming.live365.com/a50095";
@@ -101,15 +104,11 @@ class BoardwalkRadioWidget {
                     aria-label="Open Jukebox"
                     title="Jukebox"></button>
 
-                <!-- IMAGE VISUALS BUTTON -->
-
-                <button
-                    type="button"
+                <button type="button"
                     class="bsr-visuals-toggle"
                     aria-label="Watch Full Video"
                     aria-pressed="false"
-                    title="Full Video"
-                >
+                    title="Full Video">
                     <img
                         src="/img/icons/me-profile2.jpeg"
                         alt=""
@@ -118,29 +117,14 @@ class BoardwalkRadioWidget {
                 </button>
 
             </div>
-
-            <!-- MINI RESTORE BOOMBOX -->
-
-            <button
-                type="button"
-                class="bsr-mini-restore"
-                aria-label="Restore Boardwalk Skate Radio"
-                title="Show Radio"
-                hidden
-            >
-                <img
-                    src="/img/icons/juky.jpg"
-                    alt=""
-                    draggable="false"
-                >
-            </button>
         `;
 
         this.widget = this.container.querySelector(".bsr-widget");
         this.playButton = this.container.querySelector(".bsr-play");
         this.menuButton = this.container.querySelector(".bsr-menu");
-        this.visualButton = this.container.querySelector(".bsr-visuals-toggle");
-        this.restoreButton = this.container.querySelector(".bsr-mini-restore");
+        this.visualButton = this.container.querySelector(
+            ".bsr-visuals-toggle"
+        );
         this.songElement = this.container.querySelector("#bsrSong");
         this.artistElement = this.container.querySelector("#bsrArtist");
     }
@@ -185,9 +169,36 @@ class BoardwalkRadioWidget {
             this.setFullVideo(true);
         });
 
-        bind(".bsr-mini-restore", () => {
+        // Capture clicks before individual controls receive them.
+        this.handleMiniClick = event => {
+            if (!this.state.fullVideo) return;
+
+            event.preventDefault();
+            event.stopImmediatePropagation();
+
             this.setFullVideo(false);
-        });
+        };
+
+        this.widget.addEventListener(
+            "click",
+            this.handleMiniClick,
+            true
+        );
+
+        this.handleMiniKeydown = event => {
+            if (!this.state.fullVideo) return;
+
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                this.setFullVideo(false);
+            }
+        };
+
+        this.widget.addEventListener(
+            "keydown",
+            this.handleMiniKeydown,
+            true
+        );
 
         this.handleVisualToggle = () => {
             this.setFullVideo(!this.state.fullVideo);
@@ -212,48 +223,106 @@ class BoardwalkRadioWidget {
         );
 
         this.handleMenuOpen = () => {
-            this.menuButton?.setAttribute("aria-expanded", "true");
+            this.menuButton?.setAttribute(
+                "aria-expanded",
+                "true"
+            );
         };
 
         this.handleMenuClose = () => {
-            this.menuButton?.setAttribute("aria-expanded", "false");
+            this.menuButton?.setAttribute(
+                "aria-expanded",
+                "false"
+            );
         };
 
-        window.addEventListener("radio:menu-open", this.handleMenuOpen);
-        window.addEventListener("radio:menu-close", this.handleMenuClose);
+        window.addEventListener(
+            "radio:menu-open",
+            this.handleMenuOpen
+        );
+
+        window.addEventListener(
+            "radio:menu-close",
+            this.handleMenuClose
+        );
     }
 
+    /* FULL VIDEO MODE */
+
     setFullVideo(enabled) {
-        this.state.fullVideo = Boolean(enabled);
+        enabled = Boolean(enabled);
+
+        if (enabled === this.state.fullVideo) return;
+
+        clearTimeout(this.modeTimer);
+        clearTimeout(this.danceTimer);
+
+        this.transitioning = false;
+        this.state.fullVideo = enabled;
+
+        this.container.classList.remove(
+            "bsr-dancing",
+            "bsr-swoop-in",
+            "bsr-swoop-out"
+        );
 
         document.body.classList.toggle(
             "bsr-full-video-mode",
-            this.state.fullVideo
+            enabled
         );
 
         this.container.classList.toggle(
             "bsr-widget-mini",
-            this.state.fullVideo
+            enabled
+        );
+
+        this.container.classList.add(
+            enabled ? "bsr-swoop-in" : "bsr-swoop-out"
         );
 
         this.visualButton.setAttribute(
             "aria-pressed",
-            String(this.state.fullVideo)
+            String(enabled)
         );
 
-        this.restoreButton.hidden = !this.state.fullVideo;
+        this.widget.setAttribute(
+            "role",
+            enabled ? "button" : "group"
+        );
+
+        this.widget.setAttribute(
+            "aria-label",
+            enabled
+                ? "Restore Boardwalk Skate Radio"
+                : "Boardwalk Skate Radio"
+        );
+
+        this.widget.tabIndex = enabled ? 0 : -1;
+
+        this.modeTimer = setTimeout(() => {
+            this.container.classList.remove(
+                "bsr-swoop-in",
+                "bsr-swoop-out"
+            );
+
+            if (!enabled && this.state.playing) {
+                this.scheduleDance();
+            }
+        }, 900);
 
         window.dispatchEvent(
             new CustomEvent("radio:visual-mode", {
-                detail: {
-                    fullVideo: this.state.fullVideo
-                }
+                detail: { fullVideo: enabled }
             })
         );
     }
 
+    /* RADIO AUDIO */
+
     getAudio() {
-        if (window.radio?.audio) return window.radio.audio;
+        if (window.radio?.audio) {
+            return window.radio.audio;
+        }
 
         if (!this.audio) {
             this.audio = new Audio(this.streamURL);
@@ -311,8 +380,41 @@ class BoardwalkRadioWidget {
             playing ? "Pause Radio" : "Play Radio"
         );
 
-        this.playButton.title = playing ? "Pause Radio" : "Play Radio";
+        this.playButton.title = playing
+            ? "Pause Radio"
+            : "Play Radio";
+
+        this.container.classList.toggle("bsr-playing", playing);
+
+        clearTimeout(this.danceTimer);
+        this.container.classList.remove("bsr-dancing");
+
+        if (playing && !this.state.fullVideo) {
+            this.scheduleDance();
+        }
     }
+
+    /* DANCING */
+
+    scheduleDance() {
+        clearTimeout(this.danceTimer);
+
+        if (!this.state.playing || this.state.fullVideo) return;
+
+        this.danceTimer = setTimeout(() => {
+            if (!this.state.playing || this.state.fullVideo) return;
+
+            this.container.classList.add("bsr-dancing");
+
+            this.danceTimer = setTimeout(() => {
+                this.container.classList.remove("bsr-dancing");
+                this.scheduleDance();
+            }, 4200);
+
+        }, 9000);
+    }
+
+    /* RADIO DISPLAY */
 
     updateSong(song, artist) {
         this.state.song = song || "BOARDWALK SKATE RADIO";
@@ -327,13 +429,30 @@ class BoardwalkRadioWidget {
         // Reserved for Live365 metadata.
     }
 
+    /* CLEANUP */
+
     destroy() {
+        clearTimeout(this.danceTimer);
+        clearTimeout(this.modeTimer);
+
         if (this.audio) {
             this.audio.pause();
             this.audio.removeAttribute("src");
             this.audio.load();
             this.audio = null;
         }
+
+        this.widget.removeEventListener(
+            "click",
+            this.handleMiniClick,
+            true
+        );
+
+        this.widget.removeEventListener(
+            "keydown",
+            this.handleMiniKeydown,
+            true
+        );
 
         window.removeEventListener(
             "radio:toggle-visuals",
