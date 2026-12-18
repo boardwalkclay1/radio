@@ -1,265 +1,244 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#051118">
-
-<title>Support Boardwalk Skate Radio</title>
-
-<meta name="description" content="Support Boardwalk Skate Radio, an independent 24/7 radio station built for skaters. Help expand our music catalog and keep the music rolling.">
-
-<link rel="canonical" href="https://boardwalkclay.party/pages/support.html">
-
-<!-- SOCIAL PREVIEWS -->
-
-<meta property="og:site_name" content="Boardwalk Skate Radio">
-<meta property="og:title" content="Support Boardwalk Skate Radio">
-<meta property="og:description" content="Built by a skater, for skaters. Every song was purchased out of pocket. Help keep the music rolling by supporting our independent station.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://boardwalkclay.party/pages/support.html">
-<meta property="og:image" content="https://boardwalkclay.party/img/brw-logo.png">
-<meta property="og:image:alt" content="Boardwalk Skate Radio logo">
-
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Support Boardwalk Skate Radio">
-<meta name="twitter:description" content="Help fund new music, station expenses, and the future of Boardwalk Skate Radio.">
-<meta name="twitter:image" content="https://boardwalkclay.party/img/brw-logo.png">
-
-<!-- STYLES -->
-
-<link rel="stylesheet" href="/css/pages.css">
-
-<style>
-
-/* =====================================
-   GIVEBUTTER CAMPAIGN
-===================================== */
-
-.givebutter-section {
-    text-align: center;
-}
-
-.givebutter-box {
-    width: 100%;
-    max-width: 650px;
-    margin: 30px auto 0;
-    padding: 35px 25px;
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(0, 180, 216, 0.12),
-            rgba(5, 17, 24, 0.95)
-        );
-
-    border: 1px solid rgba(89, 229, 255, 0.35);
-    border-radius: 24px;
-
-    box-shadow:
-        0 15px 45px rgba(0, 0, 0, 0.4),
-        0 0 25px rgba(0, 180, 216, 0.12);
-}
-
-.givebutter-box h3 {
-    color: #59e5ff;
-    margin-bottom: 15px;
-}
-
-.givebutter-box p {
-    max-width: 550px;
-    margin: 0 auto 20px;
-}
-
-/* =====================================
-   FUNDRAISER QR CODE
-===================================== */
-
-.givebutter-qr-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    margin: 30px auto;
-}
-
-.givebutter-qr-link {
-    display: inline-block;
-    padding: 15px;
-
-    background: #ffffff;
-    border-radius: 20px;
-
-    box-shadow:
-        0 0 30px rgba(89, 229, 255, 0.25);
-
-    transition:
-        transform 0.3s ease,
-        box-shadow 0.3s ease;
-}
-
-.givebutter-qr-link:hover {
-    transform: translateY(-5px);
-
-    box-shadow:
-        0 0 40px rgba(89, 229, 255, 0.45);
-}
-
-.givebutter-qr {
-    display: block;
-
-    width: 250px;
-    max-width: 100%;
-    height: auto;
-
-    border-radius: 8px;
-}
-
-.givebutter-qr-caption {
-    margin-top: 18px;
-
-    color: #bfd9e0;
-    font-size: 0.95rem;
-    text-align: center;
-}
-
-/* =====================================
-   DONATION BUTTON
-===================================== */
-
-.donate-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    padding: 18px 35px;
-    margin-top: 20px;
-
-    background:
-        linear-gradient(
-            135deg,
-            #59e5ff,
-            #8ef0ff
-        );
-
-    color: #021118;
-    font-size: 1rem;
-    font-weight: 800;
-
-    text-decoration: none;
-
-    border-radius: 999px;
-
-    box-shadow:
-        0 0 25px rgba(89, 229, 255, 0.3);
-
-    transition:
-        transform 0.3s ease,
-        box-shadow 0.3s ease;
-}
-
-.donate-button:hover {
-    color: #021118;
-
-    transform: translateY(-3px);
-
-    box-shadow:
-        0 0 35px rgba(89, 229, 255, 0.5);
-}
-
-.donate-button:focus-visible,
-.givebutter-qr-link:focus-visible {
-    outline: 3px solid #ffffff;
-    outline-offset: 5px;
-}
-
-/* =====================================
-   CAMPAIGN LINK
-===================================== */
-
-.campaign-link {
-    display: block;
-
-    margin-top: 20px;
-
-    color: #8ef0ff;
-
-    font-size: 0.9rem;
-    overflow-wrap: anywhere;
-}
-
-/* =====================================
-   SUPPORT MESSAGE
-===================================== */
-
-.support-highlight {
-    color: #59e5ff;
-    font-weight: 700;
-}
-
-.support-thank-you {
-    text-align: center;
-}
-
-.support-thank-you h2 {
-    color: #59e5ff;
-}
-
-/* =====================================
-   MOBILE
-===================================== */
-
-@media (max-width: 600px) {
-
-    .givebutter-box {
-        padding: 25px 15px;
-    }
-
-    .givebutter-qr {
-        width: 210px;
-    }
-
-    .donate-button {
-        width: 100%;
-        max-width: 350px;
-
-        padding: 16px 20px;
-    }
-
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-    .givebutter-qr-link,
-    .donate-button {
-        transition: none;
-    }
-
-}
-
-</style>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#051118">
+
+    <title>Support Boardwalk Skate Radio</title>
+
+    <meta name="description"
+          content="Support Boardwalk Skate Radio through donations, the Boardwalk Jukebox, listening, and sharing. Help keep the music rolling.">
+
+    <link rel="canonical"
+          href="https://boardwalkclay.party/pages/support.html">
+
+    <!-- SOCIAL PREVIEWS -->
+
+    <meta property="og:site_name" content="Boardwalk Skate Radio">
+    <meta property="og:title" content="Support Boardwalk Skate Radio">
+    <meta property="og:description"
+          content="Built by a skater, for skaters. Support the station through the Jukebox, donations, listening, and sharing.">
+    <meta property="og:type" content="website">
+    <meta property="og:url"
+          content="https://boardwalkclay.party/pages/support.html">
+    <meta property="og:image"
+          content="https://boardwalkclay.party/img/brw-logo.png">
+    <meta property="og:image:alt"
+          content="Boardwalk Skate Radio logo">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title"
+          content="Support Boardwalk Skate Radio">
+    <meta name="twitter:description"
+          content="Help grow the music catalog and keep Boardwalk Skate Radio rolling.">
+    <meta name="twitter:image"
+          content="https://boardwalkclay.party/img/brw-logo.png">
+
+    <link rel="stylesheet" href="/css/pages.css">
+
+    <style>
+        .support-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            margin: 25px auto 35px;
+        }
+
+        .support-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 48px;
+            padding: 13px 25px;
+            border: 1px solid rgba(89,229,255,.45);
+            border-radius: 999px;
+            background: rgba(5,17,24,.85);
+            color: #59e5ff;
+            font: inherit;
+            font-weight: 800;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform .2s ease, background .2s ease;
+        }
+
+        .support-action:hover {
+            background: rgba(89,229,255,.15);
+            transform: translateY(-2px);
+        }
+
+        .support-action:focus-visible,
+        .donate-button:focus-visible,
+        .givebutter-qr-link:focus-visible {
+            outline: 3px solid #fff;
+            outline-offset: 4px;
+        }
+
+        .support-highlight {
+            color: #59e5ff;
+            font-weight: 700;
+        }
+
+        .givebutter-section,
+        .support-thank-you {
+            text-align: center;
+        }
+
+        .givebutter-box {
+            width: 100%;
+            max-width: 650px;
+            margin: 30px auto 0;
+            padding: 35px 25px;
+            background: linear-gradient(
+                145deg,
+                rgba(0,180,216,.12),
+                rgba(5,17,24,.95)
+            );
+            border: 1px solid rgba(89,229,255,.35);
+            border-radius: 24px;
+            box-shadow:
+                0 15px 45px rgba(0,0,0,.4),
+                0 0 25px rgba(0,180,216,.12);
+        }
+
+        .givebutter-box h3,
+        .support-thank-you h2 {
+            color: #59e5ff;
+        }
+
+        .givebutter-box p {
+            max-width: 550px;
+            margin: 0 auto 20px;
+        }
+
+        .givebutter-qr-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 30px auto;
+        }
+
+        .givebutter-qr-link {
+            display: inline-block;
+            padding: 15px;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(89,229,255,.25);
+            transition: transform .3s ease, box-shadow .3s ease;
+        }
+
+        .givebutter-qr-link:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 40px rgba(89,229,255,.45);
+        }
+
+        .givebutter-qr {
+            display: block;
+            width: 250px;
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        .givebutter-qr-caption {
+            margin-top: 18px;
+            color: #bfd9e0;
+            font-size: .95rem;
+            text-align: center;
+        }
+
+        .donate-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px 35px;
+            margin-top: 20px;
+            background: linear-gradient(135deg,#59e5ff,#8ef0ff);
+            color: #021118;
+            font: inherit;
+            font-weight: 800;
+            text-decoration: none;
+            border-radius: 999px;
+            box-shadow: 0 0 25px rgba(89,229,255,.3);
+            transition: transform .3s ease, box-shadow .3s ease;
+        }
+
+        .donate-button:hover {
+            color: #021118;
+            transform: translateY(-3px);
+            box-shadow: 0 0 35px rgba(89,229,255,.5);
+        }
+
+        .campaign-link {
+            display: block;
+            margin-top: 20px;
+            color: #8ef0ff;
+            font-size: .9rem;
+            overflow-wrap: anywhere;
+        }
+
+        .support-thank-you {
+            padding-bottom: 40px;
+        }
+
+        @media (max-width: 600px) {
+            .givebutter-box {
+                padding: 25px 15px;
+            }
+
+            .givebutter-qr {
+                width: 210px;
+            }
+
+            .donate-button {
+                width: 100%;
+                max-width: 350px;
+                padding: 16px 20px;
+            }
+
+            .support-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .support-action,
+            .givebutter-qr-link,
+            .donate-button {
+                transition: none;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
 <main class="page-container">
 
-    <!-- =====================================
-         HERO
-    ===================================== -->
+    <!-- NAVIGATION -->
+
+    <nav class="support-actions" aria-label="Support page navigation">
+        <a class="support-action" href="/">
+            ← Back to Radio
+        </a>
+
+        <button
+            class="support-action"
+            type="button"
+            id="supportShareButton">
+            Share Boardwalk Skate Radio
+        </button>
+    </nav>
+
+    <!-- HERO -->
 
     <section class="page-hero">
+        <span class="page-tag">SUPPORT THE STATION</span>
 
-        <span class="page-tag">
-            SUPPORT THE STATION
-        </span>
-
-        <h1>
-            Help Keep The Music Rolling
-        </h1>
+        <h1>Help Keep The Music Rolling</h1>
 
         <p>
             Every song you hear on Boardwalk Skate Radio
@@ -268,17 +247,17 @@
             a station of its own.
         </p>
 
+        <p>
+            Whether you donate, use the Jukebox,
+            listen, or share the station,
+            you're helping Boardwalk Skate Radio grow.
+        </p>
     </section>
 
-    <!-- =====================================
-         OUR STORY
-    ===================================== -->
+    <!-- OUR STORY -->
 
     <section class="page-section">
-
-        <h2>
-            A Radio Built For Skaters
-        </h2>
+        <h2>A Radio Built For Skaters</h2>
 
         <p>
             My name is Clayvonte Broach,
@@ -293,16 +272,13 @@
         </p>
 
         <p>
-            There have been countless times
-            when I wanted to get on my board,
+            There have been countless times when
+            I wanted to get on my board,
             start riding, and enjoy good music
-            without spending time searching
-            through playlists.
+            without searching through playlists.
         </p>
 
-        <p>
-            So I created Boardwalk Skate Radio.
-        </p>
+        <p>So I created Boardwalk Skate Radio.</p>
 
         <p>
             An independent, 24/7 online radio station
@@ -315,18 +291,12 @@
                 Built by a skater. For skaters.
             </span>
         </p>
-
     </section>
 
-    <!-- =====================================
-         PERSONAL INVESTMENT
-    ===================================== -->
+    <!-- PERSONAL INVESTMENT -->
 
     <section class="page-section">
-
-        <h2>
-            Every Song Was Purchased
-        </h2>
+        <h2>Every Song Was Purchased</h2>
 
         <p>
             Building Boardwalk Skate Radio
@@ -334,86 +304,88 @@
         </p>
 
         <p>
-            Every song added to the station's
-            music collection has been purchased
-            with my own money.
+            Every song added to the station's music
+            collection has been purchased with my own money.
         </p>
 
         <p>
-            I made that investment because
-            I wanted to create something
-            the skate community could enjoy
-            every single day.
+            I made that investment because I wanted
+            to create something the skate community
+            could enjoy every single day.
         </p>
 
         <p>
-            But growing a music catalog,
-            operating a radio station,
-            and developing new features
+            Growing the music catalog, operating the
+            station, and developing new features
             all come with ongoing expenses.
         </p>
 
         <p>
             That's why I'm inviting listeners,
-            skaters, music lovers,
-            and supporters of independent creators
-            to help build the future
-            of Boardwalk Skate Radio.
+            skaters, music lovers, and supporters
+            of independent creators to help build
+            the future of Boardwalk Skate Radio.
         </p>
-
     </section>
 
-    <!-- =====================================
-         DONATION PURPOSE
-    ===================================== -->
+    <!-- JUKEBOX SUPPORT -->
 
-    <section class="page-section">
+    <section class="page-section" id="jukebox-support">
+        <span class="page-tag">SUPPORT THROUGH MUSIC</span>
 
-        <h2>
-            What Your Support Helps Pay For
-        </h2>
+        <h2>The Boardwalk Jukebox Helps Build The Station</h2>
 
         <p>
-            Donations to this campaign
-            will help support:
+            The Boardwalk Jukebox is another way
+            to support the radio while enjoying music.
+        </p>
+
+        <p>
+            Proceeds from the Jukebox help support
+            Boardwalk Skate Radio's operations
+            and go toward building and expanding
+            our music catalog.
+        </p>
+
+        <p>
+            That means supporting the Jukebox also
+            helps us invest in more music,
+            improve the listener experience,
+            and keep the station growing.
+        </p>
+
+        <p>
+            <span class="support-highlight">
+                Enjoy the music. Support the station.
+                Help build the catalog.
+            </span>
+        </p>
+
+        <div class="support-actions">
+            <a class="support-action" href="/jukebox/index.html">
+                Open Boardwalk Jukebox →
+            </a>
+        </div>
+    </section>
+
+    <!-- DONATION PURPOSE -->
+
+    <section class="page-section">
+        <h2>What Your Support Helps Pay For</h2>
+
+        <p>
+            Donations and Jukebox proceeds help support:
         </p>
 
         <ul>
-
-            <li>
-                Purchasing new music for the station
-            </li>
-
-            <li>
-                Expanding the music catalog
-            </li>
-
-            <li>
-                Radio broadcasting and hosting expenses
-            </li>
-
-            <li>
-                Website maintenance and development
-            </li>
-
-            <li>
-                Equipment and station improvements
-            </li>
-
-            <li>
-                Ongoing operating expenses
-            </li>
-
-            <li>
-                Helping cover rent while building
-                and maintaining the project
-            </li>
-
-            <li>
-                Future features such as
-                the Boardwalk Jukebox
-            </li>
-
+            <li>Purchasing new music for the station</li>
+            <li>Expanding the music catalog</li>
+            <li>Radio broadcasting and hosting expenses</li>
+            <li>Website maintenance and development</li>
+            <li>Equipment and station improvements</li>
+            <li>Ongoing operating expenses</li>
+            <li>Helping cover rent while building and maintaining the project</li>
+            <li>Developing the Boardwalk Jukebox and future features</li>
         </ul>
 
         <p>
@@ -421,223 +393,183 @@
             the work behind keeping this
             independent station growing.
         </p>
-
     </section>
 
-    <!-- =====================================
-         GIVEBUTTER CAMPAIGN
-    ===================================== -->
+    <!-- GIVEBUTTER CAMPAIGN -->
 
-    <section
-        class="page-section givebutter-section"
-        id="donate"
-    >
+    <section class="page-section givebutter-section" id="donate">
+        <span class="page-tag">OFFICIAL FUNDRAISER</span>
 
-        <span class="page-tag">
-            OFFICIAL FUNDRAISER
-        </span>
-
-        <h2>
-            Support Through Givebutter
-        </h2>
+        <h2>Support Through Givebutter</h2>
 
         <p>
-            I've launched an official Givebutter
-            fundraising campaign to help
-            support Boardwalk Skate Radio.
+            I've launched a Givebutter fundraising campaign
+            to help support Boardwalk Skate Radio.
         </p>
 
         <p>
-            If you've enjoyed listening,
-            discovered new music,
-            or simply believe in creating
-            something special for skaters,
+            If you've enjoyed listening, discovered new music,
+            or believe in creating something special for skaters,
             your support would mean a lot.
         </p>
 
         <div class="givebutter-box">
-
-            <h3>
-                Donate To Boardwalk Skate Radio
-            </h3>
+            <h3>Donate To Boardwalk Skate Radio</h3>
 
             <p>
-                Visit our official Givebutter campaign
+                Visit our Givebutter campaign
                 to make a contribution.
             </p>
 
-            <!-- QR CODE -->
-
             <div class="givebutter-qr-container">
-
                 <a
                     href="https://givebutter.com/skate-radio-sb7e6a"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="givebutter-qr-link"
-                    aria-label="Visit the Boardwalk Skate Radio Givebutter fundraiser"
-                >
+                    aria-label="Visit the Boardwalk Skate Radio Givebutter fundraiser">
 
                     <img
                         src="/img/qr-code.jpg"
-                        alt="QR code for the Boardwalk Skate Radio Givebutter fundraiser"
+                        alt="QR code for the Boardwalk Skate Radio fundraiser"
                         class="givebutter-qr"
                         width="250"
                         height="250"
-                        loading="lazy"
-                    >
-
+                        loading="lazy">
                 </a>
 
                 <p class="givebutter-qr-caption">
                     Scan this QR code with your phone
                     to visit our fundraiser.
                 </p>
-
             </div>
-
-            <!-- DONATE BUTTON -->
 
             <a
                 class="donate-button"
                 href="https://givebutter.com/skate-radio-sb7e6a"
                 target="_blank"
-                rel="noopener noreferrer"
-            >
+                rel="noopener noreferrer">
                 Support Through Givebutter
             </a>
-
-            <!-- DIRECT CAMPAIGN LINK -->
 
             <a
                 href="https://givebutter.com/skate-radio-sb7e6a"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="campaign-link"
-            >
+                class="campaign-link">
                 View Our Official Fundraising Campaign
             </a>
-
         </div>
-
     </section>
 
-    <!-- =====================================
-         FUTURE VISION
-    ===================================== -->
+    <!-- LISTENING AND SHARING -->
+
+    <section class="page-section" id="share-support">
+        <h2>Listening And Sharing Are Support Too</h2>
+
+        <p>
+            You don't have to spend money
+            to support Boardwalk Skate Radio.
+        </p>
+
+        <p>
+            Every time you tune in, play the station
+            during a skate session, or introduce
+            somebody new to the radio,
+            you're helping the community grow.
+        </p>
+
+        <p>
+            Sharing Boardwalk Skate Radio with
+            friends, fellow skaters, and music lovers
+            helps more people discover what we're building.
+        </p>
+
+        <p>
+            <span class="support-highlight">
+                Listening matters. Sharing matters.
+                Every supporter matters.
+            </span>
+        </p>
+
+        <div class="support-actions">
+            <a class="support-action" href="/">
+                Listen To The Radio
+            </a>
+
+            <button
+                class="support-action"
+                type="button"
+                id="supportShareAgain">
+                Share The Station
+            </button>
+        </div>
+    </section>
+
+    <!-- FUTURE VISION -->
 
     <section class="page-section">
-
-        <h2>
-            Help Build The Future
-        </h2>
+        <h2>Help Build The Future</h2>
 
         <p>
             Boardwalk Skate Radio is just getting started.
         </p>
 
         <p>
-            My vision is to keep expanding
-            the music collection,
-            introduce more ways for listeners
-            to participate,
-            and build new features
+            My vision is to keep expanding the music
+            collection, introduce more ways for listeners
+            to participate, and build new features
             specifically for the skate community.
         </p>
 
         <p>
-            One of those upcoming projects
-            is the Boardwalk Jukebox,
-            a concept that will allow listeners
-            to become more involved
-            in the station's music experience.
+            With the Jukebox, listener support,
+            donations, and community sharing,
+            we can continue building a station
+            that skaters around the world can enjoy.
         </p>
-
-        <p>
-            With community support,
-            we can continue building
-            a station that skaters
-            around the world can enjoy.
-        </p>
-
     </section>
 
-    <!-- =====================================
-         OTHER WAYS TO SUPPORT
-    ===================================== -->
+    <!-- OTHER WAYS TO SUPPORT -->
 
     <section class="page-section">
-
-        <h2>
-            Other Ways To Help
-        </h2>
+        <h2>Other Ways To Help</h2>
 
         <p>
-            Not everyone is in a position
-            to make a financial contribution,
+            Not everyone is in a position to make
+            a financial contribution,
             and that's completely okay.
         </p>
 
-        <p>
-            You can still support
-            Boardwalk Skate Radio by:
-        </p>
-
         <ul>
-
-            <li>
-                Listening to the station
-            </li>
-
-            <li>
-                Sharing the radio with other skaters
-            </li>
-
-            <li>
-                Sharing our Givebutter campaign
-            </li>
-
-            <li>
-                Playing the station during
-                your personal skate sessions
-            </li>
-
-            <li>
-                Helping spread the word
-                about Boardwalk Skate Radio
-            </li>
-
+            <li>Listening to the station</li>
+            <li>Sharing the radio with other skaters</li>
+            <li>Sharing our Givebutter campaign</li>
+            <li>Using and supporting the Boardwalk Jukebox</li>
+            <li>Playing the station during your skate sessions</li>
+            <li>Helping spread the word about Boardwalk Skate Radio</li>
         </ul>
 
         <p>
             Every listener and every share
-            helps introduce the station
-            to more people.
+            helps introduce the station to more people.
         </p>
-
     </section>
 
-    <!-- =====================================
-         THANK YOU
-    ===================================== -->
+    <!-- THANK YOU -->
 
     <section class="page-section support-thank-you">
-
-        <h2>
-            Thank You For Being Part Of The Ride
-        </h2>
+        <h2>Thank You For Being Part Of The Ride</h2>
 
         <p>
-            Boardwalk Skate Radio started
-            with a simple idea:
-            give skaters a place to enjoy
-            great music whenever they're ready to ride.
+            Boardwalk Skate Radio started with a simple idea:
+            give skaters a place to enjoy great music
+            whenever they're ready to ride.
         </p>
 
         <p>
-            Whether you donate,
-            share the fundraiser,
-            tell a friend,
+            Whether you donate, use the Jukebox,
+            share the fundraiser, tell a friend,
             or simply tune in,
             I appreciate your support.
         </p>
@@ -649,8 +581,7 @@
 
         <p>
             <strong>
-                Keep It Simple.
-                Keep It Rolling.
+                Keep It Simple. Keep It Rolling.
             </strong>
         </p>
 
@@ -660,9 +591,33 @@
             Founder, Boardwalk Skate Radio
         </p>
 
+        <div class="support-actions">
+            <a class="support-action" href="/">
+                ← Back to Boardwalk Skate Radio
+            </a>
+        </div>
     </section>
 
 </main>
+
+<!-- EXISTING SHARE CONTROLLER -->
+<script src="/js/radio-share.js" defer></script>
+
+<!-- CONNECT SHARE BUTTONS TO EXISTING SHARE EVENT -->
+<script>
+    document.querySelectorAll(
+        "#supportShareButton, #supportShareAgain"
+    ).forEach(button => {
+        button.addEventListener("click", () => {
+            window.dispatchEvent(
+                new CustomEvent("radio:share")
+            );
+        });
+    });
+</script>
+
+<!-- EXISTING MENU -->
 <script type="module" src="/js/radio-menu.js"></script>
+
 </body>
 </html>
