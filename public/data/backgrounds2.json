@@ -3,47 +3,47 @@
   "backgrounds": [
     {
       "name": "Black Underwear",
-      "src": "https://github.com/boardwalkclay1/boardwalkclay/releases/download/longboard/Black-underwear.mov",
+      "src": "https://videos.skateradio.app/Black-underwear.mov",
       "type": "video/quicktime"
     },
     {
       "name": "Blazin",
-      "src": "https://github.com/boardwalkclay1/boardwalkclay/releases/download/longboard/Blazin.mp4",
+      "src": "https://videos.skateradio.app/Blazin.mp4",
       "type": "video/mp4"
     },
     {
       "name": "Butterflies",
-      "src": "https://github.com/boardwalkclay1/boardwalkclay/releases/download/longboard/Butterflies.mp4",
+      "src": "https://videos.skateradio.app/Butterflies.mp4",
       "type": "video/mp4"
     },
     {
       "name": "Dancin",
-      "src": "https://github.com/boardwalkclay1/boardwalkclay/releases/download/longboard/Dancin.mp4",
+      "src": "https://videos.skateradio.app/Dancin.mp4",
       "type": "video/mp4"
     },
     {
       "name": "Make It Last",
-      "src": "https://github.com/boardwalkclay1/boardwalkclay/releases/download/longboard/Make-it-Last.mp4",
+      "src": "https://videos.skateradio.app/Make-it-Last.mp4",
       "type": "video/mp4"
     },
     {
       "name": "Sky Limit",
-      "src": "https://github.com/boardwalkclay1/boardwalkclay/releases/download/longboard/Sky-Limit.mp4",
+      "src": "https://videos.skateradio.app/Sky-Limit.mp4",
       "type": "video/mp4"
     },
     {
       "name": "Sunday Morning",
-      "src": "https://github.com/boardwalkclay1/boardwalkclay/releases/download/longboard/Sunday-Morning.mp4",
+      "src": "https://videos.skateradio.app/Sunday-Morning.mp4",
       "type": "video/mp4"
     },
     {
       "name": "Understand",
-      "src": "https://github.com/boardwalkclay1/boardwalkclay/releases/download/longboard/Understand.mp4",
+      "src": "https://videos.skateradio.app/Understand.mp4",
       "type": "video/mp4"
     },
     {
       "name": "Yatchy",
-      "src": "https://github.com/boardwalkclay1/boardwalkclay/releases/download/longboard/Yatchy.mp4",
+      "src": "https://videos.skateradio.app/Yatchy.mp4",
       "type": "video/mp4"
     }
   ]
