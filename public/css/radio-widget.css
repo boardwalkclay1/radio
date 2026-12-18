@@ -1,26 +1,20 @@
 /* ============================================
    BOARDWALK SKATE RADIO
-   BOOMBOX WIDGET + FULL VIDEO MODE
+   RESPONSIVE BOOMBOX + FULL VIDEO MODE
 ============================================ */
 
-/* =====================================
-   MAIN ADJUSTMENT CONTROLS
-===================================== */
-
 #boardwalk-radio-widget {
-    /* FULL RADIO SIZE */
+    /* MAIN WIDGET */
     --widget-width: 900px;
-
-    /* FULL RADIO POSITION */
     --widget-top: 0px;
     --widget-left: 0px;
 
-    /* VISUALS IMAGE BUTTON */
+    /* VISUALS IMAGE - DESKTOP / LANDSCAPE */
     --visuals-top: 24%;
     --visuals-right: 9.8%;
     --visuals-size: 58px;
 
-    /* MINI RESTORE BOOMBOX */
+    /* MINI RADIO */
     --mini-width: 260px;
     --mini-right: 14px;
     --mini-bottom: 14px;
@@ -44,7 +38,7 @@
 }
 
 /* =====================================
-   BOOMBOX POSITION VARIABLES
+   BOOMBOX AND CONTROL POSITIONS
 ===================================== */
 
 .bsr-widget {
@@ -53,64 +47,51 @@
     max-width: 100%;
     margin: 0 auto;
 
-    /* RADIO DISPLAY */
     --screen-top: 23%;
     --screen-left: 28%;
     --screen-width: 45.5%;
     --screen-height: 9%;
 
-    /* LIVE365 PLAYER */
     --player-top: 45%;
     --player-left: 33%;
     --player-width: 36%;
     --player-height: 30.3%;
 
-    /* SUPPORT */
     --support-top: 35.7%;
     --support-left: 29%;
     --support-width: 8%;
     --support-height: 7%;
 
-    /* ABOUT */
     --about-top: 35.7%;
     --about-left: 38.1%;
     --about-width: 7%;
     --about-height: 7%;
 
-    /* OPEN RADIO */
     --radio-top: 35.7%;
     --radio-left: 46.9%;
     --radio-width: 11%;
     --radio-height: 7%;
 
-    /* PLAY / PAUSE */
     --play-top: 35%;
     --play-left: 59%;
     --play-width: 8%;
     --play-height: 8%;
 
-    /* MENU */
     --menu-top: 35.5%;
     --menu-left: 69%;
     --menu-width: 8%;
     --menu-height: 7%;
 
-    /* SHARE */
     --large-one-top: 77%;
     --large-one-left: 33%;
     --large-one-width: 15.5%;
     --large-one-height: 11.5%;
 
-    /* JUKEBOX */
     --large-two-top: 77%;
     --large-two-left: 53%;
     --large-two-width: 15.5%;
     --large-two-height: 11.5%;
 }
-
-/* =====================================
-   BOOMBOX IMAGE
-===================================== */
 
 .bsr-boombox {
     display: block;
@@ -143,8 +124,8 @@
 
     background: linear-gradient(
         145deg,
-        rgba(5, 35, 12, .98),
-        rgba(12, 65, 24, .96)
+        rgba(5,35,12,.98),
+        rgba(12,65,24,.96)
     );
 
     border: 2px solid #245c32;
@@ -160,45 +141,44 @@
     z-index: 100;
 }
 
-.bsr-screen::before {
+.bsr-screen::before,
+.bsr-screen::after {
     content: "";
     position: absolute;
     inset: 0;
+    pointer-events: none;
+}
+
+.bsr-screen::before {
     background: linear-gradient(
         160deg,
         rgba(255,255,255,.12),
         transparent 38%
     );
-    pointer-events: none;
     z-index: 2;
 }
 
 .bsr-screen::after {
-    content: "";
-    position: absolute;
-    inset: 0;
     background: repeating-linear-gradient(
         0deg,
         transparent 0px,
         transparent 3px,
         rgba(0,0,0,.12) 4px
     );
-    pointer-events: none;
     z-index: 3;
 }
 
 .bsr-live {
     color: #ff5555;
-    font-size: clamp(5px, .8vw, 10px);
+    font-size: clamp(4px, .8vw, 10px);
     font-weight: 700;
     line-height: 1.1;
-    margin-bottom: 2px;
     text-shadow: 0 0 6px rgba(255,40,40,.7);
 }
 
 .bsr-song {
     color: #8aff9e;
-    font-size: clamp(6px, 1vw, 12px);
+    font-size: clamp(5px, 1vw, 12px);
     font-weight: 900;
     line-height: 1.1;
     text-transform: uppercase;
@@ -206,17 +186,13 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-
-    text-shadow:
-        0 0 5px rgba(0,255,90,.65),
-        0 0 12px rgba(0,255,90,.3);
+    text-shadow: 0 0 5px rgba(0,255,90,.65);
 }
 
 .bsr-artist {
     color: #baffc6;
-    font-size: clamp(5px, .7vw, 9px);
+    font-size: clamp(4px, .7vw, 9px);
     line-height: 1.1;
-    margin-top: 2px;
     max-width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -353,7 +329,6 @@
 
 #boardwalk-radio-widget .bsr-widget .bsr-visuals-toggle {
     position: absolute !important;
-
     top: var(--visuals-top) !important;
     right: var(--visuals-right) !important;
     left: auto !important;
@@ -366,7 +341,6 @@
 
     padding: 0 !important;
     margin: 0 !important;
-
     background: transparent !important;
     border: none !important;
     border-radius: 6px;
@@ -384,29 +358,13 @@
     pointer-events: none;
 }
 
-#boardwalk-radio-widget .bsr-visuals-toggle:focus-visible,
-#boardwalk-radio-widget .bsr-mini-restore:focus-visible {
+#boardwalk-radio-widget .bsr-visuals-toggle:focus-visible {
     outline: 3px solid var(--bsr-cyan);
     outline-offset: 3px;
 }
 
 /* =====================================
-   MINI RESTORE BOOMBOX
-===================================== */
-
-#boardwalk-radio-widget .bsr-mini-restore {
-    display: none;
-}
-
-#boardwalk-radio-widget .bsr-mini-restore img {
-    display: block;
-    width: 100%;
-    height: auto;
-    pointer-events: none;
-}
-
-/* =====================================
-   FULL VIDEO MODE
+   FULL VIDEO MODE - REAL WIDGET
 ===================================== */
 
 body.bsr-full-video-mode #bgCycle {
@@ -440,74 +398,76 @@ body.bsr-full-video-mode #boardwalk-radio-widget {
     transform: none !important;
 }
 
-body.bsr-full-video-mode
-#boardwalk-radio-widget .bsr-widget {
+body.bsr-full-video-mode #boardwalk-radio-widget .bsr-widget {
+    display: block !important;
+    width: 100%;
+    cursor: pointer;
+}
+
+body.bsr-full-video-mode #boardwalk-radio-widget .bsr-widget > button,
+body.bsr-full-video-mode #boardwalk-radio-widget .bsr-player {
+    pointer-events: none;
+}
+
+body.bsr-full-video-mode #boardwalk-radio-widget .bsr-mini-restore {
     display: none !important;
 }
 
-body.bsr-full-video-mode
-#boardwalk-radio-widget .bsr-mini-restore {
-    display: block;
-    width: 100%;
-    margin: 0;
-    padding: 0;
-
-    background: var(--bsr-dark);
-    border: 2px solid var(--bsr-green);
-    border-radius: 12px;
-    overflow: hidden;
-
-    cursor: pointer;
-    box-shadow: 0 0 22px rgba(0,0,0,.6);
-}
-
 /* =====================================
-   DEBUG MODE
+   MOBILE PORTRAIT
+   SCALE VISUALS ICON WITH RADIO WIDTH
 ===================================== */
 
-.bsr-widget.bsr-debug .bsr-screen,
-.bsr-widget.bsr-debug .bsr-player {
-    outline: 2px dashed #00ff66;
-}
-
-.bsr-widget.bsr-debug .bsr-button {
-    background: rgba(255,0,0,.25);
-    outline: 2px dashed #ff3333;
-}
-
-/* =====================================
-   MOBILE
-===================================== */
-
-@media (max-width: 768px) {
+@media (max-width: 600px) and (orientation: portrait) {
     #boardwalk-radio-widget {
-        width: min(100%, var(--widget-width));
-    }
+        --visuals-top: 24%;
+        --visuals-right: 9.8%;
+        --visuals-size: 6.45vw;
 
-    .bsr-screen {
-        padding: 0 2px;
-    }
-
-    .bsr-live {
-        font-size: clamp(4px, 1vw, 7px);
-    }
-
-    .bsr-song {
-        font-size: clamp(5px, 1.4vw, 9px);
-    }
-
-    .bsr-artist {
-        font-size: clamp(4px, 1vw, 7px);
-    }
-}
-
-@media (max-width: 600px) {
-    #boardwalk-radio-widget {
         --mini-width: 170px;
         --mini-right: 8px;
         --mini-bottom: 8px;
     }
+
+    .bsr-screen {
+        border-width: 1px;
+        border-radius: 3px;
+    }
+
+    .bsr-player {
+        border-width: 1px;
+        border-radius: 4px;
+    }
+
+    .bsr-live {
+        font-size: clamp(3px, 1vw, 6px);
+    }
+
+    .bsr-song {
+        font-size: clamp(4px, 1.2vw, 7px);
+    }
+
+    .bsr-artist {
+        font-size: clamp(3px, .9vw, 6px);
+    }
 }
+
+/* =====================================
+   MOBILE LANDSCAPE
+   KEEP YOUR EXISTING 58PX SETTING
+===================================== */
+
+@media (max-width: 900px) and (orientation: landscape) {
+    #boardwalk-radio-widget {
+        --visuals-top: 24%;
+        --visuals-right: 9.8%;
+        --visuals-size: 58px;
+    }
+}
+
+/* =====================================
+   REDUCED MOTION
+===================================== */
 
 @media (prefers-reduced-motion: reduce) {
     .bsr-button,
