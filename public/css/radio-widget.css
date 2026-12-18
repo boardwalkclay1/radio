@@ -1,6 +1,6 @@
 /* ============================================
    BOARDWALK SKATE RADIO
-   RESPONSIVE BOOMBOX + FULL VIDEO MODE
+   BOOMBOX + FULL VIDEO MODE
 ============================================ */
 
 #boardwalk-radio-widget {
@@ -9,7 +9,7 @@
     --widget-top: 0px;
     --widget-left: 0px;
 
-    /* VISUALS IMAGE - DESKTOP / LANDSCAPE */
+    /* VISUALS IMAGE */
     --visuals-top: 24%;
     --visuals-right: 9.8%;
     --visuals-size: 58px;
@@ -37,9 +37,7 @@
     );
 }
 
-/* =====================================
-   BOOMBOX AND CONTROL POSITIONS
-===================================== */
+/* BOOMBOX POSITION VARIABLES */
 
 .bsr-widget {
     position: relative;
@@ -93,6 +91,8 @@
     --large-two-height: 11.5%;
 }
 
+/* BOOMBOX IMAGE */
+
 .bsr-boombox {
     display: block;
     width: 100%;
@@ -102,9 +102,7 @@
     -webkit-user-drag: none;
 }
 
-/* =====================================
-   GREEN RADIO DISPLAY
-===================================== */
+/* GREEN DISPLAY */
 
 .bsr-screen {
     position: absolute;
@@ -199,9 +197,7 @@
     white-space: nowrap;
 }
 
-/* =====================================
-   LIVE365 PLAYER
-===================================== */
+/* LIVE365 PLAYER */
 
 .bsr-player {
     position: absolute;
@@ -247,9 +243,7 @@
     background: #050b10;
 }
 
-/* =====================================
-   ORIGINAL SEVEN BUTTONS
-===================================== */
+/* ORIGINAL SEVEN BUTTONS */
 
 .bsr-widget .bsr-button {
     position: absolute;
@@ -323,9 +317,7 @@
     outline-offset: 2px;
 }
 
-/* =====================================
-   VISUALS IMAGE BUTTON
-===================================== */
+/* VISUALS IMAGE BUTTON */
 
 #boardwalk-radio-widget .bsr-widget .bsr-visuals-toggle {
     position: absolute !important;
@@ -363,9 +355,7 @@
     outline-offset: 3px;
 }
 
-/* =====================================
-   FULL VIDEO MODE - REAL WIDGET
-===================================== */
+/* FULL VIDEO MODE */
 
 body.bsr-full-video-mode #bgCycle {
     z-index: 50 !important;
@@ -401,22 +391,40 @@ body.bsr-full-video-mode #boardwalk-radio-widget {
 body.bsr-full-video-mode #boardwalk-radio-widget .bsr-widget {
     display: block !important;
     width: 100%;
+    pointer-events: auto !important;
     cursor: pointer;
 }
 
-body.bsr-full-video-mode #boardwalk-radio-widget .bsr-widget > button,
-body.bsr-full-video-mode #boardwalk-radio-widget .bsr-player {
-    pointer-events: none;
+/* MINI RADIO IS ONE RESTORE CONTROL */
+
+body.bsr-full-video-mode
+#boardwalk-radio-widget .bsr-widget > * {
+    pointer-events: none !important;
 }
 
-body.bsr-full-video-mode #boardwalk-radio-widget .bsr-mini-restore {
-    display: none !important;
+body.bsr-full-video-mode
+#boardwalk-radio-widget .bsr-widget > .bsr-player {
+    pointer-events: none !important;
 }
 
-/* =====================================
-   MOBILE PORTRAIT
-   SCALE VISUALS ICON WITH RADIO WIDTH
-===================================== */
+body.bsr-full-video-mode
+#boardwalk-radio-widget .bsr-widget iframe {
+    pointer-events: none !important;
+}
+
+/* DEBUG MODE */
+
+.bsr-widget.bsr-debug .bsr-screen,
+.bsr-widget.bsr-debug .bsr-player {
+    outline: 2px dashed #00ff66;
+}
+
+.bsr-widget.bsr-debug .bsr-button {
+    background: rgba(255,0,0,.25);
+    outline: 2px dashed #ff3333;
+}
+
+/* MOBILE PORTRAIT */
 
 @media (max-width: 600px) and (orientation: portrait) {
     #boardwalk-radio-widget {
@@ -452,10 +460,7 @@ body.bsr-full-video-mode #boardwalk-radio-widget .bsr-mini-restore {
     }
 }
 
-/* =====================================
-   MOBILE LANDSCAPE
-   KEEP YOUR EXISTING 58PX SETTING
-===================================== */
+/* MOBILE LANDSCAPE */
 
 @media (max-width: 900px) and (orientation: landscape) {
     #boardwalk-radio-widget {
@@ -465,9 +470,7 @@ body.bsr-full-video-mode #boardwalk-radio-widget .bsr-mini-restore {
     }
 }
 
-/* =====================================
-   REDUCED MOTION
-===================================== */
+/* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
     .bsr-button,
