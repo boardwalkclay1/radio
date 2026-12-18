@@ -1,140 +1,106 @@
-/* BOARDWALK SKATE RADIO - ANIMATIONS */
+/* BOARDWALK RADIO ANIMATIONS */
 
-/* LARGE PLAY / PAUSE BUTTON */
-
-#playPauseBtn {
-    width: 130px !important;
-    height: 130px !important;
-    min-width: 130px !important;
-    min-height: 130px !important;
-
-    flex-shrink: 0;
-    background-size: contain !important;
-    background-position: center !important;
-    background-repeat: no-repeat !important;
-
-    cursor: pointer;
-    transition: filter .3s ease;
+#boardwalk-radio-widget {
+    --dance-speed: 1.4s;
+    --swoop-speed: 900ms;
+    --mini-scale: .28;
+    --wave-color: #53dfff;
 }
 
-/* PLAY ICON */
+/* DANCING */
 
-#playPauseBtn.paused,
-#playPauseBtn:not(.playing) {
-    background-image: url('/img/icons/skate-volume.jpg') !important;
+@keyframes bsrDance {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    25% { transform: translateY(-5px) rotate(-1deg); }
+    50% { transform: translateY(-2px) rotate(0); }
+    75% { transform: translateY(-5px) rotate(1deg); }
 }
 
-/* PAUSE ICON */
-
-#playPauseBtn.playing {
-    background-image: url('/img/icons/inline-pause.jpg') !important;
-
-    animation: radioBeat .65s ease-in-out infinite;
-
-    filter:
-        drop-shadow(0 0 20px #ff4dc4)
-        drop-shadow(0 0 35px #00b4d8);
+#boardwalk-radio-widget.bsr-dancing .bsr-widget {
+    animation: bsrDance var(--dance-speed) ease-in-out infinite;
 }
 
-/* STATION LOGO */
+/* SOUND WAVES */
 
-.station-logo {
+@keyframes bsrWave {
+    0% {
+        transform: scale(.96);
+        opacity: .65;
+    }
+    100% {
+        transform: scale(1.13);
+        opacity: 0;
+    }
+}
+
+#boardwalk-radio-widget.bsr-playing .bsr-widget::before,
+#boardwalk-radio-widget.bsr-playing .bsr-widget::after {
+    content: "";
+    position: absolute;
+    inset: 12% 18%;
+    border: 3px solid var(--wave-color);
+    border-radius: 35%;
+    pointer-events: none;
+    z-index: -1;
+    animation: bsrWave 2s ease-out infinite;
+}
+
+#boardwalk-radio-widget.bsr-playing .bsr-widget::after {
+    animation-delay: 1s;
+}
+
+/* SWOOP AND SPIN */
+
+@keyframes bsrSwoop {
+    0% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+        opacity: 1;
+    }
+    55% {
+        transform: translate(12vw, -10vh) rotate(160deg) scale(.65);
+        opacity: .9;
+    }
+    100% {
+        transform: translate(35vw, 35vh) rotate(360deg) scale(.28);
+        opacity: 0;
+    }
+}
+
+#boardwalk-radio-widget.bsr-swooping .bsr-widget {
+    animation: bsrSwoop var(--swoop-speed) ease-in forwards;
     transform-origin: center;
 }
 
-body:has(#playPauseBtn.playing) .station-logo {
-    animation: logoBounce .75s ease-in-out infinite;
+/* MINI MODE */
+
+body.bsr-full-video-mode #boardwalk-radio-widget .bsr-widget {
+    display: block !important;
+    animation: none;
 }
 
-/* VOLUME ICON */
-
-body:has(#playPauseBtn.playing) #volumeBtn {
-    animation: iconPulse .9s ease-in-out infinite;
+body.bsr-full-video-mode #boardwalk-radio-widget .bsr-mini-restore {
+    display: none !important;
 }
 
-/* MENU ICON */
-
-body:has(#playPauseBtn.playing) #radioMenuBtn {
-    animation: menuBounce 1.2s ease-in-out infinite;
-}
-
-/* BEAT ANIMATIONS */
-
-@keyframes radioBeat {
-    0%, 100% {
-        transform: scale(1);
-    }
-
-    35% {
-        transform: scale(1.12);
-    }
-
-    55% {
-        transform: scale(1.04);
-    }
-
-    75% {
-        transform: scale(1.09);
-    }
-}
-
-@keyframes logoBounce {
-    0%, 100% {
-        transform: translateY(0) scale(1);
-    }
-
-    50% {
-        transform: translateY(-10px) scale(1.04);
-    }
-}
-
-@keyframes iconPulse {
-    0%, 100% {
-        transform: scale(1);
-    }
-
-    50% {
-        transform: scale(1.12);
-    }
-}
-
-@keyframes menuBounce {
-    0%, 100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-8px);
-    }
+body.bsr-full-video-mode #boardwalk-radio-widget {
+    transition: width 400ms ease, right 400ms ease,
+                bottom 400ms ease;
 }
 
 /* MOBILE */
 
-@media (max-width: 768px) {
-    #playPauseBtn {
-        width: 100px !important;
-        height: 100px !important;
-        min-width: 100px !important;
-        min-height: 100px !important;
+@media (max-width: 600px) {
+    #boardwalk-radio-widget {
+        --dance-speed: 1.8s;
+        --swoop-speed: 700ms;
     }
 }
-
-@media (max-width: 480px) {
-    #playPauseBtn {
-        width: 85px !important;
-        height: 85px !important;
-        min-width: 85px !important;
-        min-height: 85px !important;
-    }
-}
-
-/* ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
-    #playPauseBtn,
-    .station-logo,
-    #volumeBtn,
-    #radioMenuBtn {
+    #boardwalk-radio-widget *,
+    #boardwalk-radio-widget::before,
+    #boardwalk-radio-widget::after {
         animation: none !important;
+        transition: none !important;
     }
 }
