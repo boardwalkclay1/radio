@@ -4,16 +4,37 @@ compatibility_date = "2026-12-06"
 
 workers_dev = true
 
+# =====================================
+# WEBSITE AND STATIC ASSETS
+# =====================================
+
 [assets]
 directory = "./public"
 binding = "ASSETS"
 run_worker_first = ["/api/*"]
 
+# =====================================
+# CUSTOM DOMAIN
+# =====================================
+
 [[routes]]
 pattern = "skateradio.app"
 custom_domain = true
+
+# =====================================
+# BOARDWALK D1 DATABASE
+# =====================================
 
 [[d1_databases]]
 binding = "db_boardwalk"
 database_name = "boardwalk"
 database_id = "339b48a7-cc43-4e0f-a117-d2977b26f4b3"
+
+# =====================================
+# BOARDWALK VIDEO STORAGE - R2
+# =====================================
+
+[[r2_buckets]]
+binding = "boardwalk_videos"
+bucket_name = "boardwalk-videos"
+``
