@@ -3,29 +3,58 @@
    BOOMBOX WIDGET + FULL VIDEO MODE
 ============================================ */
 
-:root {
-    --bsr-green: #b7ff68;
-    --bsr-cyan: #53dfff;
-    --bsr-dark: #08141d;
-}
-
 /* =====================================
-   RADIO WIDGET
+   MAIN ADJUSTMENT CONTROLS
+   EDIT THESE VALUES
 ===================================== */
 
 #boardwalk-radio-widget {
+
+    /* FULL RADIO SIZE */
+    --widget-width: 900px;
+
+    /* FULL RADIO POSITION */
+    --widget-top: 0px;
+    --widget-left: 0px;
+
+    /* VISUALS ICON POSITION AND SIZE */
+    --visuals-top: 8%;
+    --visuals-right: 8%;
+    --visuals-size: 40px;
+
+    /* MINI RESTORE BOOMBOX */
+    --mini-width: 260px;
+    --mini-right: 14px;
+    --mini-bottom: 14px;
+
+    /* COLORS */
+    --bsr-green: #b7ff68;
+    --bsr-cyan: #53dfff;
+    --bsr-dark: #08141d;
+
     position: relative;
     display: block;
-    width: min(100%, 900px);
-    max-width: 900px;
+
+    width: min(100%, var(--widget-width));
+    max-width: var(--widget-width);
+
     margin: 0 auto;
     z-index: 20;
+
+    transform: translate(
+        var(--widget-left),
+        var(--widget-top)
+    );
 }
+
+/* =====================================
+   BOOMBOX POSITION VARIABLES
+===================================== */
 
 .bsr-widget {
     position: relative;
     width: 100%;
-    max-width: 900px;
+    max-width: 100%;
     margin: 0 auto;
 
     /* RADIO DISPLAY */
@@ -52,13 +81,13 @@
     --about-width: 7%;
     --about-height: 7%;
 
-    /* RADIO */
+    /* OPEN RADIO */
     --radio-top: 35.7%;
     --radio-left: 46.9%;
     --radio-width: 11%;
     --radio-height: 7%;
 
-    /* PLAY */
+    /* PLAY / PAUSE */
     --play-top: 35%;
     --play-left: 59%;
     --play-width: 8%;
@@ -247,7 +276,7 @@
 }
 
 /* =====================================
-   SEVEN ORIGINAL BUTTONS
+   ORIGINAL SEVEN BUTTONS
 ===================================== */
 
 .bsr-widget .bsr-button:not(.bsr-visuals-toggle) {
@@ -334,23 +363,24 @@
 }
 
 /* =====================================
-   TOP-RIGHT VISUALS ICON BUTTON
+   ADJUSTABLE VISUALS ICON
 ===================================== */
 
-#boardwalk-radio-widget .bsr-visuals-toggle {
+#boardwalk-radio-widget .bsr-widget .bsr-visuals-toggle {
     position: absolute !important;
-    top: 8% !important;
-    right: 8% !important;
+
+    top: var(--visuals-top) !important;
+    right: var(--visuals-right) !important;
     left: auto !important;
+    bottom: auto !important;
 
     display: grid;
     place-items: center;
 
-    width: clamp(28px, 5%, 46px) !important;
-    height: auto !important;
-    aspect-ratio: 1 / 1;
+    width: var(--visuals-size) !important;
+    height: var(--visuals-size) !important;
+    min-height: 0 !important;
 
-    min-height: 0;
     margin: 0 !important;
     padding: 5px !important;
 
@@ -421,11 +451,11 @@ body.bsr-full-video-mode #boardwalk-radio-widget {
     position: fixed !important;
     top: auto !important;
     left: auto !important;
-    right: 14px !important;
-    bottom: 14px !important;
+    right: var(--mini-right) !important;
+    bottom: var(--mini-bottom) !important;
 
-    width: min(260px, 42vw) !important;
-    max-width: 260px !important;
+    width: min(var(--mini-width), 42vw) !important;
+    max-width: var(--mini-width) !important;
 
     margin: 0 !important;
     z-index: 9999 !important;
@@ -472,10 +502,8 @@ body.bsr-full-video-mode
 ===================================== */
 
 @media (max-width: 768px) {
-    #boardwalk-radio-widget,
-    .bsr-widget {
-        width: 100%;
-        max-width: 100%;
+    #boardwalk-radio-widget {
+        width: min(100%, var(--widget-width));
     }
 
     .bsr-screen {
@@ -483,4 +511,29 @@ body.bsr-full-video-mode
     }
 
     .bsr-live {
-        font-size: clamp(4px, 1vw
+        font-size: clamp(4px, 1vw, 7px);
+    }
+
+    .bsr-song {
+        font-size: clamp(5px, 1.4vw, 9px);
+    }
+
+    .bsr-artist {
+        font-size: clamp(4px, 1vw, 7px);
+    }
+}
+
+@media (max-width: 600px) {
+    #boardwalk-radio-widget {
+        --mini-width: 170px;
+        --mini-right: 8px;
+        --mini-bottom: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bsr-button,
+    .bsr-visuals-toggle {
+        transition: none !important;
+    }
+}
