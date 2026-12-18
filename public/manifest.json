@@ -27,19 +27,19 @@
 
   "icons": [
     {
-      "src": "/img/icons/icon-radio-blue.jpg",
+      "src": "/img/icons/radio-icon.jpg",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/img/icons/icon-radio-blue.jpg",
+      "src": "/img/icons/radio-icon.jpg",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/img/icons/icon-radio-blue.jpg",
+      "src": "/img/icons/radio-icon.jpg",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
