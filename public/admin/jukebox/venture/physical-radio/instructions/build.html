@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Boardwalk Clay | Wooden Radio Build Guide</title>
+
+<style>
+:root {
+    color-scheme: dark;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #08141d;
+    color: #eaf7fa;
+    font: 16px/1.65 system-ui, Arial, sans-serif;
+}
+
+header {
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #0d3441, #08141d);
+    border-bottom: 2px solid #55dfff;
+}
+
+main {
+    max-width: 920px;
+    margin: auto;
+    padding: 22px;
+}
+
+h1 {
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    margin: 0;
+}
+
+h2 {
+    color: #59e5ff;
+    margin: 0 0 10px;
+    font-size: 1.25rem;
+}
+
+.sub {
+    color: #b6d8e0;
+}
+
+section {
+    background: #102631;
+    border: 1px solid #2b5865;
+    border-radius: 16px;
+    padding: 22px;
+    margin: 18px 0;
+}
+
+p {
+    margin: 0;
+    white-space: pre-line;
+}
+
+.tag {
+    color: #b7ff68;
+    font-weight: 700;
+    letter-spacing: .08em;
+}
+
+a {
+    color: #8cecff;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #b6d8e0;
+}
+
+@media print {
+    :root {
+        color-scheme: light;
+    }
+
+    body {
+        background: white;
+        color: black;
+    }
+
+    header, section {
+        background: white;
+        color: black;
+        border-color: #888;
+    }
+
+    h2 {
+        color: #006078;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="tag">
+        BOARDWALK CLAY · ADMIN BUILD REFERENCE
+    </div>
+
+    <h1>Wooden Wi-Fi Radio Build Guide</h1>
+
+    <p class="sub">
+        One speaker · 3W / 10W / 20W / 50W · ESP32-S3
+    </p>
+</header>
+
+<main>
+
+<section>
+    <h2>Shared Radio Design</h2>
+
+    <p>
+Wi-Fi → ESP32-S3 → I2S audio → DAC/amplifier → passive speaker.
+
+The ESP32 receives the station's stream, decodes the compressed audio, and sends digital sound samples to the output hardware.
+
+Start with USB-C power. Confirm the Live365 stream works with your firmware before adding batteries.
+    </p>
+</section>
+
+<section>
+    <h2>3W Pocket Radio</h2>
+
+    <p>
+Parts:
+• ESP32-S3 Feather, 4MB Flash / 2MB PSRAM
+• MAX98357A I2S mono amplifier
+• 4Ω 3W passive speaker
+• USB-C power
+• Wooden enclosure
+• Two volume buttons
+
+Wiring for the specified Adafruit boards:
+
+ESP32 Feather A0 → MAX98357A BCLK
+ESP32 Feather A1 → MAX98357A LRC
+ESP32 Feather A2 → MAX98357A DIN
+ESP32 Feather 3V → MAX98357A VIN
+ESP32 Feather GND → MAX98357A GND
+
+Connect the speaker to the amplifier's speaker + and speaker − terminals.
+
+Neither speaker terminal connects to ground.
+
+At 3.3V, the amplifier delivers less power than its maximum rating at 5V.
+    </p>
+</section>
+
+<section>
+    <h2>10W Tabletop Radio</h2>
+
+    <p>
+Parts:
+• ESP32-S3
+• I2S line-level DAC
+• 10W mono Class-D amplifier
+• Compatible passive speaker rated for at least 10W continuous
+• Manufacturer-specified DC power supply
+• Wooden enclosure
+
+Audio connection:
+
+ESP32-S3 → I2S DAC → 10W amplifier → speaker
+
+The amplifier and speaker impedance must match.
+
+Exact amplifier wiring depends on the specific board selected.
+    </p>
+</section>
+
+<section>
+    <h2>20W Wooden Radio</h2>
+
+    <p>
+Parts:
+• ESP32-S3
+• I2S line-level DAC
+• 20W mono Class-D amplifier
+• Compatible speaker rated for at least 20W continuous
+• Adequately rated DC supply
+• Wooden enclosure with amplifier ventilation
+
+Audio connection:
+
+ESP32-S3 → I2S DAC → 20W amplifier → speaker
+
+Provide ventilation and strain relief.
+
+Never connect amplified speaker outputs into an AUX input.
+    </p>
+</section>
+
+<section>
+    <h2>50W Wooden Boombox</h2>
+
+    <p>
+Parts:
+• ESP32-S3
+• I2S line-level DAC
+• Properly configured mono-capable amplifier
+• Compatible speaker rated for at least 50W continuous
+• Suitable DC power supply
+• Larger wooden speaker enclosure
+
+A TPA3116D2-based amplifier board is one possible choice.
+
+The exact board must support the intended mono configuration and power level.
+
+Never bridge stereo amplifier outputs unless the manufacturer's instructions explicitly allow it.
+
+Use adequate cooling and a protected, properly rated power supply.
+    </p>
+</section>
+
+<section>
+    <h2>Wooden Enclosure Construction</h2>
+
+    <p>
+1. Measure your actual speaker before cutting the front panel.
+
+2. Create a speaker opening and protective grille.
+
+3. Build a removable rear panel for servicing.
+
+4. Mount the ESP32 and amplifier on insulated standoffs.
+
+5. Leave access for the USB-C connector.
+
+6. Provide ventilation around the amplifier.
+
+7. Keep the Wi-Fi antenna away from metal hardware.
+
+8. Secure wiring and provide strain relief.
+
+9. Leave adequate clearance around the speaker cone.
+
+10. Check the enclosure for vibration during playback.
+
+A sealed speaker chamber or gasket may improve the sound, but the ideal enclosure size depends on the speaker's specifications.
+
+Never install exposed mains wiring inside the wooden enclosure.
+    </p>
+</section>
+
+<section>
+    <h2>Assembly And Testing</h2>
+
+    <p>
+Step 1:
+Install the speaker and secure the electronics.
+
+Step 2:
+Complete the wiring with power disconnected.
+
+Step 3:
+Check for shorts and incorrect connections.
+
+Step 4:
+Connect USB power and test a low-volume I2S tone.
+
+Step 5:
+Verify Wi-Fi connectivity and the Live365 stream format.
+
+Step 6:
+Implement compatible audio decoding and I2S playback.
+
+Step 7:
+Add volume buttons and automatic reconnection.
+
+Step 8:
+Test sustained playback and component temperatures.
+
+Step 9:
+Close the wooden enclosure and repeat the sound and temperature tests.
+    </p>
+</section>
+
+<section>
+    <h2>Rechargeable Battery Version</h2>
+
+    <p>
+Once the USB-powered prototype works, a rechargeable version can be developed.
+
+Use a protected battery compatible with the ESP32 board's charging system.
+
+Verify:
+• Battery connector polarity
+• Charging specifications
+• Current requirements
+• Wiring protection
+• Heat during operation
+• Expected battery runtime
+
+Higher-power amplifiers may need a separate regulated power path.
+
+Do not power a high-wattage amplifier from the ESP32's 3.3V output.
+    </p>
+</section>
+
+<section>
+    <h2>Admin Build Record</h2>
+
+    <p>
+Record these details for each radio:
+
+• Device ID
+• ESP32 model
+• Firmware version
+• Amplifier model
+• Speaker impedance
+• Speaker continuous watt rating
+• Power supply model and rating
+• Wooden enclosure dimensions
+• Measured current draw
+• Temperature test results
+• Wi-Fi and streaming test results
+• Final audio test results
+    </p>
+</section>
+
+<section>
+    <h2>Manufacturer Documentation</h2>
+
+    <p>
+        <a href="https://learn.adafruit.com/adafruit-esp32-s3-feather/pinouts" target="_blank" rel="noopener noreferrer">
+            ESP32-S3 Feather Pinouts
+        </a>
+    </p>
+
+    <p>
+        <a href="https://learn.adafruit.com/adafruit-max98357-i2s-class-d-mono-amp/pinouts" target="_blank" rel="noopener noreferrer">
+            MAX98357A Amplifier Documentation
+        </a>
+    </p>
+
+    <p>
+        <a href="https://www.ti.com/product/TPA3116D2" target="_blank" rel="noopener noreferrer">
+            TPA3116D2 Specifications
+        </a>
+    </p>
+
+    <p class="sub">
+        The specified 3W board pairing includes pin-level connections.
+        The 10W, 20W, and 50W configurations require final amplifier-board
+        selection before exact wiring can be provided.
+
+        Watt ratings are design targets, not guaranteed measured output.
+    </p>
+</section>
+
+</main>
+
+<footer>
+    Boardwalk Skate Radio · Keep It Simple. Keep It Rolling.
+</footer>
+
+</body>
+</html>
