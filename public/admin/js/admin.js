@@ -1,267 +1,431 @@
-:root {
-    --bg: #07141d;
-    --panel: #102631;
-    --hover: #173845;
-    --cyan: #59e5ff;
-    --green: #b7ff68;
-    --text: #edfaff;
-    --muted: #abc5cf;
-    --border: rgba(89,229,255,.2);
-}
 
-* {
-    box-sizing: border-box;
-}
+(() => {
+  "use strict";
 
-body {
-    margin: 0;
-    min-height: 100vh;
-    background: var(--bg);
-    color: var(--text);
-    font-family: system-ui, Arial, sans-serif;
-}
+  const STORAGE_KEY = "boardwalk-clay-headquarters-v1";
 
-button, input, textarea {
-    font: inherit;
-}
+  const emptyData = () => ({
+    bookings: [],
+    performances: [],
+    events: []
+  });
 
-a {
-    color: var(--cyan);
-}
+  function loadData() {
+    try {
+      const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (
+        data &&
+        Array.isArray(data.bookings) &&
+        Array.isArray(data.performances) &&
+        Array.isArray(data.events)
+      ) {
+        return data;
+      }
+    } catch (error) {
+      console.warn("Dashboard storage error:", error);
+    }
+    return emptyData();
+  }
 
-.admin-layout {
-    display: grid;
-    grid-template-columns: 250px minmax(0,1fr);
-    min-height: 100vh;
-}
+  let data = loadData();
 
-.sidebar {
-    padding: 25px 18px;
-    background: #0b202a;
-    border-right: 1px solid var(--border);
-}
+  const pages = [...document.querySelectorAll(".page")];
+  const navButtons = [...document.querySelectorAll(".nav-btn")];
+  const sidebar = document.getElementById("sidebar");
+  const toast = document.getElementById("toast");
 
-.brand {
-    color: var(--cyan);
-    font-size: 1.2rem;
-    font-weight: 900;
-    margin-bottom: 25px;
-}
+  const pageTitles = {
+    overview: "Overview",
+    inbox: "Inbox",
+    bookings: "Bookings",
+    performances: "Performances",
+    ticketing: "Ticketing & Entry",
+    radio: "Boardwalk Skate Radio",
+    games: "Video Games",
+    media: "Media & Licensing",
+    business: "Business",
+    settings: "Settings"
+  };
 
-.brand small {
-    display: block;
-    color: var(--muted);
-    font-size: .75rem;
-    letter-spacing: 2px;
-}
+  function saveData() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      return true;
+    } catch (error) {
+      alert("Unable to save local data: " + error.message);
+      return false;
+    }
+  }
 
-.sidebar-nav {
-    display: grid;
-    gap: 5px;
-}
+  function notify(message) {
+    toast.textContent = message;
+    toast.style.display = "block";
+    clearTimeout(notify.timer);
+    notify.timer = setTimeout(() => {
+      toast.style.display = "none";
+    }, 2500);
+  }
 
-.sidebar-nav a {
-    display: block;
-    padding: 11px 13px;
-    border-radius: 9px;
-    color: var(--muted);
-    text-decoration: none;
-    font-size: .88rem;
-}
+  function showPage(id) {
+    if (!pageTitles[id]) return;
 
-.sidebar-nav a:hover,
-.sidebar-nav a.active {
-    background: var(--hover);
-    color: var(--cyan);
-}
+    pages.forEach(page => {
+      page.classList.toggle("active", page.id === id);
+    });
 
-.admin-main {
-    min-width: 0;
-    padding: 28px;
-}
+    navButtons.forEach(button => {
+      button.classList.toggle("active", button.dataset.page === id);
+    });
 
-h1 {
-    margin: 5px 0;
-    font-size: clamp(1.8rem,4vw,2.7rem);
-}
+    document.getElementById("pageTitle").textContent = pageTitles[id];
+    sidebar.classList.remove("open");
+    window.scrollTo(0, 0);
+  }
 
-h2 {
-    color: var(--cyan);
-    font-size: 1.2rem;
-}
+  document.querySelectorAll("[data-page]").forEach(button => {
+    button.addEventListener("click", () => {
+      showPage(button.dataset.page);
+    });
+  });
 
-.subtitle {
-    color: var(--muted);
-    line-height: 1.6;
-}
+  document.getElementById("menuToggle").addEventListener("click", () => {
+    sidebar.classList.toggle("open");
+  });
 
-.admin-grid {
-    display: grid;
-    grid-template-columns: repeat(
-        auto-fit,
-        minmax(220px,1fr)
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") sidebar.classList.remove("open");
+  });
+
+  function toggleEditor(id) {
+    document.getElementById(id).classList.toggle("hidden");
+  }
+
+  document.getElementById("toggleBookingForm").onclick =
+    () => toggleEditor("bookingEditor");
+
+  document.getElementById("togglePerformanceForm").onclick =
+    () => toggleEditor("performanceEditor");
+
+  document.getElementById("toggleEventForm").onclick =
+    () => toggleEditor("eventEditor");
+
+  document.querySelectorAll("[data-close]").forEach(button => {
+    button.addEventListener("click", () => {
+      document.getElementById(button.dataset.close).classList.add("hidden");
+    });
+  });
+
+  function value(id) {
+    return document.getElementById(id).value.trim();
+  }
+
+  function makeId() {
+    return crypto.randomUUID();
+  }
+
+  function addRecord(type, record, form, editorId) {
+    const item = {
+      id: makeId(),
+      createdAt: new Date().toISOString(),
+      ...record
+    };
+
+    data[type].push(item);
+
+    if (!saveData()) {
+      data[type].pop();
+      return;
+    }
+
+    form.reset();
+    document.getElementById(editorId).classList.add("hidden");
+    renderAll();
+    notify("Record saved locally");
+  }
+
+  // BOOKINGS
+
+  document.getElementById("bookingForm").addEventListener("submit", event => {
+    event.preventDefault();
+
+    addRecord("bookings", {
+      client: value("bookingClient"),
+      contact: value("bookingContact"),
+      date: value("bookingDate"),
+      venue: value("bookingVenue"),
+      fee: value("bookingFee"),
+      status: value("bookingStatus"),
+      notes: value("bookingNotes")
+    }, event.target, "bookingEditor");
+  });
+
+  // PERFORMANCES
+
+  document.getElementById("performanceForm").addEventListener("submit", event => {
+    event.preventDefault();
+
+    addRecord("performances", {
+      title: value("performanceTitle"),
+      date: value("performanceDate"),
+      time: value("performanceTime"),
+      venue: value("performanceVenue"),
+      notes: value("performanceNotes")
+    }, event.target, "performanceEditor");
+  });
+
+  // TICKET EVENT PLANNING
+
+  document.getElementById("eventForm").addEventListener("submit", event => {
+    event.preventDefault();
+
+    addRecord("events", {
+      title: value("eventTitle"),
+      date: value("eventDate"),
+      venue: value("eventVenue"),
+      capacity: Number(value("eventCapacity")),
+      price: Number(value("eventPrice")),
+      type: value("eventType")
+    }, event.target, "eventEditor");
+  });
+
+  function el(tag, text, className = "") {
+    const node = document.createElement(tag);
+    node.textContent = text ?? "";
+    if (className) node.className = className;
+    return node;
+  }
+
+  function deleteRecord(type, id) {
+    if (!confirm("Delete this record?")) return;
+
+    const previous = data[type];
+    data[type] = previous.filter(item => item.id !== id);
+
+    if (!saveData()) {
+      data[type] = previous;
+      return;
+    }
+
+    renderAll();
+    notify("Record deleted");
+  }
+
+  function changeBookingStatus(item) {
+    const statuses = [
+      "Inquiry", "Quoted", "Confirmed", "Completed", "Canceled"
+    ];
+
+    const input = prompt(
+      "Booking status:\n" + statuses.join(", "),
+      item.status
     );
-    gap: 16px;
-    margin-top: 25px;
-}
 
-.admin-card {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    min-height: 150px;
-    padding: 22px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    color: var(--text);
-    text-decoration: none;
-}
+    if (input === null) return;
 
-.admin-card:hover {
-    background: var(--hover);
-    border-color: var(--cyan);
-}
+    const selected = statuses.find(
+      status => status.toLowerCase() === input.trim().toLowerCase()
+    );
 
-.admin-card h3 {
-    margin: 0;
-    color: var(--cyan);
-}
-
-.admin-card p {
-    margin: 0;
-    color: var(--muted);
-    font-size: .9rem;
-    line-height: 1.5;
-}
-
-.admin-panel {
-    margin: 22px 0;
-    padding: 22px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-}
-
-.admin-notice {
-    margin: 20px 0;
-    padding: 15px 18px;
-    border-left: 3px solid var(--green);
-    background: rgba(89,229,255,.08);
-    color: var(--muted);
-    line-height: 1.6;
-}
-
-.admin-form {
-    max-width: 720px;
-}
-
-.admin-form label {
-    display: block;
-    margin: 15px 0 6px;
-    font-weight: 700;
-}
-
-.admin-form input,
-.admin-form textarea,
-.admin-search {
-    display: block;
-    width: 100%;
-    padding: 13px;
-    background: #071923;
-    color: white;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-}
-
-.admin-form textarea {
-    min-height: 110px;
-    resize: vertical;
-}
-
-.admin-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin: 20px 0;
-}
-
-.admin-button {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    padding: 12px 18px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    background: var(--hover);
-    color: white;
-    text-decoration: none;
-    font-weight: 700;
-    cursor: pointer;
-}
-
-.admin-button:hover {
-    border-color: var(--cyan);
-}
-
-.admin-button.primary {
-    background: var(--cyan);
-    color: #051118;
-}
-
-.admin-table-wrap {
-    overflow-x: auto;
-}
-
-.admin-table {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-.admin-table th,
-.admin-table td {
-    padding: 13px;
-    text-align: left;
-    border-bottom: 1px solid var(--border);
-}
-
-.admin-table th {
-    color: var(--cyan);
-}
-
-.admin-table td {
-    overflow-wrap: anywhere;
-}
-
-.admin-status {
-    color: var(--green);
-    min-height: 20px;
-}
-
-[hidden] {
-    display: none !important;
-}
-
-@media (max-width: 800px) {
-    .admin-layout {
-        grid-template-columns: 1fr;
+    if (!selected) {
+      alert("Invalid booking status.");
+      return;
     }
 
-    .sidebar {
-        border-right: none;
-        border-bottom: 1px solid var(--border);
+    const previous = item.status;
+    item.status = selected;
+
+    if (!saveData()) {
+      item.status = previous;
+      return;
     }
 
-    .sidebar-nav {
-        display: flex;
-        overflow-x: auto;
+    renderAll();
+    notify("Booking status updated");
+  }
+
+  function recordElement(type, item) {
+    const row = el("div", "", "record");
+    const info = el("div", "", "record-info");
+
+    info.appendChild(el(
+      "strong",
+      type === "bookings" ? item.client : item.title
+    ));
+
+    info.appendChild(el(
+      "small",
+      [item.date, item.time, item.venue, item.status]
+        .filter(Boolean).join(" · ")
+    ));
+
+    if (type === "bookings") {
+      if (item.contact) info.appendChild(el("small", item.contact));
+      if (item.fee !== "") {
+        info.appendChild(el("small", "Quoted fee: $" + item.fee));
+      }
     }
 
-    .sidebar-nav a {
-        white-space: nowrap;
+    if (type === "events") {
+      info.appendChild(el(
+        "small",
+        `Capacity: ${item.capacity} · $${Number(item.price).toFixed(2)} · ${item.type}`
+      ));
     }
 
-    .admin-main {
-        padding: 18px;
+    if (item.notes) info.appendChild(el("p", item.notes));
+
+    const actions = el("div", "", "record-actions");
+
+    if (type === "bookings") {
+      const statusBtn = el("button", "Change Status");
+      statusBtn.type = "button";
+      statusBtn.onclick = () => changeBookingStatus(item);
+      actions.appendChild(statusBtn);
     }
-}
+
+    const deleteBtn = el("button", "Delete");
+    deleteBtn.type = "button";
+    deleteBtn.onclick = () => deleteRecord(type, item.id);
+    actions.appendChild(deleteBtn);
+
+    row.append(info, actions);
+    return row;
+  }
+
+  function renderList(type, containerId) {
+    const container = document.getElementById(containerId);
+    container.replaceChildren();
+
+    const records = [...data[type]].sort(
+      (a, b) => String(a.date || "").localeCompare(String(b.date || ""))
+    );
+
+    if (!records.length) {
+      const empty = el("div", "", "empty-state");
+      empty.appendChild(el("h3", "Nothing here yet"));
+      empty.appendChild(el("p", "Your saved records will appear here."));
+      container.appendChild(empty);
+      return;
+    }
+
+    records.forEach(item => {
+      container.appendChild(recordElement(type, item));
+    });
+  }
+
+  function localToday() {
+    const d = new Date();
+    const year = d.getFullYear();
+    const month = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
+  }
+
+  function renderSchedule() {
+    const container = document.getElementById("dashboardSchedule");
+    container.replaceChildren();
+
+    const today = localToday();
+
+    const entries = [
+      ...data.performances.map(item => ({
+        title: item.title,
+        date: item.date,
+        venue: item.venue,
+        type: "Performance"
+      })),
+      ...data.events.map(item => ({
+        title: item.title,
+        date: item.date,
+        venue: item.venue,
+        type: "Ticket Event"
+      })),
+      ...data.bookings
+        .filter(item => item.status === "Confirmed")
+        .map(item => ({
+          title: item.client,
+          date: item.date,
+          venue: item.venue,
+          type: "Booking"
+        }))
+    ]
+      .filter(item => item.date >= today)
+      .sort((a, b) => a.date.localeCompare(b.date))
+      .slice(0, 8);
+
+    if (!entries.length) {
+      const empty = el("div", "", "empty-state");
+      empty.appendChild(el("h3", "Your schedule is clear"));
+      empty.appendChild(el(
+        "p",
+        "Confirmed bookings, performances, and planned events will show here."
+      ));
+      container.appendChild(empty);
+      return;
+    }
+
+    entries.forEach(item => {
+      const row = el("div", "", "record");
+      const info = el("div", "", "record-info");
+      info.appendChild(el("strong", item.title));
+      info.appendChild(el(
+        "small",
+        [item.type, item.date, item.venue].filter(Boolean).join(" · ")
+      ));
+      row.appendChild(info);
+      container.appendChild(row);
+    });
+  }
+
+  function renderMetrics() {
+    const today = localToday();
+
+    document.getElementById("bookingCount").textContent =
+      data.bookings.filter(item =>
+        item.status !== "Completed" && item.status !== "Canceled"
+      ).length;
+
+    document.getElementById("performanceCount").textContent =
+      data.performances.filter(item => item.date >= today).length;
+
+    document.getElementById("eventCount").textContent =
+      data.events.length;
+  }
+
+  function renderAll() {
+    renderMetrics();
+    renderList("bookings", "bookingList");
+    renderList("performances", "performanceList");
+    renderList("events", "eventList");
+    renderSchedule();
+  }
+
+  function exportJSON(filename, content) {
+    const blob = new Blob(
+      [JSON.stringify(content, null, 2)],
+      { type: "application/json" }
+    );
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    link.click();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  document.getElementById("exportBookings").onclick = () => {
+    exportJSON("boardwalk-bookings.json", data.bookings);
+  };
+
+  document.getElementById("exportAll").onclick = () => {
+    exportJSON("boardwalk-headquarters-data.json", {
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      ...data
+    });
+  };
+
+  renderAll();
+})();
