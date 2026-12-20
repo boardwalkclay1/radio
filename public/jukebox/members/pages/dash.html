@@ -7,20 +7,18 @@
 
     <title>Jukebox Dash | Boardwalk Skate Radio</title>
 
-    <link rel="stylesheet" href="/jukebox/css/jukebox.css">
-    <link rel="stylesheet" href="/jukebox/css/jukebox-dash.css">
-
-    <script src="/jukebox/js/jukebox-dash.js" defer></script>
+    <link rel="stylesheet" href="/jukebox/css/m-jukebox.css">
+    <script src="/jukebox/js/m-jukebox.js" defer></script>
 </head>
 
 <body data-page="dash">
 
-<header class="jb-header">
-    <a href="/jukebox/" class="jb-logo">
+<header class="jm-header">
+    <a class="jm-logo" href="/jukebox/">
         BOARDWALK <span>JUKEBOX</span>
     </a>
 
-    <nav aria-label="Jukebox navigation">
+    <nav class="jm-nav" aria-label="Member navigation">
         <a href="/jukebox/">Home</a>
         <a href="/jukebox/pages/search.html">Search</a>
         <a href="/jukebox/pages/requests.html">Requests</a>
@@ -28,113 +26,101 @@
     </nav>
 </header>
 
-<main>
+<main class="jm-main">
 
-    <section class="jb-hero">
-        <span class="jb-eyebrow">MEMBER CENTER</span>
+    <section class="jm-hero">
+        <span class="jm-eyebrow">MEMBER CENTER</span>
 
         <h1>JUKEBOX <span>DASH</span></h1>
 
         <h2 id="dashGreeting">Checking your account...</h2>
 
-        <p id="dashStatus" class="jb-status" role="status">
-            Verifying your Jukebox membership.
+        <p id="dashStatus" class="jm-status" role="status">
+            Verifying your membership.
         </p>
 
-        <button
-            type="button"
-            id="logoutButton"
-            class="jb-btn jb-btn-secondary"
-            hidden>
-            SIGN OUT
-        </button>
+        <div class="jm-actions">
+            <button
+                id="logoutButton"
+                class="jm-btn"
+                type="button"
+                hidden>
+                SIGN OUT
+            </button>
+        </div>
     </section>
 
-    <section class="jb-section">
+    <section>
+        <h2>Your Jukebox</h2>
 
-        <div class="jb-section-header">
-            <span class="jb-eyebrow">YOUR DASHBOARD</span>
-            <h2>Manage Your Jukebox</h2>
-            <p>Your music, visuals, rewards, and account.</p>
-        </div>
+        <div class="jm-grid">
 
-        <div class="jb-dash-grid">
-
-            <a class="jb-card jb-dash-card"
+            <a class="jm-card"
                href="/jukebox/pages/search.html">
-                <span>01</span>
                 <h3>Find Music</h3>
-                <p>Search songs and request recordings.</p>
+                <p>Search and request songs.</p>
             </a>
 
-            <a class="jb-card jb-dash-card"
+            <a class="jm-card"
                href="/jukebox/pages/requests.html">
-                <span>02</span>
                 <h3>My Requests</h3>
-                <p>Follow your requests and their status.</p>
+                <p>Review requests and their status.</p>
             </a>
 
-            <a class="jb-card jb-dash-card"
-               href="/jukebox/members/schedule.html">
-                <span>03</span>
+            <a class="jm-card"
+               href="/jukebox/members/pages/schedule.html">
                 <h3>My Schedule</h3>
-                <p>Manage eligible bookings up to seven days ahead.</p>
+                <p>Manage eligible Jukebox bookings.</p>
             </a>
 
-            <a class="jb-card jb-dash-card"
-               href="/jukebox/members/prizes.html">
-                <span>04</span>
+            <a class="jm-card"
+               href="/jukebox/members/pages/prizes.html">
                 <h3>Prizes & Milestones</h3>
-                <p>Track participation and eligible rewards.</p>
+                <p>Track participation and rewards.</p>
             </a>
 
-            <a class="jb-card jb-dash-card"
-               href="/jukebox/members/purchases.html">
-                <span>05</span>
+            <a class="jm-card"
+               href="/jukebox/members/pages/purchases.html">
                 <h3>My Purchases</h3>
-                <p>Review orders, receipts, and digital purchases.</p>
+                <p>Orders, receipts, and digital purchases.</p>
             </a>
 
-            <a class="jb-card jb-dash-card"
-               href="/jukebox/members/visuals.html">
-                <span>06</span>
+            <a class="jm-card"
+               href="/jukebox/members/pages/visuals.html">
                 <h3>My Visuals</h3>
-                <p>Submit skate footage, follow reviews, and manage visual licensing.</p>
+                <p>Submit and manage skate visuals.</p>
             </a>
 
-            <a class="jb-card jb-dash-card"
-               href="/jukebox/members/profile.html">
-                <span>07</span>
+            <a class="jm-card"
+               href="/jukebox/members/pages/profile.html">
                 <h3>My Profile</h3>
-                <p>Manage your public username and preferences.</p>
+                <p>Username and member preferences.</p>
             </a>
 
-            <a class="jb-card jb-dash-card"
-               href="/jukebox/members/settings.html">
-                <span>08</span>
+            <a class="jm-card"
+               href="/jukebox/members/pages/settings.html">
                 <h3>Settings</h3>
-                <p>Privacy, security, and optional Playground linking.</p>
+                <p>Privacy and optional Playground linking.</p>
             </a>
 
         </div>
     </section>
 
-    <section class="jb-section">
-        <div class="jb-section-header">
-            <span class="jb-eyebrow">BOARDWALK PLAYGROUND</span>
-            <h2>Connect Your Playground Account</h2>
-            <p>
-                Boardwalk Playground and the Jukebox
-                maintain separate accounts. Linking them
-                will be optional when the feature launches.
-            </p>
-        </div>
+    <section class="jm-panel">
+        <h2>Boardwalk Playground</h2>
 
-        <div class="jb-hero-buttons">
-            <a href="https://boardwalkclay.party/"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="jb-btn jb-btn-secondary">
+        <p>
+            Your Jukebox and Playground accounts
+            remain separate. Optional account linking
+            will be available when implemented.
+        </p>
+
+        <div class="jm-actions">
+            <a
+                class="jm-btn"
+                href="https://boardwalkclay.party/"
+                target="_blank"
+                rel="noopener noreferrer">
                 VISIT PLAYGROUND
             </a>
         </div>
@@ -142,10 +128,8 @@
 
 </main>
 
-<footer class="jb-footer">
-    <p>BOARDWALK SKATE RADIO</p>
-    <p>Keep It Simple. Keep It Rolling.</p>
-    <a href="/">BACK TO RADIO</a>
+<footer class="jm-footer">
+    Boardwalk Skate Radio · Keep It Simple. Keep It Rolling.
 </footer>
 
 </body>
