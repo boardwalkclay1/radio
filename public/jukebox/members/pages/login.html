@@ -7,105 +7,85 @@
 
     <title>Jukebox Member Login</title>
 
-    <link rel="stylesheet" href="/jukebox/css/jukebox.css">
-    <link rel="stylesheet" href="/jukebox/css/jukebox-dash.css">
-
-    <script src="/jukebox/js/jukebox-dash.js" defer></script>
+    <link rel="stylesheet" href="/jukebox/css/m-jukebox.css">
+    <script src="/jukebox/js/m-jukebox.js" defer></script>
 </head>
 
 <body data-page="login">
 
-<header class="jb-header">
-    <a href="/jukebox/" class="jb-logo">
+<header class="jm-header">
+    <a class="jm-logo" href="/jukebox/">
         BOARDWALK <span>JUKEBOX</span>
     </a>
 
-    <nav aria-label="Jukebox navigation">
+    <nav class="jm-nav">
         <a href="/jukebox/">Home</a>
-        <a href="/jukebox/members/signup.html">Join</a>
+        <a href="/jukebox/members/pages/signup.html">Join</a>
         <a href="/">Radio</a>
     </nav>
 </header>
 
-<main>
+<main class="jm-main">
 
-    <section class="jb-hero">
-        <span class="jb-eyebrow">WELCOME BACK</span>
+    <section class="jm-hero">
+        <span class="jm-eyebrow">WELCOME BACK</span>
         <h1>SIGN IN TO <span>JUKEBOX</span></h1>
         <p>Pick up where you left off.</p>
     </section>
 
-    <section class="jb-section">
+    <section class="jm-panel jm-auth">
 
-        <div class="jb-auth-card">
-            <h2>Member Login</h2>
+        <h2>Member Login</h2>
 
-            <form id="jukeboxLoginForm">
+        <form id="jukeboxLoginForm" class="jm-form">
 
-                <label for="loginEmail">Email Address</label>
-                <input
-                    type="email"
-                    id="loginEmail"
-                    name="email"
-                    autocomplete="email"
-                    required>
+            <label for="loginEmail">Email Address</label>
+            <input
+                id="loginEmail"
+                type="email"
+                autocomplete="email"
+                required>
 
-                <label for="loginPassword">Password</label>
-                <input
-                    type="password"
-                    id="loginPassword"
-                    name="password"
-                    autocomplete="current-password"
-                    required>
+            <label for="loginPassword">Password</label>
+            <input
+                id="loginPassword"
+                type="password"
+                autocomplete="current-password"
+                required>
 
-                <button type="submit"
-                    class="jb-btn jb-btn-primary">
-                    SIGN IN
-                </button>
+            <button class="jm-btn jm-btn-primary" type="submit">
+                SIGN IN
+            </button>
 
-                <p id="loginStatus"
-                   class="jb-status"
-                   role="status"
-                   aria-live="polite"></p>
-            </form>
+            <p id="loginStatus" class="jm-status" role="status"></p>
 
-            <p>
-                <a href="/jukebox/members/forgot-password.html">
-                    Forgot your password?
-                </a>
-            </p>
+        </form>
 
-            <p>
-                New here?
-                <a href="/jukebox/members/signup.html">
-                    Create an account
-                </a>
-            </p>
-        </div>
-
-    </section>
-
-    <section class="jb-section">
-        <div class="jb-section-header">
-            <h2>Continue Without Signing In</h2>
-            <p>
-                Guests can still explore the catalog
-                and use available guest checkout.
-            </p>
-        </div>
-
-        <div class="jb-hero-buttons">
-            <a href="/jukebox/pages/search.html"
-               class="jb-btn jb-btn-secondary">
-                CONTINUE AS GUEST
+        <p>
+            <a href="/jukebox/members/pages/forgot-password.html">
+                Forgot your password?
             </a>
-        </div>
+        </p>
+
+        <p>
+            New here?
+            <a href="/jukebox/members/pages/signup.html">
+                Create an account
+            </a>
+        </p>
+
     </section>
+
+    <div class="jm-actions">
+        <a class="jm-btn" href="/jukebox/pages/search.html">
+            CONTINUE AS GUEST
+        </a>
+    </div>
 
 </main>
 
-<footer class="jb-footer">
-    <a href="/jukebox/">BACK TO JUKEBOX</a>
+<footer class="jm-footer">
+    <a href="/jukebox/">Back to Jukebox</a>
 </footer>
 
 </body>
