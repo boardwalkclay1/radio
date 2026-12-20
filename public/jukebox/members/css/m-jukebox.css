@@ -1,0 +1,255 @@
+/* BOARDWALK JUKEBOX - MEMBER SYSTEM */
+
+:root {
+    --jb-bg: #08141d;
+    --jb-panel: #102631;
+    --jb-cyan: #59e5ff;
+    --jb-green: #b7ff68;
+    --jb-text: #edfaff;
+    --jb-muted: #a9c5ce;
+    --jb-border: rgba(89,229,255,.25);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--jb-bg);
+    color: var(--jb-text);
+    font-family: 'Outfit', system-ui, sans-serif;
+}
+
+a {
+    color: var(--jb-cyan);
+}
+
+button,
+input {
+    font: inherit;
+}
+
+.jm-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 18px 5%;
+    background: #0b202a;
+    border-bottom: 1px solid var(--jb-border);
+}
+
+.jm-logo {
+    color: white;
+    font-size: 1.25rem;
+    font-weight: 900;
+    text-decoration: none;
+}
+
+.jm-logo span {
+    color: var(--jb-cyan);
+}
+
+.jm-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.jm-nav a {
+    color: var(--jb-muted);
+    text-decoration: none;
+}
+
+.jm-nav a:hover {
+    color: var(--jb-cyan);
+}
+
+.jm-main {
+    width: min(1100px, 94%);
+    margin: 35px auto 60px;
+}
+
+.jm-hero {
+    padding: 30px 0;
+    text-align: center;
+}
+
+.jm-eyebrow {
+    color: var(--jb-green);
+    font-size: .8rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.jm-hero h1 {
+    margin: 10px 0;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+}
+
+.jm-hero h1 span {
+    color: var(--jb-cyan);
+}
+
+.jm-hero p {
+    max-width: 650px;
+    margin: 12px auto;
+    color: var(--jb-muted);
+    line-height: 1.7;
+}
+
+.jm-panel {
+    padding: 28px;
+    background: var(--jb-panel);
+    border: 1px solid var(--jb-border);
+    border-radius: 18px;
+    margin: 20px 0;
+}
+
+.jm-auth {
+    max-width: 480px;
+    margin: 20px auto;
+}
+
+.jm-auth h2 {
+    margin-top: 0;
+    color: var(--jb-cyan);
+}
+
+.jm-form {
+    display: grid;
+    gap: 12px;
+}
+
+.jm-form label {
+    font-weight: 700;
+}
+
+.jm-form input:not([type="checkbox"]) {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--jb-border);
+    border-radius: 9px;
+    background: #071923;
+    color: white;
+}
+
+.jm-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: .9rem;
+}
+
+.jm-check input {
+    margin-top: 5px;
+}
+
+.jm-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 46px;
+    padding: 12px 20px;
+    background: #173845;
+    border: 1px solid var(--jb-border);
+    border-radius: 10px;
+    color: white;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.jm-btn-primary {
+    background: var(--jb-cyan);
+    color: #051118;
+}
+
+.jm-btn:hover {
+    filter: brightness(1.12);
+}
+
+.jm-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.jm-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(220px, 1fr)
+    );
+    gap: 16px;
+    margin-top: 25px;
+}
+
+.jm-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 160px;
+    padding: 22px;
+    background: var(--jb-panel);
+    border: 1px solid var(--jb-border);
+    border-radius: 16px;
+    color: white;
+    text-decoration: none;
+}
+
+.jm-card:hover {
+    border-color: var(--jb-cyan);
+}
+
+.jm-card h3 {
+    margin: 0;
+    color: var(--jb-cyan);
+}
+
+.jm-card p {
+    margin: 0;
+    color: var(--jb-muted);
+    line-height: 1.5;
+}
+
+.jm-status {
+    min-height: 22px;
+    color: var(--jb-green);
+    line-height: 1.5;
+}
+
+.jm-footer {
+    padding: 25px;
+    text-align: center;
+    border-top: 1px solid var(--jb-border);
+    color: var(--jb-muted);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+    .jm-header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .jm-nav {
+        justify-content: center;
+    }
+
+    .jm-panel {
+        padding: 20px;
+    }
+
+    .jm-main {
+        margin-top: 15px;
+    }
+}
