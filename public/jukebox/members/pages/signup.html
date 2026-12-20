@@ -7,130 +7,108 @@
 
     <title>Join Boardwalk Jukebox</title>
 
-    <link rel="stylesheet" href="/jukebox/css/jukebox.css">
-    <link rel="stylesheet" href="/jukebox/css/jukebox-dash.css">
-
-    <script src="/jukebox/js/jukebox-dash.js" defer></script>
+    <link rel="stylesheet" href="/jukebox/css/m-jukebox.css">
+    <script src="/jukebox/js/m-jukebox.js" defer></script>
 </head>
 
 <body data-page="signup">
 
-<header class="jb-header">
-    <a href="/jukebox/" class="jb-logo">
+<header class="jm-header">
+    <a class="jm-logo" href="/jukebox/">
         BOARDWALK <span>JUKEBOX</span>
     </a>
 
-    <nav aria-label="Jukebox navigation">
+    <nav class="jm-nav">
         <a href="/jukebox/">Home</a>
-        <a href="/jukebox/members/login.html">Sign In</a>
+        <a href="/jukebox/members/pages/login.html">Sign In</a>
         <a href="/">Radio</a>
     </nav>
 </header>
 
-<main>
+<main class="jm-main">
 
-    <section class="jb-hero">
-        <span class="jb-eyebrow">JOIN THE COMMUNITY</span>
+    <section class="jm-hero">
+        <span class="jm-eyebrow">JOIN THE JUKEBOX</span>
         <h1>CREATE YOUR <span>ACCOUNT</span></h1>
 
         <p>
-            One Jukebox account for your music requests,
-            scheduled plays, purchases, visuals, and prizes.
+            Manage music requests, scheduling,
+            purchases, visuals, and prize participation.
         </p>
     </section>
 
-    <section class="jb-section">
+    <section class="jm-panel jm-auth">
 
-        <div class="jb-auth-card">
-            <h2>Create Your Jukebox ID</h2>
+        <h2>Create Your Jukebox ID</h2>
 
-            <form id="jukeboxSignupForm">
+        <form id="jukeboxSignupForm" class="jm-form">
 
-                <label for="signupUsername">Username</label>
-                <input
-                    type="text"
-                    id="signupUsername"
-                    name="username"
-                    minlength="3"
-                    maxlength="24"
-                    pattern="[A-Za-z0-9_-]+"
-                    autocomplete="username"
-                    required>
+            <label for="signupUsername">Username</label>
+            <input
+                id="signupUsername"
+                type="text"
+                minlength="3"
+                maxlength="24"
+                pattern="[A-Za-z0-9_-]+"
+                autocomplete="username"
+                required>
 
-                <label for="signupEmail">Email Address</label>
-                <input
-                    type="email"
-                    id="signupEmail"
-                    name="email"
-                    autocomplete="email"
-                    required>
+            <label for="signupEmail">Email Address</label>
+            <input
+                id="signupEmail"
+                type="email"
+                autocomplete="email"
+                required>
 
-                <label for="signupPassword">Password</label>
-                <input
-                    type="password"
-                    id="signupPassword"
-                    name="password"
-                    minlength="12"
-                    autocomplete="new-password"
-                    required>
+            <label for="signupPassword">Password</label>
+            <input
+                id="signupPassword"
+                type="password"
+                minlength="12"
+                autocomplete="new-password"
+                required>
 
-                <label for="signupConfirm">Confirm Password</label>
-                <input
-                    type="password"
-                    id="signupConfirm"
-                    name="confirmPassword"
-                    minlength="12"
-                    autocomplete="new-password"
-                    required>
+            <label for="signupConfirm">Confirm Password</label>
+            <input
+                id="signupConfirm"
+                type="password"
+                minlength="12"
+                autocomplete="new-password"
+                required>
 
-                <label class="jb-check-label">
-                    <input type="checkbox" name="terms" required>
-                    <span>
-                        I agree to the published Terms of Service
-                        and Privacy Policy.
-                    </span>
-                </label>
+            <label class="jm-check">
+                <input type="checkbox" required>
+                <span>
+                    I agree to the published Terms of Service
+                    and Privacy Policy.
+                </span>
+            </label>
 
-                <button type="submit"
-                    class="jb-btn jb-btn-primary">
-                    CREATE ACCOUNT
-                </button>
+            <button class="jm-btn jm-btn-primary" type="submit">
+                CREATE ACCOUNT
+            </button>
 
-                <p id="signupStatus"
-                   class="jb-status"
-                   role="status"
-                   aria-live="polite"></p>
-            </form>
+            <p id="signupStatus" class="jm-status" role="status"></p>
 
-            <p>
-                Already registered?
-                <a href="/jukebox/members/login.html">Sign in</a>
-            </p>
-        </div>
+        </form>
+
+        <p>
+            Already a member?
+            <a href="/jukebox/members/pages/login.html">Sign in</a>
+        </p>
 
     </section>
 
-    <section class="jb-section">
-        <div class="jb-section-header">
-            <h2>Prefer Not To Register?</h2>
-            <p>
-                You can browse music and use available
-                guest checkout without a permanent account.
-            </p>
-        </div>
-
-        <div class="jb-hero-buttons">
-            <a href="/jukebox/pages/search.html"
-               class="jb-btn jb-btn-secondary">
-                CONTINUE AS GUEST
-            </a>
-        </div>
-    </section>
+    <div class="jm-actions">
+        <a class="jm-btn" href="/jukebox/pages/search.html">
+            CONTINUE AS GUEST
+        </a>
+    </div>
 
 </main>
 
-<footer class="jb-footer">
-    <a href="/jukebox/">BACK TO JUKEBOX</a>
+<footer class="jm-footer">
+    <a href="/jukebox/">Back to Jukebox</a>
 </footer>
 
 </body>
